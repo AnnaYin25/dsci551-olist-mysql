@@ -1,0 +1,210 @@
+{
+  "database": "olist_demo",
+  "recorded_at_utc": "2026-12-08T08:01:22.114279+00:00",
+  "version": "8.4.7",
+  "source_url": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+  "source_sha256": {
+    "olist_customers_dataset.csv": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+    "olist_products_dataset.csv": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+    "olist_sellers_dataset.csv": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+    "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+    "olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+    "olist_order_payments_dataset.csv": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+    "product_category_name_translation.csv": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278"
+  },
+  "counts": {
+    "CustomerRecords": 99441,
+    "Products": 32951,
+    "Sellers": 3095,
+    "Orders": 99441,
+    "OrderItems": 112650,
+    "Payments": 103886
+  },
+  "total_rows": 451464,
+  "translation_rows": 71,
+  "missing_category": 610,
+  "untranslated_nonnull_category": 13,
+  "mode": "audit-existing",
+  "validation_and_audit_seconds": 6.707681333999062,
+  "checks": [
+    "source SHA256",
+    "strict parsing",
+    "duplicate PK",
+    "UNIQUE customer_id",
+    "all FK references",
+    "exact loaded counts",
+    "transactional inserts"
+  ],
+  "representative_rows": {
+    "CustomerRecords": [
+      {
+        "customer_id": "00012a2ce6f8dcda20d059ce98491703",
+        "customer_unique_id": "248ffe10d632bebe4f7267f1f44844c9",
+        "customer_zip_code_prefix": "06273",
+        "customer_city": "osasco",
+        "customer_state": "SP"
+      },
+      {
+        "customer_id": "000161a058600d5901f007fab4c27140",
+        "customer_unique_id": "b0015e09bb4b6e47c52844fab5fb6638",
+        "customer_zip_code_prefix": "35550",
+        "customer_city": "itapecerica",
+        "customer_state": "MG"
+      },
+      {
+        "customer_id": "0001fd6190edaaf884bcaf3d49edf079",
+        "customer_unique_id": "94b11d37cd61cb2994a194d11f89682b",
+        "customer_zip_code_prefix": "29830",
+        "customer_city": "nova venecia",
+        "customer_state": "ES"
+      }
+    ],
+    "Products": [
+      {
+        "product_id": "00066f42aeeb9f3007548bb9d3f33c38",
+        "product_category_name": "perfumaria",
+        "product_category_name_english": "perfumery"
+      },
+      {
+        "product_id": "00088930e925c41fd95ebfe695fd2655",
+        "product_category_name": "automotivo",
+        "product_category_name_english": "auto"
+      },
+      {
+        "product_id": "0009406fd7479715e4bef61dd91f2462",
+        "product_category_name": "cama_mesa_banho",
+        "product_category_name_english": "bed_bath_table"
+      }
+    ],
+    "Sellers": [
+      {
+        "seller_id": "0015a82c2db000af6aaaf3ae2ecb0532",
+        "seller_zip_code_prefix": "09080",
+        "seller_city": "santo andre",
+        "seller_state": "SP"
+      },
+      {
+        "seller_id": "001cca7ae9ae17fb1caed9dfb1094831",
+        "seller_zip_code_prefix": "29156",
+        "seller_city": "cariacica",
+        "seller_state": "ES"
+      },
+      {
+        "seller_id": "001e6ad469a905060d959994f1b41e4f",
+        "seller_zip_code_prefix": "24754",
+        "seller_city": "sao goncalo",
+        "seller_state": "RJ"
+      }
+    ],
+    "Orders": [
+      {
+        "order_id": "00010242fe8c5a6d1ba2dd792cb16214",
+        "customer_id": "3ce436f183e68e07877b285a838db11a",
+        "order_status": "delivered",
+        "order_purchase_timestamp": "2017-09-13 08:59:02",
+        "order_approved_at": "2017-09-13 09:45:35",
+        "order_delivered_carrier_date": "2017-09-19 18:34:16",
+        "order_delivered_customer_date": "2017-09-20 23:43:48",
+        "order_estimated_delivery_date": "2017-09-29 00:00:00"
+      },
+      {
+        "order_id": "00018f77f2f0320c557190d7a144bdd3",
+        "customer_id": "f6dd3ec061db4e3987629fe6b26e5cce",
+        "order_status": "delivered",
+        "order_purchase_timestamp": "2017-04-26 10:53:06",
+        "order_approved_at": "2017-04-26 11:05:13",
+        "order_delivered_carrier_date": "2017-05-04 14:35:00",
+        "order_delivered_customer_date": "2017-05-12 16:04:24",
+        "order_estimated_delivery_date": "2017-05-15 00:00:00"
+      },
+      {
+        "order_id": "000229ec398224ef6ca0657da4fc703e",
+        "customer_id": "6489ae5e4333f3693df5ad4372dab6d3",
+        "order_status": "delivered",
+        "order_purchase_timestamp": "2018-01-14 14:33:31",
+        "order_approved_at": "2018-01-14 14:48:30",
+        "order_delivered_carrier_date": "2018-01-16 12:36:48",
+        "order_delivered_customer_date": "2018-01-22 13:19:16",
+        "order_estimated_delivery_date": "2018-02-05 00:00:00"
+      }
+    ],
+    "OrderItems": [
+      {
+        "order_id": "00010242fe8c5a6d1ba2dd792cb16214",
+        "order_item_id": 1,
+        "product_id": "4244733e06e7ecb4970a6e2683c13e61",
+        "seller_id": "48436dade18ac8b2bce089ec2a041202",
+        "shipping_limit_date": "2017-09-19 09:45:35",
+        "price": "58.90",
+        "freight_value": "13.29"
+      },
+      {
+        "order_id": "00018f77f2f0320c557190d7a144bdd3",
+        "order_item_id": 1,
+        "product_id": "e5f2d52b802189ee658865ca93d83a8f",
+        "seller_id": "dd7ddc04e1b6c2c614352b383efe2d36",
+        "shipping_limit_date": "2017-05-03 11:05:13",
+        "price": "239.90",
+        "freight_value": "19.93"
+      },
+      {
+        "order_id": "000229ec398224ef6ca0657da4fc703e",
+        "order_item_id": 1,
+        "product_id": "c777355d18b72b67abbeef9df44fd0fd",
+        "seller_id": "5b51032eddd242adc84c38acab88f23d",
+        "shipping_limit_date": "2018-01-18 14:48:30",
+        "price": "199.00",
+        "freight_value": "17.87"
+      }
+    ],
+    "Payments": [
+      {
+        "order_id": "00010242fe8c5a6d1ba2dd792cb16214",
+        "payment_sequential": 1,
+        "payment_type": "credit_card",
+        "payment_installments": 2,
+        "payment_value": "72.19"
+      },
+      {
+        "order_id": "00018f77f2f0320c557190d7a144bdd3",
+        "payment_sequential": 1,
+        "payment_type": "credit_card",
+        "payment_installments": 3,
+        "payment_value": "259.83"
+      },
+      {
+        "order_id": "000229ec398224ef6ca0657da4fc703e",
+        "payment_sequential": 1,
+        "payment_type": "credit_card",
+        "payment_installments": 5,
+        "payment_value": "216.87"
+      }
+    ]
+  },
+  "schema": {
+    "CustomerRecords": {
+      "Table": "CustomerRecords",
+      "Create Table": "CREATE TABLE `CustomerRecords` (\n  `customer_id` char(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `customer_unique_id` char(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `customer_zip_code_prefix` char(5) NOT NULL,\n  `customer_city` varchar(100) NOT NULL,\n  `customer_state` char(2) NOT NULL,\n  PRIMARY KEY (`customer_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    "Products": {
+      "Table": "Products",
+      "Create Table": "CREATE TABLE `Products` (\n  `product_id` char(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `product_category_name` varchar(100) DEFAULT NULL,\n  `product_category_name_english` varchar(100) DEFAULT NULL,\n  PRIMARY KEY (`product_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    "Sellers": {
+      "Table": "Sellers",
+      "Create Table": "CREATE TABLE `Sellers` (\n  `seller_id` char(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `seller_zip_code_prefix` char(5) NOT NULL,\n  `seller_city` varchar(100) NOT NULL,\n  `seller_state` char(2) NOT NULL,\n  PRIMARY KEY (`seller_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    "Orders": {
+      "Table": "Orders",
+      "Create Table": "CREATE TABLE `Orders` (\n  `order_id` char(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `customer_id` char(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `order_status` varchar(20) NOT NULL,\n  `order_purchase_timestamp` datetime NOT NULL,\n  `order_approved_at` datetime DEFAULT NULL,\n  `order_delivered_carrier_date` datetime DEFAULT NULL,\n  `order_delivered_customer_date` datetime DEFAULT NULL,\n  `order_estimated_delivery_date` datetime NOT NULL,\n  PRIMARY KEY (`order_id`),\n  UNIQUE KEY `uq_orders_customer` (`customer_id`),\n  KEY `ix_exp_status_purchase` (`order_status`,`order_purchase_timestamp`),\n  KEY `ix_exp_purchase` (`order_purchase_timestamp`),\n  CONSTRAINT `fk_orders_customer` FOREIGN KEY (`customer_id`) REFERENCES `CustomerRecords` (`customer_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    "OrderItems": {
+      "Table": "OrderItems",
+      "Create Table": "CREATE TABLE `OrderItems` (\n  `order_id` char(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `order_item_id` int NOT NULL,\n  `product_id` char(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `seller_id` char(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `shipping_limit_date` datetime NOT NULL,\n  `price` decimal(12,2) NOT NULL,\n  `freight_value` decimal(12,2) NOT NULL,\n  PRIMARY KEY (`order_id`,`order_item_id`),\n  KEY `ix_items_product` (`product_id`),\n  KEY `ix_items_seller` (`seller_id`),\n  CONSTRAINT `fk_items_order` FOREIGN KEY (`order_id`) REFERENCES `Orders` (`order_id`),\n  CONSTRAINT `fk_items_product` FOREIGN KEY (`product_id`) REFERENCES `Products` (`product_id`),\n  CONSTRAINT `fk_items_seller` FOREIGN KEY (`seller_id`) REFERENCES `Sellers` (`seller_id`),\n  CONSTRAINT `orderitems_chk_1` CHECK ((`order_item_id` > 0)),\n  CONSTRAINT `orderitems_chk_2` CHECK ((`price` >= 0)),\n  CONSTRAINT `orderitems_chk_3` CHECK ((`freight_value` >= 0))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    "Payments": {
+      "Table": "Payments",
+      "Create Table": "CREATE TABLE `Payments` (\n  `order_id` char(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `payment_sequential` int NOT NULL,\n  `payment_type` varchar(30) NOT NULL,\n  `payment_installments` int NOT NULL,\n  `payment_value` decimal(12,2) NOT NULL,\n  PRIMARY KEY (`order_id`,`payment_sequential`),\n  KEY `ix_exp_method_order` (`payment_type`,`order_id`),\n  CONSTRAINT `fk_payments_order` FOREIGN KEY (`order_id`) REFERENCES `Orders` (`order_id`),\n  CONSTRAINT `payments_chk_1` CHECK ((`payment_sequential` > 0)),\n  CONSTRAINT `payments_chk_2` CHECK ((`payment_installments` >= 0)),\n  CONSTRAINT `payments_chk_3` CHECK ((`payment_value` >= 0))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    }
+  }
+}

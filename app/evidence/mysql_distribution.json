@@ -1,0 +1,7 @@
+{
+  "version": "8.4.7",
+  "url": "https://cdn.mysql.com/archives/mysql-8.4/mysql-8.4.7-macos15-arm64.tar.gz",
+  "official_md5": "1382f2d2c54c1a7c8389b61d1241fea9",
+  "sha256": "697e2810ef53b24839eb34066b2452aa187b533474411096234ca59a08532058",
+  "isolation": "project data directory; Unix socket; networking disabled"
+}

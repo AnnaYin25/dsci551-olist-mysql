@@ -1,0 +1,92 @@
+[
+  {
+    "query": "Q1",
+    "window": "narrow",
+    "parameter": "delivered",
+    "matched_before_limit": 6555,
+    "date_orders": 6728,
+    "fraction_all_orders": 0.06591848432739011,
+    "returned_rows": 50
+  },
+  {
+    "query": "Q1",
+    "window": "narrow",
+    "parameter": "canceled",
+    "matched_before_limit": 73,
+    "date_orders": 6728,
+    "fraction_all_orders": 0.0007341036393439326,
+    "returned_rows": 50
+  },
+  {
+    "query": "Q2",
+    "window": "narrow",
+    "parameter": null,
+    "date_orders": 6728,
+    "matching_payment_rows": 6952,
+    "matching_orders": 6728,
+    "fraction_all_payment_rows": 0.06691950792214543
+  },
+  {
+    "query": "Q2",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "date_orders": 6728,
+    "matching_payment_rows": 5253,
+    "matching_orders": 5235,
+    "fraction_all_payment_rows": 0.0505650424503783
+  },
+  {
+    "query": "Q2",
+    "window": "narrow",
+    "parameter": "voucher",
+    "date_orders": 6728,
+    "matching_payment_rows": 305,
+    "matching_orders": 219,
+    "fraction_all_payment_rows": 0.0029359105172978074
+  },
+  {
+    "query": "Q1",
+    "window": "wide",
+    "parameter": "delivered",
+    "matched_before_limit": 40273,
+    "date_orders": 41187,
+    "fraction_all_orders": 0.40499391599038626,
+    "returned_rows": 50
+  },
+  {
+    "query": "Q1",
+    "window": "wide",
+    "parameter": "canceled",
+    "matched_before_limit": 190,
+    "date_orders": 41187,
+    "fraction_all_orders": 0.0019106807051417424,
+    "returned_rows": 50
+  },
+  {
+    "query": "Q2",
+    "window": "wide",
+    "parameter": null,
+    "date_orders": 41187,
+    "matching_payment_rows": 42790,
+    "matching_orders": 41187,
+    "fraction_all_payment_rows": 0.4118938066726989
+  },
+  {
+    "query": "Q2",
+    "window": "wide",
+    "parameter": "credit_card",
+    "date_orders": 41187,
+    "matching_payment_rows": 32229,
+    "matching_orders": 32132,
+    "fraction_all_payment_rows": 0.3102342952852165
+  },
+  {
+    "query": "Q2",
+    "window": "wide",
+    "parameter": "voucher",
+    "date_orders": 41187,
+    "matching_payment_rows": 2130,
+    "matching_orders": 1467,
+    "fraction_all_payment_rows": 0.02050324394047321
+  }
+]

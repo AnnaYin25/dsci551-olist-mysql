@@ -1,0 +1,351 @@
+{
+  "indexes": {
+    "CustomerRecords": [
+      {
+        "Table": "CustomerRecords",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 1,
+        "Column_name": "customer_id",
+        "Collation": "A",
+        "Cardinality": 96407,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      }
+    ],
+    "Products": [
+      {
+        "Table": "Products",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 1,
+        "Column_name": "product_id",
+        "Collation": "A",
+        "Cardinality": 31744,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      }
+    ],
+    "Sellers": [
+      {
+        "Table": "Sellers",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 1,
+        "Column_name": "seller_id",
+        "Collation": "A",
+        "Cardinality": 3116,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      }
+    ],
+    "Orders": [
+      {
+        "Table": "Orders",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 1,
+        "Column_name": "order_id",
+        "Collation": "A",
+        "Cardinality": 101291,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "Orders",
+        "Non_unique": 0,
+        "Key_name": "uq_orders_customer",
+        "Seq_in_index": 1,
+        "Column_name": "customer_id",
+        "Collation": "A",
+        "Cardinality": 97907,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      }
+    ],
+    "OrderItems": [
+      {
+        "Table": "OrderItems",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 1,
+        "Column_name": "order_id",
+        "Collation": "A",
+        "Cardinality": 97930,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "OrderItems",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 2,
+        "Column_name": "order_item_id",
+        "Collation": "A",
+        "Cardinality": 111777,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "OrderItems",
+        "Non_unique": 1,
+        "Key_name": "ix_items_product",
+        "Seq_in_index": 1,
+        "Column_name": "product_id",
+        "Collation": "A",
+        "Cardinality": 33114,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "OrderItems",
+        "Non_unique": 1,
+        "Key_name": "ix_items_seller",
+        "Seq_in_index": 1,
+        "Column_name": "seller_id",
+        "Collation": "A",
+        "Cardinality": 2509,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      }
+    ],
+    "Payments": [
+      {
+        "Table": "Payments",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 1,
+        "Column_name": "order_id",
+        "Collation": "A",
+        "Cardinality": 100142,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "Payments",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 2,
+        "Column_name": "payment_sequential",
+        "Collation": "A",
+        "Cardinality": 100142,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "Payments",
+        "Non_unique": 1,
+        "Key_name": "ix_exp_method_order",
+        "Seq_in_index": 1,
+        "Column_name": "payment_type",
+        "Collation": "A",
+        "Cardinality": 4,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "Payments",
+        "Non_unique": 1,
+        "Key_name": "ix_exp_method_order",
+        "Seq_in_index": 2,
+        "Column_name": "order_id",
+        "Collation": "A",
+        "Cardinality": 100142,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      }
+    ]
+  },
+  "sizes": {
+    "tables": [
+      {
+        "TABLE_NAME": "CustomerRecords",
+        "ENGINE": "InnoDB",
+        "estimated_rows": 96407,
+        "DATA_LENGTH": 18432000,
+        "INDEX_LENGTH": 0,
+        "DATA_FREE": 4194304
+      },
+      {
+        "TABLE_NAME": "OrderItems",
+        "ENGINE": "InnoDB",
+        "estimated_rows": 111777,
+        "DATA_LENGTH": 17383424,
+        "INDEX_LENGTH": 31653888,
+        "DATA_FREE": 6291456
+      },
+      {
+        "TABLE_NAME": "Orders",
+        "ENGINE": "InnoDB",
+        "estimated_rows": 101291,
+        "DATA_LENGTH": 20529152,
+        "INDEX_LENGTH": 11091968,
+        "DATA_FREE": 18874368
+      },
+      {
+        "TABLE_NAME": "Payments",
+        "ENGINE": "InnoDB",
+        "estimated_rows": 100142,
+        "DATA_LENGTH": 14221312,
+        "INDEX_LENGTH": 6864896,
+        "DATA_FREE": 2097152
+      },
+      {
+        "TABLE_NAME": "Products",
+        "ENGINE": "InnoDB",
+        "estimated_rows": 31744,
+        "DATA_LENGTH": 4734976,
+        "INDEX_LENGTH": 0,
+        "DATA_FREE": 4194304
+      },
+      {
+        "TABLE_NAME": "Sellers",
+        "ENGINE": "InnoDB",
+        "estimated_rows": 3116,
+        "DATA_LENGTH": 376832,
+        "INDEX_LENGTH": 0,
+        "DATA_FREE": 0
+      }
+    ],
+    "indexes": [
+      {
+        "table_name": "customerrecords",
+        "index_name": "PRIMARY",
+        "pages": 1125,
+        "bytes": 18432000
+      },
+      {
+        "table_name": "orderitems",
+        "index_name": "PRIMARY",
+        "pages": 1061,
+        "bytes": 17383424
+      },
+      {
+        "table_name": "orderitems",
+        "index_name": "ix_items_product",
+        "pages": 933,
+        "bytes": 15286272
+      },
+      {
+        "table_name": "orderitems",
+        "index_name": "ix_items_seller",
+        "pages": 999,
+        "bytes": 16367616
+      },
+      {
+        "table_name": "orders",
+        "index_name": "PRIMARY",
+        "pages": 1253,
+        "bytes": 20529152
+      },
+      {
+        "table_name": "orders",
+        "index_name": "uq_orders_customer",
+        "pages": 677,
+        "bytes": 11091968
+      },
+      {
+        "table_name": "payments",
+        "index_name": "PRIMARY",
+        "pages": 868,
+        "bytes": 14221312
+      },
+      {
+        "table_name": "payments",
+        "index_name": "ix_exp_method_order",
+        "pages": 419,
+        "bytes": 6864896
+      },
+      {
+        "table_name": "products",
+        "index_name": "PRIMARY",
+        "pages": 289,
+        "bytes": 4734976
+      },
+      {
+        "table_name": "sellers",
+        "index_name": "PRIMARY",
+        "pages": 23,
+        "bytes": 376832
+      }
+    ]
+  }
+}

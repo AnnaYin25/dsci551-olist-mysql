@@ -1,0 +1,140 @@
+{
+  "recorded_at_utc": "2026-11-24T23:08:40.988307+00:00",
+  "purpose": "On-stage Q1 before/after; fixed presentation order, separate from formal trials",
+  "results": [
+    {
+      "design": "baseline",
+      "returned_rows": 50,
+      "median_ms": 89.8105415,
+      "min_ms": 56.402375,
+      "max_ms": 165.391333,
+      "raw_ms": [
+        112.932209,
+        100.976542,
+        81.451834,
+        92.436291,
+        80.128125,
+        68.698542,
+        87.184792,
+        165.391333,
+        100.303958,
+        56.402375
+      ],
+      "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7",
+      "tree": "-> Limit: 50 row(s)  (cost=9756 rows=50)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=9756 rows=94424)\n        -> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=9756 rows=94424)\n            -> Table scan on o  (cost=9756 rows=94424)\n",
+      "analyze": "-> Limit: 50 row(s)  (cost=9756 rows=50) (actual time=70.8..70.8 rows=50 loops=1)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=9756 rows=94424) (actual time=70.8..70.8 rows=50 loops=1)\n        -> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=9756 rows=94424) (actual time=0.648..70.5 rows=73 loops=1)\n            -> Table scan on o  (cost=9756 rows=94424) (actual time=0.524..54.6 rows=99441 loops=1)\n",
+      "traditional": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "o",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": null,
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 94424,
+          "filtered": 1.11,
+          "Extra": "Using where; Using filesort"
+        }
+      ],
+      "actual_nodes": [
+        {
+          "operation": "-> Limit: 50 row(s)",
+          "first_row_ms": 70.8,
+          "last_row_ms": 70.8,
+          "actual_rows_per_loop": 50.0,
+          "loops": 1
+        },
+        {
+          "operation": "-> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk",
+          "first_row_ms": 70.8,
+          "last_row_ms": 70.8,
+          "actual_rows_per_loop": 50.0,
+          "loops": 1
+        },
+        {
+          "operation": "-> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+          "first_row_ms": 0.648,
+          "last_row_ms": 70.5,
+          "actual_rows_per_loop": 73.0,
+          "loops": 1
+        },
+        {
+          "operation": "-> Table scan on o",
+          "first_row_ms": 0.524,
+          "last_row_ms": 54.6,
+          "actual_rows_per_loop": 99441.0,
+          "loops": 1
+        }
+      ]
+    },
+    {
+      "design": "status_purchase",
+      "returned_rows": 50,
+      "median_ms": 1.099604,
+      "min_ms": 0.845458,
+      "max_ms": 2.323334,
+      "raw_ms": [
+        1.3825,
+        1.003541,
+        0.9955,
+        0.918375,
+        1.423708,
+        1.594542,
+        2.323334,
+        1.195667,
+        0.845458,
+        0.867542
+      ],
+      "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7",
+      "tree": "-> Limit: 50 row(s)  (cost=16.7 rows=50)\n    -> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=16.7 rows=73)\n        -> Covering index range scan on o using ix_exp_status_purchase over (order_status = 'canceled' AND '2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00') (reverse)  (cost=16.7 rows=73)\n",
+      "analyze": "-> Limit: 50 row(s)  (cost=16.7 rows=50) (actual time=0.0229..0.0597 rows=50 loops=1)\n    -> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=16.7 rows=73) (actual time=0.0222..0.0564 rows=50 loops=1)\n        -> Covering index range scan on o using ix_exp_status_purchase over (order_status = 'canceled' AND '2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00') (reverse)  (cost=16.7 rows=73) (actual time=0.0207..0.0425 rows=50 loops=1)\n",
+      "traditional": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "o",
+          "partitions": null,
+          "type": "range",
+          "possible_keys": "ix_exp_status_purchase",
+          "key": "ix_exp_status_purchase",
+          "key_len": "87",
+          "ref": null,
+          "rows": 73,
+          "filtered": 100.0,
+          "Extra": "Using where; Backward index scan; Using index"
+        }
+      ],
+      "actual_nodes": [
+        {
+          "operation": "-> Limit: 50 row(s)",
+          "first_row_ms": 0.0229,
+          "last_row_ms": 0.0597,
+          "actual_rows_per_loop": 50.0,
+          "loops": 1
+        },
+        {
+          "operation": "-> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+          "first_row_ms": 0.0222,
+          "last_row_ms": 0.0564,
+          "actual_rows_per_loop": 50.0,
+          "loops": 1
+        },
+        {
+          "operation": "-> Covering index range scan on o using ix_exp_status_purchase over (order_status = 'canceled' AND '2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00') (reverse)",
+          "first_row_ms": 0.0207,
+          "last_row_ms": 0.0425,
+          "actual_rows_per_loop": 50.0,
+          "loops": 1
+        }
+      ]
+    }
+  ],
+  "restored_indexes": [
+    "ix_exp_purchase",
+    "ix_exp_status_purchase",
+    "ix_exp_method_order"
+  ]
+}

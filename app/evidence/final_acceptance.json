@@ -1,0 +1,634 @@
+{
+  "recorded_at_utc": "2026-12-08T08:27:18.359794+00:00",
+  "version": "8.4.7",
+  "database": "olist_demo",
+  "counts": {
+    "CustomerRecords": 99441,
+    "Products": 32951,
+    "Sellers": 3095,
+    "Orders": 99441,
+    "OrderItems": 112650,
+    "Payments": 103886
+  },
+  "total_rows": 451464,
+  "checks": {
+    "mysql_8_4_7": true,
+    "six_table_exact_counts": true,
+    "five_fk_relationships": true,
+    "item_and_payment_composite_keys": true,
+    "unique_customer_constraint": true,
+    "seven_raw_sources_unchanged": true,
+    "proposal_and_readme_present": true,
+    "independent_36_cases": true,
+    "fresh_rebuild_36_cases": true,
+    "formal_40_cells_400_runs_400_round_plans": true,
+    "all_400_results_correct": true,
+    "detailed_40_plus_q3_q4_plans": true,
+    "ordered_demo_sections_and_queries": true,
+    "browser_no_errors_after_regression": true,
+    "live_equal_results_and_layout_restored": true,
+    "supplementary_sort_join_q4_all_correct": true,
+    "acquisition_live_validation": true,
+    "restart_data_intact": true
+  },
+  "passed": true,
+  "formal_experiment": "evidence/experiments/20261120T094934Z",
+  "actual_fk": [
+    {
+      "TABLE_NAME": "OrderItems",
+      "COLUMN_NAME": "order_id",
+      "REFERENCED_TABLE_NAME": "Orders"
+    },
+    {
+      "TABLE_NAME": "OrderItems",
+      "COLUMN_NAME": "product_id",
+      "REFERENCED_TABLE_NAME": "Products"
+    },
+    {
+      "TABLE_NAME": "OrderItems",
+      "COLUMN_NAME": "seller_id",
+      "REFERENCED_TABLE_NAME": "Sellers"
+    },
+    {
+      "TABLE_NAME": "Orders",
+      "COLUMN_NAME": "customer_id",
+      "REFERENCED_TABLE_NAME": "CustomerRecords"
+    },
+    {
+      "TABLE_NAME": "Payments",
+      "COLUMN_NAME": "order_id",
+      "REFERENCED_TABLE_NAME": "Orders"
+    }
+  ],
+  "current_indexes": {
+    "CustomerRecords": [
+      {
+        "Table": "CustomerRecords",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 1,
+        "Column_name": "customer_id",
+        "Collation": "A",
+        "Cardinality": 96407,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      }
+    ],
+    "Products": [
+      {
+        "Table": "Products",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 1,
+        "Column_name": "product_id",
+        "Collation": "A",
+        "Cardinality": 31744,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      }
+    ],
+    "Sellers": [
+      {
+        "Table": "Sellers",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 1,
+        "Column_name": "seller_id",
+        "Collation": "A",
+        "Cardinality": 3116,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      }
+    ],
+    "Orders": [
+      {
+        "Table": "Orders",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 1,
+        "Column_name": "order_id",
+        "Collation": "A",
+        "Cardinality": 105207,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "Orders",
+        "Non_unique": 0,
+        "Key_name": "uq_orders_customer",
+        "Seq_in_index": 1,
+        "Column_name": "customer_id",
+        "Collation": "A",
+        "Cardinality": 105207,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "Orders",
+        "Non_unique": 1,
+        "Key_name": "ix_exp_status_purchase",
+        "Seq_in_index": 1,
+        "Column_name": "order_status",
+        "Collation": "A",
+        "Cardinality": 7,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "Orders",
+        "Non_unique": 1,
+        "Key_name": "ix_exp_status_purchase",
+        "Seq_in_index": 2,
+        "Column_name": "order_purchase_timestamp",
+        "Collation": "A",
+        "Cardinality": 98580,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "Orders",
+        "Non_unique": 1,
+        "Key_name": "ix_exp_purchase",
+        "Seq_in_index": 1,
+        "Column_name": "order_purchase_timestamp",
+        "Collation": "A",
+        "Cardinality": 99023,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      }
+    ],
+    "OrderItems": [
+      {
+        "Table": "OrderItems",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 1,
+        "Column_name": "order_id",
+        "Collation": "A",
+        "Cardinality": 97930,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "OrderItems",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 2,
+        "Column_name": "order_item_id",
+        "Collation": "A",
+        "Cardinality": 111777,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "OrderItems",
+        "Non_unique": 1,
+        "Key_name": "ix_items_product",
+        "Seq_in_index": 1,
+        "Column_name": "product_id",
+        "Collation": "A",
+        "Cardinality": 33114,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "OrderItems",
+        "Non_unique": 1,
+        "Key_name": "ix_items_seller",
+        "Seq_in_index": 1,
+        "Column_name": "seller_id",
+        "Collation": "A",
+        "Cardinality": 2509,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      }
+    ],
+    "Payments": [
+      {
+        "Table": "Payments",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 1,
+        "Column_name": "order_id",
+        "Collation": "A",
+        "Cardinality": 96903,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "Payments",
+        "Non_unique": 0,
+        "Key_name": "PRIMARY",
+        "Seq_in_index": 2,
+        "Column_name": "payment_sequential",
+        "Collation": "A",
+        "Cardinality": 107832,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "Payments",
+        "Non_unique": 1,
+        "Key_name": "ix_exp_method_order",
+        "Seq_in_index": 1,
+        "Column_name": "payment_type",
+        "Collation": "A",
+        "Cardinality": 4,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      },
+      {
+        "Table": "Payments",
+        "Non_unique": 1,
+        "Key_name": "ix_exp_method_order",
+        "Seq_in_index": 2,
+        "Column_name": "order_id",
+        "Collation": "A",
+        "Cardinality": 102060,
+        "Sub_part": null,
+        "Packed": null,
+        "Null": "",
+        "Index_type": "BTREE",
+        "Comment": "",
+        "Index_comment": "",
+        "Visible": "YES",
+        "Expression": null
+      }
+    ]
+  },
+  "current_allocated_sizes": [
+    {
+      "TABLE_NAME": "CustomerRecords",
+      "DATA_LENGTH": 18432000,
+      "INDEX_LENGTH": 0
+    },
+    {
+      "TABLE_NAME": "OrderItems",
+      "DATA_LENGTH": 17383424,
+      "INDEX_LENGTH": 31653888
+    },
+    {
+      "TABLE_NAME": "Orders",
+      "DATA_LENGTH": 20529152,
+      "INDEX_LENGTH": 23740416
+    },
+    {
+      "TABLE_NAME": "Payments",
+      "DATA_LENGTH": 14221312,
+      "INDEX_LENGTH": 6864896
+    },
+    {
+      "TABLE_NAME": "Products",
+      "DATA_LENGTH": 4734976,
+      "INDEX_LENGTH": 0
+    },
+    {
+      "TABLE_NAME": "Sellers",
+      "DATA_LENGTH": 376832,
+      "INDEX_LENGTH": 0
+    }
+  ],
+  "config": [
+    {
+      "Variable_name": "innodb_buffer_pool_size",
+      "Value": "268435456"
+    },
+    {
+      "Variable_name": "innodb_page_size",
+      "Value": "16384"
+    },
+    {
+      "Variable_name": "skip_networking",
+      "Value": "ON"
+    }
+  ],
+  "browser_warnings": [
+    {
+      "level": "warn",
+      "message": "The input spec uses Vega-Lite v5.8.0, but the current version of Vega-Lite is v6.3.1.",
+      "timestamp": "2026-11-20T23:33:20.946Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Scale bindings are currently only supported for scales with unbinned, continuous domains.",
+      "timestamp": "2026-11-20T23:33:20.946Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_start\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:33:20.950Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_end\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:33:20.950Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "The input spec uses Vega-Lite v5.8.0, but the current version of Vega-Lite is v6.3.1.",
+      "timestamp": "2026-11-20T23:33:21.015Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Scale bindings are currently only supported for scales with unbinned, continuous domains.",
+      "timestamp": "2026-11-20T23:33:21.016Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_start\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:33:21.022Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_end\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:33:21.022Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "The input spec uses Vega-Lite v5.8.0, but the current version of Vega-Lite is v6.3.1.",
+      "timestamp": "2026-11-20T23:33:21.059Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Scale bindings are currently only supported for scales with unbinned, continuous domains.",
+      "timestamp": "2026-11-20T23:33:21.059Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_start\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:33:21.073Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_end\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:33:21.074Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "No script tag of type \"javascript/worker\" was found and \"useWorker\" is true. Not using web worker.",
+      "timestamp": "2026-11-20T23:33:45.596Z",
+      "url": "http://127.0.0.1:8551/static/js/index.BjCwMzj4.js"
+    },
+    {
+      "level": "warn",
+      "message": "The input spec uses Vega-Lite v5.8.0, but the current version of Vega-Lite is v6.3.1.",
+      "timestamp": "2026-11-20T23:34:51.414Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Scale bindings are currently only supported for scales with unbinned, continuous domains.",
+      "timestamp": "2026-11-20T23:34:51.417Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Dropping \"fit-x\" because spec has discrete width.",
+      "timestamp": "2026-11-20T23:34:51.419Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_start\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:34:51.424Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_end\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:34:51.424Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "The input spec uses Vega-Lite v5.8.0, but the current version of Vega-Lite is v6.3.1.",
+      "timestamp": "2026-11-20T23:34:51.452Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Scale bindings are currently only supported for scales with unbinned, continuous domains.",
+      "timestamp": "2026-11-20T23:34:51.453Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_start\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:34:51.457Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_end\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:34:51.457Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "The input spec uses Vega-Lite v5.8.0, but the current version of Vega-Lite is v6.3.1.",
+      "timestamp": "2026-11-20T23:34:51.626Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Scale bindings are currently only supported for scales with unbinned, continuous domains.",
+      "timestamp": "2026-11-20T23:34:51.627Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_start\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:34:51.630Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_end\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:34:51.630Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "The input spec uses Vega-Lite v5.8.0, but the current version of Vega-Lite is v6.3.1.",
+      "timestamp": "2026-11-20T23:35:17.586Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Scale bindings are currently only supported for scales with unbinned, continuous domains.",
+      "timestamp": "2026-11-20T23:35:17.587Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Dropping \"fit-x\" because spec has discrete width.",
+      "timestamp": "2026-11-20T23:35:17.588Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_start\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:35:17.592Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_end\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:35:17.592Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "The input spec uses Vega-Lite v5.8.0, but the current version of Vega-Lite is v6.3.1.",
+      "timestamp": "2026-11-20T23:35:17.714Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Scale bindings are currently only supported for scales with unbinned, continuous domains.",
+      "timestamp": "2026-11-20T23:35:17.714Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_start\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:35:17.718Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_end\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:35:17.718Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "The input spec uses Vega-Lite v5.8.0, but the current version of Vega-Lite is v6.3.1.",
+      "timestamp": "2026-11-20T23:35:17.752Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Scale bindings are currently only supported for scales with unbinned, continuous domains.",
+      "timestamp": "2026-11-20T23:35:17.752Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_start\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:35:17.756Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_end\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:35:17.756Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    }
+  ],
+  "restart_note": "manage.py stop completed normally; manage.py start returned MySQL 8.4.7; live count and independent query verification rerun after restart.",
+  "formal_supplementary": "evidence/supplementary/20261208T075345Z",
+  "scope_note": "Phase III repository: implementation, formal Q1/Q2 index matrix and supplementary sort/join/Q4 experiments."
+}

@@ -1,0 +1,270 @@
+{
+  "checked_at_utc": "2026-11-20T23:38:59.692Z",
+  "url": "http://127.0.0.1:8551",
+  "streamlit": "1.50.0",
+  "presentation_sections": [
+    "A · Data acquisition",
+    "B · Database",
+    "C · Query workload",
+    "D · Physical-design experiment",
+    "E · Query processing",
+    "Demo preparation"
+  ],
+  "desktop_requested": {
+    "width": 1440,
+    "height": 1000
+  },
+  "mobile_requested": {
+    "width": 390,
+    "height": 844
+  },
+  "mobile_observed_document_width": 390,
+  "mobile_observed_scroll_width": 390,
+  "flows": [
+    "A real source validation and live count comparison",
+    "B schema, relationships and samples",
+    "C all four query choices",
+    "D live comparison matched and restored indexes",
+    "E all three operator examples",
+    "preparation shows illustrated HTML and editable Markdown downloads",
+    "mobile navigation and no page overflow"
+  ],
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warn",
+      "message": "The input spec uses Vega-Lite v5.8.0, but the current version of Vega-Lite is v6.3.1.",
+      "timestamp": "2026-11-20T23:33:20.946Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Scale bindings are currently only supported for scales with unbinned, continuous domains.",
+      "timestamp": "2026-11-20T23:33:20.946Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_start\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:33:20.950Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_end\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:33:20.950Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "The input spec uses Vega-Lite v5.8.0, but the current version of Vega-Lite is v6.3.1.",
+      "timestamp": "2026-11-20T23:33:21.015Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Scale bindings are currently only supported for scales with unbinned, continuous domains.",
+      "timestamp": "2026-11-20T23:33:21.016Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_start\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:33:21.022Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_end\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:33:21.022Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "The input spec uses Vega-Lite v5.8.0, but the current version of Vega-Lite is v6.3.1.",
+      "timestamp": "2026-11-20T23:33:21.059Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Scale bindings are currently only supported for scales with unbinned, continuous domains.",
+      "timestamp": "2026-11-20T23:33:21.059Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_start\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:33:21.073Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_end\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:33:21.074Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "No script tag of type \"javascript/worker\" was found and \"useWorker\" is true. Not using web worker.",
+      "timestamp": "2026-11-20T23:33:45.596Z",
+      "url": "http://127.0.0.1:8551/static/js/index.BjCwMzj4.js"
+    },
+    {
+      "level": "warn",
+      "message": "The input spec uses Vega-Lite v5.8.0, but the current version of Vega-Lite is v6.3.1.",
+      "timestamp": "2026-11-20T23:34:51.414Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Scale bindings are currently only supported for scales with unbinned, continuous domains.",
+      "timestamp": "2026-11-20T23:34:51.417Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Dropping \"fit-x\" because spec has discrete width.",
+      "timestamp": "2026-11-20T23:34:51.419Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_start\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:34:51.424Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_end\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:34:51.424Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "The input spec uses Vega-Lite v5.8.0, but the current version of Vega-Lite is v6.3.1.",
+      "timestamp": "2026-11-20T23:34:51.452Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Scale bindings are currently only supported for scales with unbinned, continuous domains.",
+      "timestamp": "2026-11-20T23:34:51.453Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_start\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:34:51.457Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_end\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:34:51.457Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "The input spec uses Vega-Lite v5.8.0, but the current version of Vega-Lite is v6.3.1.",
+      "timestamp": "2026-11-20T23:34:51.626Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Scale bindings are currently only supported for scales with unbinned, continuous domains.",
+      "timestamp": "2026-11-20T23:34:51.627Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_start\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:34:51.630Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_end\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:34:51.630Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "The input spec uses Vega-Lite v5.8.0, but the current version of Vega-Lite is v6.3.1.",
+      "timestamp": "2026-11-20T23:35:17.586Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Scale bindings are currently only supported for scales with unbinned, continuous domains.",
+      "timestamp": "2026-11-20T23:35:17.587Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Dropping \"fit-x\" because spec has discrete width.",
+      "timestamp": "2026-11-20T23:35:17.588Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_start\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:35:17.592Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_end\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:35:17.592Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "The input spec uses Vega-Lite v5.8.0, but the current version of Vega-Lite is v6.3.1.",
+      "timestamp": "2026-11-20T23:35:17.714Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Scale bindings are currently only supported for scales with unbinned, continuous domains.",
+      "timestamp": "2026-11-20T23:35:17.714Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_start\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:35:17.718Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_end\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:35:17.718Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "The input spec uses Vega-Lite v5.8.0, but the current version of Vega-Lite is v6.3.1.",
+      "timestamp": "2026-11-20T23:35:17.752Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Scale bindings are currently only supported for scales with unbinned, continuous domains.",
+      "timestamp": "2026-11-20T23:35:17.752Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_start\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:35:17.756Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    },
+    {
+      "level": "warn",
+      "message": "WARN Infinite extent for field \"median_ms_end\": [Infinity, -Infinity]",
+      "timestamp": "2026-11-20T23:35:17.756Z",
+      "url": "http://127.0.0.1:8551/static/js/index.6xX1278W.js"
+    }
+  ],
+  "notes": "Actual website and 11 screenshots reviewed. HTML file URL preview is blocked by browser policy; no workaround attempted. HTML structure, embedded media and internal links checked locally."
+}

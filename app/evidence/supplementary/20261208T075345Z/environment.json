@@ -1,0 +1,82 @@
+{
+  "started_at_utc": "2026-12-08T07:53:45.640219+00:00",
+  "version": "8.4.7",
+  "python": "3.11.7",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "index_layout": {
+    "Orders": [
+      "PRIMARY",
+      "ix_exp_purchase",
+      "ix_exp_status_purchase",
+      "uq_orders_customer"
+    ],
+    "Payments": [
+      "PRIMARY",
+      "ix_exp_method_order"
+    ]
+  },
+  "counts": {
+    "CustomerRecords": 99441,
+    "Products": 32951,
+    "Sellers": 3095,
+    "Orders": 99441,
+    "OrderItems": 112650,
+    "Payments": 103886
+  },
+  "variables": [
+    {
+      "Variable_name": "innodb_buffer_pool_size",
+      "Value": "268435456"
+    },
+    {
+      "Variable_name": "internal_tmp_mem_storage_engine",
+      "Value": "TempTable"
+    },
+    {
+      "Variable_name": "join_buffer_size",
+      "Value": "262144"
+    },
+    {
+      "Variable_name": "max_heap_table_size",
+      "Value": "16777216"
+    },
+    {
+      "Variable_name": "optimizer_switch",
+      "Value": "index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on"
+    },
+    {
+      "Variable_name": "sort_buffer_size",
+      "Value": "262144"
+    },
+    {
+      "Variable_name": "temptable_max_ram",
+      "Value": "1073741824"
+    },
+    {
+      "Variable_name": "tmp_table_size",
+      "Value": "16777216"
+    }
+  ],
+  "method": {
+    "repetitions": 10,
+    "warmups_per_cell_visit": 2,
+    "seed": 5512027,
+    "windows": {
+      "narrow": [
+        "2018-02-01",
+        "2018-03-01"
+      ],
+      "wide": [
+        "2018-01-01",
+        "2018-07-01"
+      ],
+      "full": [
+        "2016-01-01",
+        "2019-01-01"
+      ]
+    },
+    "timing": "perf_counter_ns around execute + full fetch on an existing Unix-socket connection; status counters, plans and traces are read outside the timed interval",
+    "order": "cells shuffled within each repetition round; no DDL during the run; demo index layout fixed",
+    "correctness": "every warm-up and timed result hash must equal the independent CSV reference"
+  }
+}

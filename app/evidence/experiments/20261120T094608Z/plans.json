@@ -1,0 +1,3465 @@
+[
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "sql": "SELECT o.order_id, o.order_status, o.order_purchase_timestamp\nFROM Orders o WHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND o.order_status=%s ORDER BY o.order_purchase_timestamp DESC, o.order_id DESC LIMIT 50",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "canceled"
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=41.7 rows=50)\n    -> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=41.7 rows=190)\n        -> Covering index range scan on o using ix_exp_status_purchase over (order_status = 'canceled' AND '2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00') (reverse)  (cost=41.7 rows=190)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=41.7 rows=50) (actual time=0.00983..0.0358 rows=50 loops=1)\n    -> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=41.7 rows=190) (actual time=0.00962..0.0331 rows=50 loops=1)\n        -> Covering index range scan on o using ix_exp_status_purchase over (order_status = 'canceled' AND '2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00') (reverse)  (cost=41.7 rows=190) (actual time=0.00896..0.0227 rows=50 loops=1)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "ix_exp_status_purchase",
+        "key": "ix_exp_status_purchase",
+        "key_len": "87",
+        "ref": null,
+        "rows": 190,
+        "filtered": 100.0,
+        "Extra": "Using where; Backward index scan; Using index"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Limit: 50 row(s)",
+        "first_row_ms": 0.00983,
+        "last_row_ms": 0.0358,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 0.00962,
+        "last_row_ms": 0.0331,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Covering index range scan on o using ix_exp_status_purchase over (order_status = 'canceled' AND '2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00') (reverse)",
+        "first_row_ms": 0.00896,
+        "last_row_ms": 0.0227,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      }
+    ]
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "sql": "SELECT o.order_id, o.order_status, o.order_purchase_timestamp\nFROM Orders o WHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND o.order_status=%s ORDER BY o.order_purchase_timestamp DESC, o.order_id DESC LIMIT 50",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "delivered"
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=10582 rows=50)\n    -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10582 rows=49331)\n        -> Covering index range scan on o using ix_exp_status_purchase over (order_status = 'delivered' AND '2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00') (reverse)  (cost=10582 rows=49331)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=10582 rows=50) (actual time=0.167..0.19 rows=50 loops=1)\n    -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10582 rows=49331) (actual time=0.167..0.187 rows=50 loops=1)\n        -> Covering index range scan on o using ix_exp_status_purchase over (order_status = 'delivered' AND '2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00') (reverse)  (cost=10582 rows=49331) (actual time=0.166..0.175 rows=50 loops=1)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "ix_exp_status_purchase",
+        "key": "ix_exp_status_purchase",
+        "key_len": "87",
+        "ref": null,
+        "rows": 49331,
+        "filtered": 100.0,
+        "Extra": "Using where; Backward index scan; Using index"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Limit: 50 row(s)",
+        "first_row_ms": 0.167,
+        "last_row_ms": 0.19,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 0.167,
+        "last_row_ms": 0.187,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Covering index range scan on o using ix_exp_status_purchase over (order_status = 'delivered' AND '2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00') (reverse)",
+        "first_row_ms": 0.166,
+        "last_row_ms": 0.175,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      }
+    ]
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "sql": "SELECT o.order_id, o.order_status, o.order_purchase_timestamp\nFROM Orders o WHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND o.order_status=%s ORDER BY o.order_purchase_timestamp DESC, o.order_id DESC LIMIT 50",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "delivered"
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=2707 rows=50)\n    -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2707 rows=12616)\n        -> Covering index range scan on o using ix_exp_status_purchase over (order_status = 'delivered' AND '2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00') (reverse)  (cost=2707 rows=12616)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=2707 rows=50) (actual time=0.149..0.171 rows=50 loops=1)\n    -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2707 rows=12616) (actual time=0.149..0.168 rows=50 loops=1)\n        -> Covering index range scan on o using ix_exp_status_purchase over (order_status = 'delivered' AND '2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00') (reverse)  (cost=2707 rows=12616) (actual time=0.148..0.157 rows=50 loops=1)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "ix_exp_status_purchase",
+        "key": "ix_exp_status_purchase",
+        "key_len": "87",
+        "ref": null,
+        "rows": 12616,
+        "filtered": 100.0,
+        "Extra": "Using where; Backward index scan; Using index"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Limit: 50 row(s)",
+        "first_row_ms": 0.149,
+        "last_row_ms": 0.171,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 0.149,
+        "last_row_ms": 0.168,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Covering index range scan on o using ix_exp_status_purchase over (order_status = 'delivered' AND '2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00') (reverse)",
+        "first_row_ms": 0.148,
+        "last_row_ms": 0.157,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      }
+    ]
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "sql": "SELECT o.order_id, o.order_status, o.order_purchase_timestamp\nFROM Orders o WHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND o.order_status=%s ORDER BY o.order_purchase_timestamp DESC, o.order_id DESC LIMIT 50",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "canceled"
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=16.7 rows=50)\n    -> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=16.7 rows=73)\n        -> Covering index range scan on o using ix_exp_status_purchase over (order_status = 'canceled' AND '2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00') (reverse)  (cost=16.7 rows=73)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=16.7 rows=50) (actual time=0.00967..0.0359 rows=50 loops=1)\n    -> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=16.7 rows=73) (actual time=0.0095..0.0333 rows=50 loops=1)\n        -> Covering index range scan on o using ix_exp_status_purchase over (order_status = 'canceled' AND '2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00') (reverse)  (cost=16.7 rows=73) (actual time=0.00904..0.023 rows=50 loops=1)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "ix_exp_status_purchase",
+        "key": "ix_exp_status_purchase",
+        "key_len": "87",
+        "ref": null,
+        "rows": 73,
+        "filtered": 100.0,
+        "Extra": "Using where; Backward index scan; Using index"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Limit: 50 row(s)",
+        "first_row_ms": 0.00967,
+        "last_row_ms": 0.0359,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 0.0095,
+        "last_row_ms": 0.0333,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Covering index range scan on o using ix_exp_status_purchase over (order_status = 'canceled' AND '2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00') (reverse)",
+        "first_row_ms": 0.00904,
+        "last_row_ms": 0.023,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      }
+    ]
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "sql": "SELECT o.order_id, o.order_status, o.order_purchase_timestamp\nFROM Orders o WHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND o.order_status=%s ORDER BY o.order_purchase_timestamp DESC, o.order_id DESC LIMIT 50",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "delivered"
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=10362 rows=50)\n    -> Filter: (o.order_status = 'delivered')  (cost=10362 rows=5024)\n        -> Index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00') (reverse), with index condition: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10362 rows=50243)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=10362 rows=50) (actual time=1.38..1.39 rows=50 loops=1)\n    -> Filter: (o.order_status = 'delivered')  (cost=10362 rows=5024) (actual time=1.38..1.39 rows=50 loops=1)\n        -> Index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00') (reverse), with index condition: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10362 rows=50243) (actual time=1.38..1.38 rows=51 loops=1)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "ix_exp_purchase",
+        "key": "ix_exp_purchase",
+        "key_len": "5",
+        "ref": null,
+        "rows": 50243,
+        "filtered": 10.0,
+        "Extra": "Using index condition; Using where; Backward index scan"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Limit: 50 row(s)",
+        "first_row_ms": 1.38,
+        "last_row_ms": 1.39,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: (o.order_status = 'delivered')",
+        "first_row_ms": 1.38,
+        "last_row_ms": 1.39,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00') (reverse), with index condition: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 1.38,
+        "last_row_ms": 1.38,
+        "actual_rows_per_loop": 51.0,
+        "loops": 1
+      }
+    ]
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "sql": "SELECT o.order_id, o.order_status, o.order_purchase_timestamp\nFROM Orders o WHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND o.order_status=%s ORDER BY o.order_purchase_timestamp DESC, o.order_id DESC LIMIT 50",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "canceled"
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=5615 rows=50)\n    -> Filter: (o.order_status = 'canceled')  (cost=5615 rows=1248)\n        -> Index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00') (reverse), with index condition: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=5615 rows=12478)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=5615 rows=50) (actual time=1.66..10.1 rows=50 loops=1)\n    -> Filter: (o.order_status = 'canceled')  (cost=5615 rows=1248) (actual time=1.66..10.1 rows=50 loops=1)\n        -> Index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00') (reverse), with index condition: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=5615 rows=12478) (actual time=1.63..9.87 rows=4909 loops=1)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "ix_exp_purchase",
+        "key": "ix_exp_purchase",
+        "key_len": "5",
+        "ref": null,
+        "rows": 12478,
+        "filtered": 10.0,
+        "Extra": "Using index condition; Using where; Backward index scan"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Limit: 50 row(s)",
+        "first_row_ms": 1.66,
+        "last_row_ms": 10.1,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: (o.order_status = 'canceled')",
+        "first_row_ms": 1.66,
+        "last_row_ms": 10.1,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00') (reverse), with index condition: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 1.63,
+        "last_row_ms": 9.87,
+        "actual_rows_per_loop": 4909.0,
+        "loops": 1
+      }
+    ]
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "sql": "SELECT o.order_id, o.order_status, o.order_purchase_timestamp\nFROM Orders o WHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND o.order_status=%s ORDER BY o.order_purchase_timestamp DESC, o.order_id DESC LIMIT 50",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "canceled"
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=10362 rows=50)\n    -> Filter: (o.order_status = 'canceled')  (cost=10362 rows=5024)\n        -> Index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00') (reverse), with index condition: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10362 rows=50243)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=10362 rows=50) (actual time=1.38..26.8 rows=50 loops=1)\n    -> Filter: (o.order_status = 'canceled')  (cost=10362 rows=5024) (actual time=1.38..26.8 rows=50 loops=1)\n        -> Index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00') (reverse), with index condition: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10362 rows=50243) (actual time=1.34..26.1 rows=15678 loops=1)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "ix_exp_purchase",
+        "key": "ix_exp_purchase",
+        "key_len": "5",
+        "ref": null,
+        "rows": 50243,
+        "filtered": 10.0,
+        "Extra": "Using index condition; Using where; Backward index scan"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Limit: 50 row(s)",
+        "first_row_ms": 1.38,
+        "last_row_ms": 26.8,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: (o.order_status = 'canceled')",
+        "first_row_ms": 1.38,
+        "last_row_ms": 26.8,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00') (reverse), with index condition: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 1.34,
+        "last_row_ms": 26.1,
+        "actual_rows_per_loop": 15678.0,
+        "loops": 1
+      }
+    ]
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "sql": "SELECT o.order_id, o.order_status, o.order_purchase_timestamp\nFROM Orders o WHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND o.order_status=%s ORDER BY o.order_purchase_timestamp DESC, o.order_id DESC LIMIT 50",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "delivered"
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=5615 rows=50)\n    -> Filter: (o.order_status = 'delivered')  (cost=5615 rows=1248)\n        -> Index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00') (reverse), with index condition: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=5615 rows=12478)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=5615 rows=50) (actual time=1.28..1.3 rows=50 loops=1)\n    -> Filter: (o.order_status = 'delivered')  (cost=5615 rows=1248) (actual time=1.28..1.3 rows=50 loops=1)\n        -> Index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00') (reverse), with index condition: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=5615 rows=12478) (actual time=1.28..1.29 rows=52 loops=1)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "ix_exp_purchase",
+        "key": "ix_exp_purchase",
+        "key_len": "5",
+        "ref": null,
+        "rows": 12478,
+        "filtered": 10.0,
+        "Extra": "Using index condition; Using where; Backward index scan"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Limit: 50 row(s)",
+        "first_row_ms": 1.28,
+        "last_row_ms": 1.3,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: (o.order_status = 'delivered')",
+        "first_row_ms": 1.28,
+        "last_row_ms": 1.3,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00') (reverse), with index condition: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 1.28,
+        "last_row_ms": 1.29,
+        "actual_rows_per_loop": 52.0,
+        "loops": 1
+      }
+    ]
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "delivered",
+    "sql": "SELECT o.order_id, o.order_status, o.order_purchase_timestamp\nFROM Orders o WHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND o.order_status=%s ORDER BY o.order_purchase_timestamp DESC, o.order_id DESC LIMIT 50",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "delivered"
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=9804 rows=50)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=9804 rows=94906)\n        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=9804 rows=94906)\n            -> Table scan on o  (cost=9804 rows=94906)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=9804 rows=50) (actual time=40.3..40.3 rows=50 loops=1)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=9804 rows=94906) (actual time=40.3..40.3 rows=50 loops=1)\n        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=9804 rows=94906) (actual time=0.132..39.1 rows=6555 loops=1)\n            -> Table scan on o  (cost=9804 rows=94906) (actual time=0.127..22 rows=99441 loops=1)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": null,
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 94906,
+        "filtered": 1.11,
+        "Extra": "Using where; Using filesort"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Limit: 50 row(s)",
+        "first_row_ms": 40.3,
+        "last_row_ms": 40.3,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk",
+        "first_row_ms": 40.3,
+        "last_row_ms": 40.3,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 0.132,
+        "last_row_ms": 39.1,
+        "actual_rows_per_loop": 6555.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Table scan on o",
+        "first_row_ms": 0.127,
+        "last_row_ms": 22.0,
+        "actual_rows_per_loop": 99441.0,
+        "loops": 1
+      }
+    ]
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "delivered",
+    "sql": "SELECT o.order_id, o.order_status, o.order_purchase_timestamp\nFROM Orders o WHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND o.order_status=%s ORDER BY o.order_purchase_timestamp DESC, o.order_id DESC LIMIT 50",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "delivered"
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=9804 rows=50)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=9804 rows=94906)\n        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9804 rows=94906)\n            -> Table scan on o  (cost=9804 rows=94906)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=9804 rows=50) (actual time=46.7..46.7 rows=50 loops=1)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=9804 rows=94906) (actual time=46.7..46.7 rows=50 loops=1)\n        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9804 rows=94906) (actual time=0.136..40.1 rows=40273 loops=1)\n            -> Table scan on o  (cost=9804 rows=94906) (actual time=0.134..21.9 rows=99441 loops=1)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": null,
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 94906,
+        "filtered": 1.11,
+        "Extra": "Using where; Using filesort"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Limit: 50 row(s)",
+        "first_row_ms": 46.7,
+        "last_row_ms": 46.7,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk",
+        "first_row_ms": 46.7,
+        "last_row_ms": 46.7,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 0.136,
+        "last_row_ms": 40.1,
+        "actual_rows_per_loop": 40273.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Table scan on o",
+        "first_row_ms": 0.134,
+        "last_row_ms": 21.9,
+        "actual_rows_per_loop": 99441.0,
+        "loops": 1
+      }
+    ]
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "canceled",
+    "sql": "SELECT o.order_id, o.order_status, o.order_purchase_timestamp\nFROM Orders o WHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND o.order_status=%s ORDER BY o.order_purchase_timestamp DESC, o.order_id DESC LIMIT 50",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "canceled"
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=9804 rows=50)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=9804 rows=94906)\n        -> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=9804 rows=94906)\n            -> Table scan on o  (cost=9804 rows=94906)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=9804 rows=50) (actual time=26.7..26.7 rows=50 loops=1)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=9804 rows=94906) (actual time=26.7..26.7 rows=50 loops=1)\n        -> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=9804 rows=94906) (actual time=0.201..26.6 rows=73 loops=1)\n            -> Table scan on o  (cost=9804 rows=94906) (actual time=0.132..21.8 rows=99441 loops=1)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": null,
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 94906,
+        "filtered": 1.11,
+        "Extra": "Using where; Using filesort"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Limit: 50 row(s)",
+        "first_row_ms": 26.7,
+        "last_row_ms": 26.7,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk",
+        "first_row_ms": 26.7,
+        "last_row_ms": 26.7,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 0.201,
+        "last_row_ms": 26.6,
+        "actual_rows_per_loop": 73.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Table scan on o",
+        "first_row_ms": 0.132,
+        "last_row_ms": 21.8,
+        "actual_rows_per_loop": 99441.0,
+        "loops": 1
+      }
+    ]
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "canceled",
+    "sql": "SELECT o.order_id, o.order_status, o.order_purchase_timestamp\nFROM Orders o WHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND o.order_status=%s ORDER BY o.order_purchase_timestamp DESC, o.order_id DESC LIMIT 50",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "canceled"
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=9804 rows=50)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=9804 rows=94906)\n        -> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9804 rows=94906)\n            -> Table scan on o  (cost=9804 rows=94906)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=9804 rows=50) (actual time=26.6..26.6 rows=50 loops=1)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=9804 rows=94906) (actual time=26.6..26.6 rows=50 loops=1)\n        -> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9804 rows=94906) (actual time=0.164..26.6 rows=190 loops=1)\n            -> Table scan on o  (cost=9804 rows=94906) (actual time=0.131..21.7 rows=99441 loops=1)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": null,
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 94906,
+        "filtered": 1.11,
+        "Extra": "Using where; Using filesort"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Limit: 50 row(s)",
+        "first_row_ms": 26.6,
+        "last_row_ms": 26.6,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk",
+        "first_row_ms": 26.6,
+        "last_row_ms": 26.6,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 0.164,
+        "last_row_ms": 26.6,
+        "actual_rows_per_loop": 190.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Table scan on o",
+        "first_row_ms": 0.131,
+        "last_row_ms": 21.7,
+        "actual_rows_per_loop": 99441.0,
+        "loops": 1
+      }
+    ]
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "canceled",
+    "sql": "SELECT o.order_id, o.order_status, o.order_purchase_timestamp\nFROM Orders o WHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND o.order_status=%s ORDER BY o.order_purchase_timestamp DESC, o.order_id DESC LIMIT 50",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "canceled"
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=10266 rows=50)\n    -> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10266 rows=4786)\n        -> Covering index range scan on o using ix_exp_purchase_status over ('2018-01-01 00:00:00' <= order_purchase_timestamp <= '2018-07-01 00:00:00' AND 'canceled' <= order_status) (reverse)  (cost=10266 rows=47855)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=10266 rows=50) (actual time=0.187..4.84 rows=50 loops=1)\n    -> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10266 rows=4786) (actual time=0.187..4.84 rows=50 loops=1)\n        -> Covering index range scan on o using ix_exp_purchase_status over ('2018-01-01 00:00:00' <= order_purchase_timestamp <= '2018-07-01 00:00:00' AND 'canceled' <= order_status) (reverse)  (cost=10266 rows=47855) (actual time=0.149..4.1 rows=15678 loops=1)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "ix_exp_purchase_status",
+        "key": "ix_exp_purchase_status",
+        "key_len": "87",
+        "ref": null,
+        "rows": 47855,
+        "filtered": 10.0,
+        "Extra": "Using where; Backward index scan; Using index"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Limit: 50 row(s)",
+        "first_row_ms": 0.187,
+        "last_row_ms": 4.84,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 0.187,
+        "last_row_ms": 4.84,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Covering index range scan on o using ix_exp_purchase_status over ('2018-01-01 00:00:00' <= order_purchase_timestamp <= '2018-07-01 00:00:00' AND 'canceled' <= order_status) (reverse)",
+        "first_row_ms": 0.149,
+        "last_row_ms": 4.1,
+        "actual_rows_per_loop": 15678.0,
+        "loops": 1
+      }
+    ]
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "delivered",
+    "sql": "SELECT o.order_id, o.order_status, o.order_purchase_timestamp\nFROM Orders o WHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND o.order_status=%s ORDER BY o.order_purchase_timestamp DESC, o.order_id DESC LIMIT 50",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "delivered"
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=10266 rows=50)\n    -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10266 rows=4786)\n        -> Covering index range scan on o using ix_exp_purchase_status over ('2018-01-01 00:00:00' <= order_purchase_timestamp <= '2018-07-01 00:00:00' AND 'delivered' <= order_status) (reverse)  (cost=10266 rows=47855)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=10266 rows=50) (actual time=0.148..0.166 rows=50 loops=1)\n    -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10266 rows=4786) (actual time=0.148..0.162 rows=50 loops=1)\n        -> Covering index range scan on o using ix_exp_purchase_status over ('2018-01-01 00:00:00' <= order_purchase_timestamp <= '2018-07-01 00:00:00' AND 'delivered' <= order_status) (reverse)  (cost=10266 rows=47855) (actual time=0.147..0.152 rows=51 loops=1)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "ix_exp_purchase_status",
+        "key": "ix_exp_purchase_status",
+        "key_len": "87",
+        "ref": null,
+        "rows": 47855,
+        "filtered": 10.0,
+        "Extra": "Using where; Backward index scan; Using index"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Limit: 50 row(s)",
+        "first_row_ms": 0.148,
+        "last_row_ms": 0.166,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 0.148,
+        "last_row_ms": 0.162,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Covering index range scan on o using ix_exp_purchase_status over ('2018-01-01 00:00:00' <= order_purchase_timestamp <= '2018-07-01 00:00:00' AND 'delivered' <= order_status) (reverse)",
+        "first_row_ms": 0.147,
+        "last_row_ms": 0.152,
+        "actual_rows_per_loop": 51.0,
+        "loops": 1
+      }
+    ]
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "delivered",
+    "sql": "SELECT o.order_id, o.order_status, o.order_purchase_timestamp\nFROM Orders o WHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND o.order_status=%s ORDER BY o.order_purchase_timestamp DESC, o.order_id DESC LIMIT 50",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "delivered"
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=2719 rows=50)\n    -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2719 rows=1267)\n        -> Covering index range scan on o using ix_exp_purchase_status over ('2018-02-01 00:00:00' <= order_purchase_timestamp <= '2018-03-01 00:00:00' AND 'delivered' <= order_status) (reverse)  (cost=2719 rows=12674)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=2719 rows=50) (actual time=0.147..0.164 rows=50 loops=1)\n    -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2719 rows=1267) (actual time=0.146..0.161 rows=50 loops=1)\n        -> Covering index range scan on o using ix_exp_purchase_status over ('2018-02-01 00:00:00' <= order_purchase_timestamp <= '2018-03-01 00:00:00' AND 'delivered' <= order_status) (reverse)  (cost=2719 rows=12674) (actual time=0.146..0.15 rows=52 loops=1)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "ix_exp_purchase_status",
+        "key": "ix_exp_purchase_status",
+        "key_len": "87",
+        "ref": null,
+        "rows": 12674,
+        "filtered": 10.0,
+        "Extra": "Using where; Backward index scan; Using index"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Limit: 50 row(s)",
+        "first_row_ms": 0.147,
+        "last_row_ms": 0.164,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 0.146,
+        "last_row_ms": 0.161,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Covering index range scan on o using ix_exp_purchase_status over ('2018-02-01 00:00:00' <= order_purchase_timestamp <= '2018-03-01 00:00:00' AND 'delivered' <= order_status) (reverse)",
+        "first_row_ms": 0.146,
+        "last_row_ms": 0.15,
+        "actual_rows_per_loop": 52.0,
+        "loops": 1
+      }
+    ]
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "canceled",
+    "sql": "SELECT o.order_id, o.order_status, o.order_purchase_timestamp\nFROM Orders o WHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND o.order_status=%s ORDER BY o.order_purchase_timestamp DESC, o.order_id DESC LIMIT 50",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "canceled"
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=2719 rows=50)\n    -> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2719 rows=1267)\n        -> Covering index range scan on o using ix_exp_purchase_status over ('2018-02-01 00:00:00' <= order_purchase_timestamp <= '2018-03-01 00:00:00' AND 'canceled' <= order_status) (reverse)  (cost=2719 rows=12674)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=2719 rows=50) (actual time=0.174..1.52 rows=50 loops=1)\n    -> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2719 rows=1267) (actual time=0.174..1.52 rows=50 loops=1)\n        -> Covering index range scan on o using ix_exp_purchase_status over ('2018-02-01 00:00:00' <= order_purchase_timestamp <= '2018-03-01 00:00:00' AND 'canceled' <= order_status) (reverse)  (cost=2719 rows=12674) (actual time=0.146..1.29 rows=4909 loops=1)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "ix_exp_purchase_status",
+        "key": "ix_exp_purchase_status",
+        "key_len": "87",
+        "ref": null,
+        "rows": 12674,
+        "filtered": 10.0,
+        "Extra": "Using where; Backward index scan; Using index"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Limit: 50 row(s)",
+        "first_row_ms": 0.174,
+        "last_row_ms": 1.52,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_status = 'canceled') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 0.174,
+        "last_row_ms": 1.52,
+        "actual_rows_per_loop": 50.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Covering index range scan on o using ix_exp_purchase_status over ('2018-02-01 00:00:00' <= order_purchase_timestamp <= '2018-03-01 00:00:00' AND 'canceled' <= order_status) (reverse)",
+        "first_row_ms": 0.146,
+        "last_row_ms": 1.29,
+        "actual_rows_per_loop": 4909.0,
+        "loops": 1
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=29035 rows=55768)\n                    -> Nested loop inner join  (cost=29035 rows=55768)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10556 rows=51611)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')  (cost=10556 rows=51611)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.08)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=143..143 rows=4 loops=1)\n    -> Stream results  (actual time=124..143 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=124..143 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=121..124 rows=42790 loops=1)\n                -> Stream results  (cost=29035 rows=55768) (actual time=0.111..101 rows=42790 loops=1)\n                    -> Nested loop inner join  (cost=29035 rows=55768) (actual time=0.109..94.3 rows=42790 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10556 rows=51611) (actual time=0.101..12.5 rows=41187 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')  (cost=10556 rows=51611) (actual time=0.1..8.25 rows=41187 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.08) (actual time=0.00156..0.00184 rows=1.04 loops=41187)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "PRIMARY,ix_exp_purchase",
+        "key": "ix_exp_purchase",
+        "key_len": "5",
+        "ref": null,
+        "rows": 51611,
+        "filtered": 100.0,
+        "Extra": "Using where; Using index; Using temporary; Using filesort"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY,ix_exp_method_order",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": null
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=143..143 rows=4 loops=1)",
+        "first_row_ms": 143.0,
+        "last_row_ms": 143.0,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Stream results  (actual time=124..143 rows=4 loops=1)",
+        "first_row_ms": 124.0,
+        "last_row_ms": 143.0,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=124..143 rows=4 loops=1)",
+        "first_row_ms": 124.0,
+        "last_row_ms": 143.0,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Sort: p.payment_type  (actual time=121..124 rows=42790 loops=1)",
+        "first_row_ms": 121.0,
+        "last_row_ms": 124.0,
+        "actual_rows_per_loop": 42790.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Stream results",
+        "first_row_ms": 0.111,
+        "last_row_ms": 101.0,
+        "actual_rows_per_loop": 42790.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 0.109,
+        "last_row_ms": 94.3,
+        "actual_rows_per_loop": 42790.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 0.101,
+        "last_row_ms": 12.5,
+        "actual_rows_per_loop": 41187.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')",
+        "first_row_ms": 0.1,
+        "last_row_ms": 8.25,
+        "actual_rows_per_loop": 41187.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index lookup on p using PRIMARY (order_id=o.order_id)",
+        "first_row_ms": 0.00156,
+        "last_row_ms": 0.00184,
+        "actual_rows_per_loop": 1.04,
+        "loops": 41187
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=27280 rows=1)\n    -> Nested loop inner join  (cost=24617 rows=26628)\n        -> Index lookup on p using ix_exp_method_order (payment_type='credit_card')  (cost=5977 rows=53257)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=27280 rows=1) (actual time=251..251 rows=1 loops=1)\n    -> Nested loop inner join  (cost=24617 rows=26628) (actual time=1.01..241 rows=32229 loops=1)\n        -> Index lookup on p using ix_exp_method_order (payment_type='credit_card')  (cost=5977 rows=53257) (actual time=1..108 rows=76795 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00159..0.00162 rows=0.42 loops=76795)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.0014..0.00143 rows=1 loops=76795)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY,ix_exp_method_order",
+        "key": "ix_exp_method_order",
+        "key_len": "122",
+        "ref": "const",
+        "rows": 53257,
+        "filtered": 100.0,
+        "Extra": null
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY,ix_exp_purchase",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.p.order_id",
+        "rows": 1,
+        "filtered": 50.0,
+        "Extra": "Using where"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)",
+        "first_row_ms": 251.0,
+        "last_row_ms": 251.0,
+        "actual_rows_per_loop": 1.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 1.01,
+        "last_row_ms": 241.0,
+        "actual_rows_per_loop": 32229.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index lookup on p using ix_exp_method_order (payment_type='credit_card')",
+        "first_row_ms": 1.0,
+        "last_row_ms": 108.0,
+        "actual_rows_per_loop": 76795.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 0.00159,
+        "last_row_ms": 0.00162,
+        "actual_rows_per_loop": 0.42,
+        "loops": 76795
+      },
+      {
+        "operation": "-> Single-row index lookup on o using PRIMARY (order_id=p.order_id)",
+        "first_row_ms": 0.0014,
+        "last_row_ms": 0.00143,
+        "actual_rows_per_loop": 1.0,
+        "loops": 76795
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=7021 rows=13483)\n                    -> Nested loop inner join  (cost=7021 rows=13483)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2553 rows=12478)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2553 rows=12478)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.08)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=21.6..21.6 rows=4 loops=1)\n    -> Stream results  (actual time=19..21.6 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=19..21.6 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=18.4..19 rows=6952 loops=1)\n                -> Stream results  (cost=7021 rows=13483) (actual time=0.099..16.2 rows=6952 loops=1)\n                    -> Nested loop inner join  (cost=7021 rows=13483) (actual time=0.0983..15 rows=6952 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2553 rows=12478) (actual time=0.0941..2.03 rows=6728 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2553 rows=12478) (actual time=0.0936..1.34 rows=6728 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.08) (actual time=0.00151..0.00178 rows=1.03 loops=6728)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "PRIMARY,ix_exp_purchase",
+        "key": "ix_exp_purchase",
+        "key_len": "5",
+        "ref": null,
+        "rows": 12478,
+        "filtered": 100.0,
+        "Extra": "Using where; Using index; Using temporary; Using filesort"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY,ix_exp_method_order",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": null
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=21.6..21.6 rows=4 loops=1)",
+        "first_row_ms": 21.6,
+        "last_row_ms": 21.6,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Stream results  (actual time=19..21.6 rows=4 loops=1)",
+        "first_row_ms": 19.0,
+        "last_row_ms": 21.6,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=19..21.6 rows=4 loops=1)",
+        "first_row_ms": 19.0,
+        "last_row_ms": 21.6,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Sort: p.payment_type  (actual time=18.4..19 rows=6952 loops=1)",
+        "first_row_ms": 18.4,
+        "last_row_ms": 19.0,
+        "actual_rows_per_loop": 6952.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Stream results",
+        "first_row_ms": 0.099,
+        "last_row_ms": 16.2,
+        "actual_rows_per_loop": 6952.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 0.0983,
+        "last_row_ms": 15.0,
+        "actual_rows_per_loop": 6952.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 0.0941,
+        "last_row_ms": 2.03,
+        "actual_rows_per_loop": 6728.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')",
+        "first_row_ms": 0.0936,
+        "last_row_ms": 1.34,
+        "actual_rows_per_loop": 6728.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index lookup on p using PRIMARY (order_id=o.order_id)",
+        "first_row_ms": 0.00151,
+        "last_row_ms": 0.00178,
+        "actual_rows_per_loop": 1.03,
+        "loops": 6728
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5600 rows=1)\n    -> Nested loop inner join  (cost=5470 rows=1295)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.121)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5600 rows=1) (actual time=16.1..16.1 rows=1 loops=1)\n    -> Nested loop inner join  (cost=5470 rows=1295) (actual time=1.13..16 rows=305 loops=1)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710) (actual time=1.05..8.4 rows=5775 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.121) (actual time=0.00122..0.00122 rows=0.0528 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00102..0.00105 rows=1 loops=5775)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY,ix_exp_method_order",
+        "key": "ix_exp_method_order",
+        "key_len": "122",
+        "ref": "const",
+        "rows": 10710,
+        "filtered": 100.0,
+        "Extra": null
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY,ix_exp_purchase",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.p.order_id",
+        "rows": 1,
+        "filtered": 12.09,
+        "Extra": "Using where"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)",
+        "first_row_ms": 16.1,
+        "last_row_ms": 16.1,
+        "actual_rows_per_loop": 1.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 1.13,
+        "last_row_ms": 16.0,
+        "actual_rows_per_loop": 305.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index lookup on p using ix_exp_method_order (payment_type='voucher')",
+        "first_row_ms": 1.05,
+        "last_row_ms": 8.4,
+        "actual_rows_per_loop": 5775.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 0.00122,
+        "last_row_ms": 0.00122,
+        "actual_rows_per_loop": 0.0528,
+        "loops": 5775
+      },
+      {
+        "operation": "-> Single-row index lookup on o using PRIMARY (order_id=p.order_id)",
+        "first_row_ms": 0.00102,
+        "last_row_ms": 0.00105,
+        "actual_rows_per_loop": 1.0,
+        "loops": 5775
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=7695 rows=1)\n    -> Nested loop inner join  (cost=7021 rows=6741)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2553 rows=12478)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2553 rows=12478)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.54)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.08)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=7695 rows=1) (actual time=18.2..18.2 rows=1 loops=1)\n    -> Nested loop inner join  (cost=7021 rows=6741) (actual time=0.0984..16.6 rows=5253 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2553 rows=12478) (actual time=0.0944..2.07 rows=6728 loops=1)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2553 rows=12478) (actual time=0.0937..1.35 rows=6728 loops=1)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.54) (actual time=0.00176..0.00202 rows=0.781 loops=6728)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.08) (actual time=0.00148..0.00176 rows=1.03 loops=6728)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "PRIMARY,ix_exp_purchase",
+        "key": "ix_exp_purchase",
+        "key_len": "5",
+        "ref": null,
+        "rows": 12478,
+        "filtered": 100.0,
+        "Extra": "Using where; Using index"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY,ix_exp_method_order",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 1,
+        "filtered": 50.0,
+        "Extra": "Using where"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)",
+        "first_row_ms": 18.2,
+        "last_row_ms": 18.2,
+        "actual_rows_per_loop": 1.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 0.0984,
+        "last_row_ms": 16.6,
+        "actual_rows_per_loop": 5253.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 0.0944,
+        "last_row_ms": 2.07,
+        "actual_rows_per_loop": 6728.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')",
+        "first_row_ms": 0.0937,
+        "last_row_ms": 1.35,
+        "actual_rows_per_loop": 6728.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: (p.payment_type = 'credit_card')",
+        "first_row_ms": 0.00176,
+        "last_row_ms": 0.00202,
+        "actual_rows_per_loop": 0.781,
+        "loops": 6728
+      },
+      {
+        "operation": "-> Index lookup on p using PRIMARY (order_id=o.order_id)",
+        "first_row_ms": 0.00148,
+        "last_row_ms": 0.00176,
+        "actual_rows_per_loop": 1.03,
+        "loops": 6728
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=6006 rows=1)\n    -> Nested loop inner join  (cost=5470 rows=5355)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=6006 rows=1) (actual time=16.7..16.7 rows=1 loops=1)\n    -> Nested loop inner join  (cost=5470 rows=5355) (actual time=1.05..16.2 rows=2130 loops=1)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710) (actual time=1.04..8.39 rows=5775 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00122..0.00125 rows=0.369 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00103..0.00106 rows=1 loops=5775)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY,ix_exp_method_order",
+        "key": "ix_exp_method_order",
+        "key_len": "122",
+        "ref": "const",
+        "rows": 10710,
+        "filtered": 100.0,
+        "Extra": null
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY,ix_exp_purchase",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.p.order_id",
+        "rows": 1,
+        "filtered": 50.0,
+        "Extra": "Using where"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)",
+        "first_row_ms": 16.7,
+        "last_row_ms": 16.7,
+        "actual_rows_per_loop": 1.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 1.05,
+        "last_row_ms": 16.2,
+        "actual_rows_per_loop": 2130.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index lookup on p using ix_exp_method_order (payment_type='voucher')",
+        "first_row_ms": 1.04,
+        "last_row_ms": 8.39,
+        "actual_rows_per_loop": 5775.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 0.00122,
+        "last_row_ms": 0.00125,
+        "actual_rows_per_loop": 0.369,
+        "loops": 5775
+      },
+      {
+        "operation": "-> Single-row index lookup on o using PRIMARY (order_id=p.order_id)",
+        "first_row_ms": 0.00103,
+        "last_row_ms": 0.00106,
+        "actual_rows_per_loop": 1.0,
+        "loops": 5775
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=14773 rows=1)\n    -> Nested loop inner join  (cost=14217 rows=5561)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10324 rows=11121)\n            -> Table scan on o  (cost=10324 rows=100110)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.5)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=14773 rows=1) (actual time=127..127 rows=1 loops=1)\n    -> Nested loop inner join  (cost=14217 rows=5561) (actual time=0.122..116 rows=32229 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10324 rows=11121) (actual time=0.116..28.9 rows=41187 loops=1)\n            -> Table scan on o  (cost=10324 rows=100110) (actual time=0.115..20.6 rows=99441 loops=1)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.5) (actual time=0.00171..0.00198 rows=0.783 loops=41187)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1) (actual time=0.00143..0.00172 rows=1.04 loops=41187)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": "PRIMARY",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 100110,
+        "filtered": 11.11,
+        "Extra": "Using where"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY,ix_exp_method_order",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 1,
+        "filtered": 50.0,
+        "Extra": "Using where"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)",
+        "first_row_ms": 127.0,
+        "last_row_ms": 127.0,
+        "actual_rows_per_loop": 1.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 0.122,
+        "last_row_ms": 116.0,
+        "actual_rows_per_loop": 32229.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 0.116,
+        "last_row_ms": 28.9,
+        "actual_rows_per_loop": 41187.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Table scan on o",
+        "first_row_ms": 0.115,
+        "last_row_ms": 20.6,
+        "actual_rows_per_loop": 99441.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: (p.payment_type = 'credit_card')",
+        "first_row_ms": 0.00171,
+        "last_row_ms": 0.00198,
+        "actual_rows_per_loop": 0.783,
+        "loops": 41187
+      },
+      {
+        "operation": "-> Index lookup on p using PRIMARY (order_id=o.order_id)",
+        "first_row_ms": 0.00143,
+        "last_row_ms": 0.00172,
+        "actual_rows_per_loop": 1.04,
+        "loops": 41187
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5589 rows=1)\n    -> Nested loop inner join  (cost=5470 rows=1190)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.111)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5589 rows=1) (actual time=20.3..20.3 rows=1 loops=1)\n    -> Nested loop inner join  (cost=5470 rows=1190) (actual time=1.31..20.2 rows=305 loops=1)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710) (actual time=1.22..10.3 rows=5775 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.111) (actual time=0.00162..0.00163 rows=0.0528 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00138..0.00141 rows=1 loops=5775)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY,ix_exp_method_order",
+        "key": "ix_exp_method_order",
+        "key_len": "122",
+        "ref": "const",
+        "rows": 10710,
+        "filtered": 100.0,
+        "Extra": null
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.p.order_id",
+        "rows": 1,
+        "filtered": 11.11,
+        "Extra": "Using where"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)",
+        "first_row_ms": 20.3,
+        "last_row_ms": 20.3,
+        "actual_rows_per_loop": 1.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 1.31,
+        "last_row_ms": 20.2,
+        "actual_rows_per_loop": 305.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index lookup on p using ix_exp_method_order (payment_type='voucher')",
+        "first_row_ms": 1.22,
+        "last_row_ms": 10.3,
+        "actual_rows_per_loop": 5775.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 0.00162,
+        "last_row_ms": 0.00163,
+        "actual_rows_per_loop": 0.0528,
+        "loops": 5775
+      },
+      {
+        "operation": "-> Single-row index lookup on o using PRIMARY (order_id=p.order_id)",
+        "first_row_ms": 0.00138,
+        "last_row_ms": 0.00141,
+        "actual_rows_per_loop": 1.0,
+        "loops": 5775
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5589 rows=1)\n    -> Nested loop inner join  (cost=5470 rows=1190)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.111)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5589 rows=1) (actual time=17.8..17.8 rows=1 loops=1)\n    -> Nested loop inner join  (cost=5470 rows=1190) (actual time=1.09..17.3 rows=2130 loops=1)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710) (actual time=1.08..8.87 rows=5775 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.111) (actual time=0.00131..0.00135 rows=0.369 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00112..0.00115 rows=1 loops=5775)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY,ix_exp_method_order",
+        "key": "ix_exp_method_order",
+        "key_len": "122",
+        "ref": "const",
+        "rows": 10710,
+        "filtered": 100.0,
+        "Extra": null
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.p.order_id",
+        "rows": 1,
+        "filtered": 11.11,
+        "Extra": "Using where"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)",
+        "first_row_ms": 17.8,
+        "last_row_ms": 17.8,
+        "actual_rows_per_loop": 1.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 1.09,
+        "last_row_ms": 17.3,
+        "actual_rows_per_loop": 2130.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index lookup on p using ix_exp_method_order (payment_type='voucher')",
+        "first_row_ms": 1.08,
+        "last_row_ms": 8.87,
+        "actual_rows_per_loop": 5775.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 0.00131,
+        "last_row_ms": 0.00135,
+        "actual_rows_per_loop": 0.369,
+        "loops": 5775
+      },
+      {
+        "operation": "-> Single-row index lookup on o using PRIMARY (order_id=p.order_id)",
+        "first_row_ms": 0.00112,
+        "last_row_ms": 0.00115,
+        "actual_rows_per_loop": 1.0,
+        "loops": 5775
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=14217 rows=11121)\n                    -> Nested loop inner join  (cost=14217 rows=11121)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=10324 rows=11121)\n                            -> Table scan on o  (cost=10324 rows=100110)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=45.7..45.7 rows=4 loops=1)\n    -> Stream results  (actual time=43.2..45.7 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=43.2..45.7 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=42.6..43.2 rows=6952 loops=1)\n                -> Stream results  (cost=14217 rows=11121) (actual time=0.117..40 rows=6952 loops=1)\n                    -> Nested loop inner join  (cost=14217 rows=11121) (actual time=0.116..38.9 rows=6952 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=10324 rows=11121) (actual time=0.111..26 rows=6728 loops=1)\n                            -> Table scan on o  (cost=10324 rows=100110) (actual time=0.108..19.6 rows=99441 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1) (actual time=0.00148..0.00176 rows=1.03 loops=6728)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": "PRIMARY",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 100110,
+        "filtered": 11.11,
+        "Extra": "Using where; Using temporary; Using filesort"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY,ix_exp_method_order",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": null
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=45.7..45.7 rows=4 loops=1)",
+        "first_row_ms": 45.7,
+        "last_row_ms": 45.7,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Stream results  (actual time=43.2..45.7 rows=4 loops=1)",
+        "first_row_ms": 43.2,
+        "last_row_ms": 45.7,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=43.2..45.7 rows=4 loops=1)",
+        "first_row_ms": 43.2,
+        "last_row_ms": 45.7,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Sort: p.payment_type  (actual time=42.6..43.2 rows=6952 loops=1)",
+        "first_row_ms": 42.6,
+        "last_row_ms": 43.2,
+        "actual_rows_per_loop": 6952.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Stream results",
+        "first_row_ms": 0.117,
+        "last_row_ms": 40.0,
+        "actual_rows_per_loop": 6952.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 0.116,
+        "last_row_ms": 38.9,
+        "actual_rows_per_loop": 6952.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 0.111,
+        "last_row_ms": 26.0,
+        "actual_rows_per_loop": 6728.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Table scan on o",
+        "first_row_ms": 0.108,
+        "last_row_ms": 19.6,
+        "actual_rows_per_loop": 99441.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index lookup on p using PRIMARY (order_id=o.order_id)",
+        "first_row_ms": 0.00148,
+        "last_row_ms": 0.00176,
+        "actual_rows_per_loop": 1.03,
+        "loops": 6728
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=14217 rows=11121)\n                    -> Nested loop inner join  (cost=14217 rows=11121)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10324 rows=11121)\n                            -> Table scan on o  (cost=10324 rows=100110)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=151..151 rows=4 loops=1)\n    -> Stream results  (actual time=134..151 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=134..151 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=130..134 rows=42790 loops=1)\n                -> Stream results  (cost=14217 rows=11121) (actual time=0.152..112 rows=42790 loops=1)\n                    -> Nested loop inner join  (cost=14217 rows=11121) (actual time=0.15..105 rows=42790 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10324 rows=11121) (actual time=0.14..28.6 rows=41187 loops=1)\n                            -> Table scan on o  (cost=10324 rows=100110) (actual time=0.138..20.5 rows=99441 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1) (actual time=0.00144..0.00171 rows=1.04 loops=41187)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": "PRIMARY",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 100110,
+        "filtered": 11.11,
+        "Extra": "Using where; Using temporary; Using filesort"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY,ix_exp_method_order",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": null
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=151..151 rows=4 loops=1)",
+        "first_row_ms": 151.0,
+        "last_row_ms": 151.0,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Stream results  (actual time=134..151 rows=4 loops=1)",
+        "first_row_ms": 134.0,
+        "last_row_ms": 151.0,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=134..151 rows=4 loops=1)",
+        "first_row_ms": 134.0,
+        "last_row_ms": 151.0,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Sort: p.payment_type  (actual time=130..134 rows=42790 loops=1)",
+        "first_row_ms": 130.0,
+        "last_row_ms": 134.0,
+        "actual_rows_per_loop": 42790.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Stream results",
+        "first_row_ms": 0.152,
+        "last_row_ms": 112.0,
+        "actual_rows_per_loop": 42790.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 0.15,
+        "last_row_ms": 105.0,
+        "actual_rows_per_loop": 42790.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 0.14,
+        "last_row_ms": 28.6,
+        "actual_rows_per_loop": 41187.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Table scan on o",
+        "first_row_ms": 0.138,
+        "last_row_ms": 20.5,
+        "actual_rows_per_loop": 99441.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index lookup on p using PRIMARY (order_id=o.order_id)",
+        "first_row_ms": 0.00144,
+        "last_row_ms": 0.00171,
+        "actual_rows_per_loop": 1.04,
+        "loops": 41187
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=14773 rows=1)\n    -> Nested loop inner join  (cost=14217 rows=5561)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=10324 rows=11121)\n            -> Table scan on o  (cost=10324 rows=100110)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.5)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=14773 rows=1) (actual time=52.6..52.6 rows=1 loops=1)\n    -> Nested loop inner join  (cost=14217 rows=5561) (actual time=0.133..50.6 rows=5253 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=10324 rows=11121) (actual time=0.123..31.3 rows=6728 loops=1)\n            -> Table scan on o  (cost=10324 rows=100110) (actual time=0.12..23.9 rows=99441 loops=1)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.5) (actual time=0.00238..0.00272 rows=0.781 loops=6728)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1) (actual time=0.00203..0.00239 rows=1.03 loops=6728)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": "PRIMARY",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 100110,
+        "filtered": 11.11,
+        "Extra": "Using where"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY,ix_exp_method_order",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 1,
+        "filtered": 50.0,
+        "Extra": "Using where"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)",
+        "first_row_ms": 52.6,
+        "last_row_ms": 52.6,
+        "actual_rows_per_loop": 1.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 0.133,
+        "last_row_ms": 50.6,
+        "actual_rows_per_loop": 5253.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 0.123,
+        "last_row_ms": 31.3,
+        "actual_rows_per_loop": 6728.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Table scan on o",
+        "first_row_ms": 0.12,
+        "last_row_ms": 23.9,
+        "actual_rows_per_loop": 99441.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: (p.payment_type = 'credit_card')",
+        "first_row_ms": 0.00238,
+        "last_row_ms": 0.00272,
+        "actual_rows_per_loop": 0.781,
+        "loops": 6728
+      },
+      {
+        "operation": "-> Index lookup on p using PRIMARY (order_id=o.order_id)",
+        "first_row_ms": 0.00203,
+        "last_row_ms": 0.00239,
+        "actual_rows_per_loop": 1.03,
+        "loops": 6728
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=12949 rows=10576)\n                    -> Nested loop inner join  (cost=12949 rows=10576)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=9375 rows=10066)\n                            -> Table scan on o  (cost=9375 rows=90614)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.05)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=47.8..47.8 rows=4 loops=1)\n    -> Stream results  (actual time=45.2..47.8 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=45.2..47.8 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=44.7..45.2 rows=6952 loops=1)\n                -> Stream results  (cost=12949 rows=10576) (actual time=0.127..41.8 rows=6952 loops=1)\n                    -> Nested loop inner join  (cost=12949 rows=10576) (actual time=0.125..40.6 rows=6952 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=9375 rows=10066) (actual time=0.119..27 rows=6728 loops=1)\n                            -> Table scan on o  (cost=9375 rows=90614) (actual time=0.116..20.4 rows=99441 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.05) (actual time=0.00157..0.00186 rows=1.03 loops=6728)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": "PRIMARY",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 90614,
+        "filtered": 11.11,
+        "Extra": "Using where; Using temporary; Using filesort"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": null
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=47.8..47.8 rows=4 loops=1)",
+        "first_row_ms": 47.8,
+        "last_row_ms": 47.8,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Stream results  (actual time=45.2..47.8 rows=4 loops=1)",
+        "first_row_ms": 45.2,
+        "last_row_ms": 47.8,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=45.2..47.8 rows=4 loops=1)",
+        "first_row_ms": 45.2,
+        "last_row_ms": 47.8,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Sort: p.payment_type  (actual time=44.7..45.2 rows=6952 loops=1)",
+        "first_row_ms": 44.7,
+        "last_row_ms": 45.2,
+        "actual_rows_per_loop": 6952.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Stream results",
+        "first_row_ms": 0.127,
+        "last_row_ms": 41.8,
+        "actual_rows_per_loop": 6952.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 0.125,
+        "last_row_ms": 40.6,
+        "actual_rows_per_loop": 6952.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 0.119,
+        "last_row_ms": 27.0,
+        "actual_rows_per_loop": 6728.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Table scan on o",
+        "first_row_ms": 0.116,
+        "last_row_ms": 20.4,
+        "actual_rows_per_loop": 99441.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index lookup on p using PRIMARY (order_id=o.order_id)",
+        "first_row_ms": 0.00157,
+        "last_row_ms": 0.00186,
+        "actual_rows_per_loop": 1.03,
+        "loops": 6728
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=13055 rows=1)\n    -> Nested loop inner join  (cost=12949 rows=1058)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9375 rows=10066)\n            -> Table scan on o  (cost=9375 rows=90614)\n        -> Filter: (p.payment_type = 'voucher')  (cost=0.25 rows=0.105)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.05)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=13055 rows=1) (actual time=114..114 rows=1 loops=1)\n    -> Nested loop inner join  (cost=12949 rows=1058) (actual time=0.191..113 rows=2130 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9375 rows=10066) (actual time=0.117..29.6 rows=41187 loops=1)\n            -> Table scan on o  (cost=9375 rows=90614) (actual time=0.116..21.3 rows=99441 loops=1)\n        -> Filter: (p.payment_type = 'voucher')  (cost=0.25 rows=0.105) (actual time=0.00191..0.00193 rows=0.0517 loops=41187)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.05) (actual time=0.00147..0.00175 rows=1.04 loops=41187)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": "PRIMARY",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 90614,
+        "filtered": 11.11,
+        "Extra": "Using where"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 1,
+        "filtered": 10.0,
+        "Extra": "Using where"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)",
+        "first_row_ms": 114.0,
+        "last_row_ms": 114.0,
+        "actual_rows_per_loop": 1.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 0.191,
+        "last_row_ms": 113.0,
+        "actual_rows_per_loop": 2130.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 0.117,
+        "last_row_ms": 29.6,
+        "actual_rows_per_loop": 41187.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Table scan on o",
+        "first_row_ms": 0.116,
+        "last_row_ms": 21.3,
+        "actual_rows_per_loop": 99441.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: (p.payment_type = 'voucher')",
+        "first_row_ms": 0.00191,
+        "last_row_ms": 0.00193,
+        "actual_rows_per_loop": 0.0517,
+        "loops": 41187
+      },
+      {
+        "operation": "-> Index lookup on p using PRIMARY (order_id=o.order_id)",
+        "first_row_ms": 0.00147,
+        "last_row_ms": 0.00175,
+        "actual_rows_per_loop": 1.04,
+        "loops": 41187
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=13055 rows=1)\n    -> Nested loop inner join  (cost=12949 rows=1058)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=9375 rows=10066)\n            -> Table scan on o  (cost=9375 rows=90614)\n        -> Filter: (p.payment_type = 'voucher')  (cost=0.25 rows=0.105)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.05)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=13055 rows=1) (actual time=40..40 rows=1 loops=1)\n    -> Nested loop inner join  (cost=12949 rows=1058) (actual time=0.616..39.9 rows=305 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=9375 rows=10066) (actual time=0.11..26.4 rows=6728 loops=1)\n            -> Table scan on o  (cost=9375 rows=90614) (actual time=0.107..19.8 rows=99441 loops=1)\n        -> Filter: (p.payment_type = 'voucher')  (cost=0.25 rows=0.105) (actual time=0.00191..0.00192 rows=0.0453 loops=6728)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.05) (actual time=0.00146..0.00174 rows=1.03 loops=6728)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": "PRIMARY",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 90614,
+        "filtered": 11.11,
+        "Extra": "Using where"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 1,
+        "filtered": 10.0,
+        "Extra": "Using where"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)",
+        "first_row_ms": 40.0,
+        "last_row_ms": 40.0,
+        "actual_rows_per_loop": 1.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 0.616,
+        "last_row_ms": 39.9,
+        "actual_rows_per_loop": 305.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 0.11,
+        "last_row_ms": 26.4,
+        "actual_rows_per_loop": 6728.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Table scan on o",
+        "first_row_ms": 0.107,
+        "last_row_ms": 19.8,
+        "actual_rows_per_loop": 99441.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: (p.payment_type = 'voucher')",
+        "first_row_ms": 0.00191,
+        "last_row_ms": 0.00192,
+        "actual_rows_per_loop": 0.0453,
+        "loops": 6728
+      },
+      {
+        "operation": "-> Index lookup on p using PRIMARY (order_id=o.order_id)",
+        "first_row_ms": 0.00146,
+        "last_row_ms": 0.00174,
+        "actual_rows_per_loop": 1.03,
+        "loops": 6728
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=13055 rows=1)\n    -> Nested loop inner join  (cost=12949 rows=1058)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9375 rows=10066)\n            -> Table scan on o  (cost=9375 rows=90614)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.105)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.05)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=13055 rows=1) (actual time=124..124 rows=1 loops=1)\n    -> Nested loop inner join  (cost=12949 rows=1058) (actual time=0.121..114 rows=32229 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9375 rows=10066) (actual time=0.114..28.3 rows=41187 loops=1)\n            -> Table scan on o  (cost=9375 rows=90614) (actual time=0.113..20.2 rows=99441 loops=1)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.105) (actual time=0.00167..0.00194 rows=0.783 loops=41187)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.05) (actual time=0.0014..0.00168 rows=1.04 loops=41187)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": "PRIMARY",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 90614,
+        "filtered": 11.11,
+        "Extra": "Using where"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 1,
+        "filtered": 10.0,
+        "Extra": "Using where"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)",
+        "first_row_ms": 124.0,
+        "last_row_ms": 124.0,
+        "actual_rows_per_loop": 1.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 0.121,
+        "last_row_ms": 114.0,
+        "actual_rows_per_loop": 32229.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 0.114,
+        "last_row_ms": 28.3,
+        "actual_rows_per_loop": 41187.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Table scan on o",
+        "first_row_ms": 0.113,
+        "last_row_ms": 20.2,
+        "actual_rows_per_loop": 99441.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: (p.payment_type = 'credit_card')",
+        "first_row_ms": 0.00167,
+        "last_row_ms": 0.00194,
+        "actual_rows_per_loop": 0.783,
+        "loops": 41187
+      },
+      {
+        "operation": "-> Index lookup on p using PRIMARY (order_id=o.order_id)",
+        "first_row_ms": 0.0014,
+        "last_row_ms": 0.00168,
+        "actual_rows_per_loop": 1.04,
+        "loops": 41187
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=12949 rows=10576)\n                    -> Nested loop inner join  (cost=12949 rows=10576)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9375 rows=10066)\n                            -> Table scan on o  (cost=9375 rows=90614)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.05)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=154..154 rows=4 loops=1)\n    -> Stream results  (actual time=137..154 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=137..154 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=134..137 rows=42790 loops=1)\n                -> Stream results  (cost=12949 rows=10576) (actual time=0.134..111 rows=42790 loops=1)\n                    -> Nested loop inner join  (cost=12949 rows=10576) (actual time=0.132..104 rows=42790 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9375 rows=10066) (actual time=0.124..28.1 rows=41187 loops=1)\n                            -> Table scan on o  (cost=9375 rows=90614) (actual time=0.123..20.1 rows=99441 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.05) (actual time=0.00142..0.0017 rows=1.04 loops=41187)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": "PRIMARY",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 90614,
+        "filtered": 11.11,
+        "Extra": "Using where; Using temporary; Using filesort"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": null
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=154..154 rows=4 loops=1)",
+        "first_row_ms": 154.0,
+        "last_row_ms": 154.0,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Stream results  (actual time=137..154 rows=4 loops=1)",
+        "first_row_ms": 137.0,
+        "last_row_ms": 154.0,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=137..154 rows=4 loops=1)",
+        "first_row_ms": 137.0,
+        "last_row_ms": 154.0,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Sort: p.payment_type  (actual time=134..137 rows=42790 loops=1)",
+        "first_row_ms": 134.0,
+        "last_row_ms": 137.0,
+        "actual_rows_per_loop": 42790.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Stream results",
+        "first_row_ms": 0.134,
+        "last_row_ms": 111.0,
+        "actual_rows_per_loop": 42790.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 0.132,
+        "last_row_ms": 104.0,
+        "actual_rows_per_loop": 42790.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 0.124,
+        "last_row_ms": 28.1,
+        "actual_rows_per_loop": 41187.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Table scan on o",
+        "first_row_ms": 0.123,
+        "last_row_ms": 20.1,
+        "actual_rows_per_loop": 99441.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index lookup on p using PRIMARY (order_id=o.order_id)",
+        "first_row_ms": 0.00142,
+        "last_row_ms": 0.0017,
+        "actual_rows_per_loop": 1.04,
+        "loops": 41187
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=13055 rows=1)\n    -> Nested loop inner join  (cost=12949 rows=1058)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=9375 rows=10066)\n            -> Table scan on o  (cost=9375 rows=90614)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.105)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.05)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=13055 rows=1) (actual time=42.7..42.7 rows=1 loops=1)\n    -> Nested loop inner join  (cost=12949 rows=1058) (actual time=0.143..41.2 rows=5253 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=9375 rows=10066) (actual time=0.128..26.5 rows=6728 loops=1)\n            -> Table scan on o  (cost=9375 rows=90614) (actual time=0.124..19.9 rows=99441 loops=1)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.105) (actual time=0.0018..0.00206 rows=0.781 loops=6728)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.05) (actual time=0.00152..0.0018 rows=1.03 loops=6728)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": "PRIMARY",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 90614,
+        "filtered": 11.11,
+        "Extra": "Using where"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 1,
+        "filtered": 10.0,
+        "Extra": "Using where"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)",
+        "first_row_ms": 42.7,
+        "last_row_ms": 42.7,
+        "actual_rows_per_loop": 1.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 0.143,
+        "last_row_ms": 41.2,
+        "actual_rows_per_loop": 5253.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 0.128,
+        "last_row_ms": 26.5,
+        "actual_rows_per_loop": 6728.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Table scan on o",
+        "first_row_ms": 0.124,
+        "last_row_ms": 19.9,
+        "actual_rows_per_loop": 99441.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: (p.payment_type = 'credit_card')",
+        "first_row_ms": 0.0018,
+        "last_row_ms": 0.00206,
+        "actual_rows_per_loop": 0.781,
+        "loops": 6728
+      },
+      {
+        "operation": "-> Index lookup on p using PRIMARY (order_id=o.order_id)",
+        "first_row_ms": 0.00152,
+        "last_row_ms": 0.0018,
+        "actual_rows_per_loop": 1.03,
+        "loops": 6728
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=14760 rows=1)\n    -> Nested loop inner join  (cost=14241 rows=5194)\n        -> Filter: (p.payment_type = 'voucher')  (cost=10605 rows=10388)\n            -> Table scan on p  (cost=10605 rows=103880)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=14760 rows=1) (actual time=41.9..41.9 rows=1 loops=1)\n    -> Nested loop inner join  (cost=14241 rows=5194) (actual time=0.138..41.2 rows=2130 loops=1)\n        -> Filter: (p.payment_type = 'voucher')  (cost=10605 rows=10388) (actual time=0.124..31.1 rows=5775 loops=1)\n            -> Table scan on p  (cost=10605 rows=103880) (actual time=0.117..25.6 rows=103886 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00159..0.00162 rows=0.369 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00138..0.00141 rows=1 loops=5775)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": "PRIMARY",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 103880,
+        "filtered": 10.0,
+        "Extra": "Using where"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY,ix_exp_purchase",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.p.order_id",
+        "rows": 1,
+        "filtered": 50.0,
+        "Extra": "Using where"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)",
+        "first_row_ms": 41.9,
+        "last_row_ms": 41.9,
+        "actual_rows_per_loop": 1.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 0.138,
+        "last_row_ms": 41.2,
+        "actual_rows_per_loop": 2130.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: (p.payment_type = 'voucher')",
+        "first_row_ms": 0.124,
+        "last_row_ms": 31.1,
+        "actual_rows_per_loop": 5775.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Table scan on p",
+        "first_row_ms": 0.117,
+        "last_row_ms": 25.6,
+        "actual_rows_per_loop": 103886.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 0.00159,
+        "last_row_ms": 0.00162,
+        "actual_rows_per_loop": 0.369,
+        "loops": 5775
+      },
+      {
+        "operation": "-> Single-row index lookup on o using PRIMARY (order_id=p.order_id)",
+        "first_row_ms": 0.00138,
+        "last_row_ms": 0.00141,
+        "actual_rows_per_loop": 1.0,
+        "loops": 5775
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=27546 rows=52211)\n                    -> Nested loop inner join  (cost=27546 rows=52211)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10045 rows=49116)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')  (cost=10045 rows=49116)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.06)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=142..142 rows=4 loops=1)\n    -> Stream results  (actual time=124..142 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=124..142 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=120..124 rows=42790 loops=1)\n                -> Stream results  (cost=27546 rows=52211) (actual time=0.115..103 rows=42790 loops=1)\n                    -> Nested loop inner join  (cost=27546 rows=52211) (actual time=0.114..95.6 rows=42790 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10045 rows=49116) (actual time=0.105..12.5 rows=41187 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')  (cost=10045 rows=49116) (actual time=0.104..8.27 rows=41187 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.06) (actual time=0.00159..0.00187 rows=1.04 loops=41187)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "PRIMARY,ix_exp_purchase",
+        "key": "ix_exp_purchase",
+        "key_len": "5",
+        "ref": null,
+        "rows": 49116,
+        "filtered": 100.0,
+        "Extra": "Using where; Using index; Using temporary; Using filesort"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": null
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=142..142 rows=4 loops=1)",
+        "first_row_ms": 142.0,
+        "last_row_ms": 142.0,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Stream results  (actual time=124..142 rows=4 loops=1)",
+        "first_row_ms": 124.0,
+        "last_row_ms": 142.0,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=124..142 rows=4 loops=1)",
+        "first_row_ms": 124.0,
+        "last_row_ms": 142.0,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Sort: p.payment_type  (actual time=120..124 rows=42790 loops=1)",
+        "first_row_ms": 120.0,
+        "last_row_ms": 124.0,
+        "actual_rows_per_loop": 42790.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Stream results",
+        "first_row_ms": 0.115,
+        "last_row_ms": 103.0,
+        "actual_rows_per_loop": 42790.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 0.114,
+        "last_row_ms": 95.6,
+        "actual_rows_per_loop": 42790.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 0.105,
+        "last_row_ms": 12.5,
+        "actual_rows_per_loop": 41187.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')",
+        "first_row_ms": 0.104,
+        "last_row_ms": 8.27,
+        "actual_rows_per_loop": 41187.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index lookup on p using PRIMARY (order_id=o.order_id)",
+        "first_row_ms": 0.00159,
+        "last_row_ms": 0.00187,
+        "actual_rows_per_loop": 1.04,
+        "loops": 41187
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=7131 rows=1)\n    -> Nested loop inner join  (cost=6999 rows=1326)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2553 rows=12478)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2553 rows=12478)\n        -> Filter: (p.payment_type = 'voucher')  (cost=0.25 rows=0.106)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.06)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=7131 rows=1) (actual time=15.7..15.7 rows=1 loops=1)\n    -> Nested loop inner join  (cost=6999 rows=1326) (actual time=0.117..15.6 rows=305 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2553 rows=12478) (actual time=0.093..2.06 rows=6728 loops=1)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2553 rows=12478) (actual time=0.0925..1.34 rows=6728 loops=1)\n        -> Filter: (p.payment_type = 'voucher')  (cost=0.25 rows=0.106) (actual time=0.0019..0.00192 rows=0.0453 loops=6728)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.06) (actual time=0.00147..0.00174 rows=1.03 loops=6728)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "PRIMARY,ix_exp_purchase",
+        "key": "ix_exp_purchase",
+        "key_len": "5",
+        "ref": null,
+        "rows": 12478,
+        "filtered": 100.0,
+        "Extra": "Using where; Using index"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 1,
+        "filtered": 10.0,
+        "Extra": "Using where"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)",
+        "first_row_ms": 15.7,
+        "last_row_ms": 15.7,
+        "actual_rows_per_loop": 1.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 0.117,
+        "last_row_ms": 15.6,
+        "actual_rows_per_loop": 305.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 0.093,
+        "last_row_ms": 2.06,
+        "actual_rows_per_loop": 6728.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')",
+        "first_row_ms": 0.0925,
+        "last_row_ms": 1.34,
+        "actual_rows_per_loop": 6728.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: (p.payment_type = 'voucher')",
+        "first_row_ms": 0.0019,
+        "last_row_ms": 0.00192,
+        "actual_rows_per_loop": 0.0453,
+        "loops": 6728
+      },
+      {
+        "operation": "-> Index lookup on p using PRIMARY (order_id=o.order_id)",
+        "first_row_ms": 0.00147,
+        "last_row_ms": 0.00174,
+        "actual_rows_per_loop": 1.03,
+        "loops": 6728
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=7131 rows=1)\n    -> Nested loop inner join  (cost=6999 rows=1326)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2553 rows=12478)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2553 rows=12478)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.106)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.06)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=7131 rows=1) (actual time=18.2..18.2 rows=1 loops=1)\n    -> Nested loop inner join  (cost=6999 rows=1326) (actual time=0.0973..16.6 rows=5253 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2553 rows=12478) (actual time=0.0932..2.09 rows=6728 loops=1)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2553 rows=12478) (actual time=0.0928..1.36 rows=6728 loops=1)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.106) (actual time=0.00176..0.00202 rows=0.781 loops=6728)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.06) (actual time=0.00148..0.00176 rows=1.03 loops=6728)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "PRIMARY,ix_exp_purchase",
+        "key": "ix_exp_purchase",
+        "key_len": "5",
+        "ref": null,
+        "rows": 12478,
+        "filtered": 100.0,
+        "Extra": "Using where; Using index"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 1,
+        "filtered": 10.0,
+        "Extra": "Using where"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)",
+        "first_row_ms": 18.2,
+        "last_row_ms": 18.2,
+        "actual_rows_per_loop": 1.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 0.0973,
+        "last_row_ms": 16.6,
+        "actual_rows_per_loop": 5253.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 0.0932,
+        "last_row_ms": 2.09,
+        "actual_rows_per_loop": 6728.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')",
+        "first_row_ms": 0.0928,
+        "last_row_ms": 1.36,
+        "actual_rows_per_loop": 6728.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: (p.payment_type = 'credit_card')",
+        "first_row_ms": 0.00176,
+        "last_row_ms": 0.00202,
+        "actual_rows_per_loop": 0.781,
+        "loops": 6728
+      },
+      {
+        "operation": "-> Index lookup on p using PRIMARY (order_id=o.order_id)",
+        "first_row_ms": 0.00148,
+        "last_row_ms": 0.00176,
+        "actual_rows_per_loop": 1.03,
+        "loops": 6728
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=14760 rows=1)\n    -> Nested loop inner join  (cost=14241 rows=5194)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=10605 rows=10388)\n            -> Table scan on p  (cost=10605 rows=103880)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=14760 rows=1) (actual time=185..185 rows=1 loops=1)\n    -> Nested loop inner join  (cost=14241 rows=5194) (actual time=0.12..174 rows=32229 loops=1)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=10605 rows=10388) (actual time=0.111..38.2 rows=76795 loops=1)\n            -> Table scan on p  (cost=10605 rows=103880) (actual time=0.11..23.9 rows=103886 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00162..0.00166 rows=0.42 loops=76795)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00143..0.00146 rows=1 loops=76795)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": "PRIMARY",
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 103880,
+        "filtered": 10.0,
+        "Extra": "Using where"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY,ix_exp_purchase",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.p.order_id",
+        "rows": 1,
+        "filtered": 50.0,
+        "Extra": "Using where"
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)",
+        "first_row_ms": 185.0,
+        "last_row_ms": 185.0,
+        "actual_rows_per_loop": 1.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 0.12,
+        "last_row_ms": 174.0,
+        "actual_rows_per_loop": 32229.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: (p.payment_type = 'credit_card')",
+        "first_row_ms": 0.111,
+        "last_row_ms": 38.2,
+        "actual_rows_per_loop": 76795.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Table scan on p",
+        "first_row_ms": 0.11,
+        "last_row_ms": 23.9,
+        "actual_rows_per_loop": 103886.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))",
+        "first_row_ms": 0.00162,
+        "last_row_ms": 0.00166,
+        "actual_rows_per_loop": 0.42,
+        "loops": 76795
+      },
+      {
+        "operation": "-> Single-row index lookup on o using PRIMARY (order_id=p.order_id)",
+        "first_row_ms": 0.00143,
+        "last_row_ms": 0.00146,
+        "actual_rows_per_loop": 1.0,
+        "loops": 76795
+      }
+    ]
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=6999 rows=13264)\n                    -> Nested loop inner join  (cost=6999 rows=13264)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2553 rows=12478)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2553 rows=12478)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.06)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=23..23 rows=4 loops=1)\n    -> Stream results  (actual time=20.3..23 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=20.3..23 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=19.8..20.3 rows=6952 loops=1)\n                -> Stream results  (cost=6999 rows=13264) (actual time=0.109..17.2 rows=6952 loops=1)\n                    -> Nested loop inner join  (cost=6999 rows=13264) (actual time=0.108..16.1 rows=6952 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2553 rows=12478) (actual time=0.102..2.07 rows=6728 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2553 rows=12478) (actual time=0.101..1.36 rows=6728 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.06) (actual time=0.00166..0.00193 rows=1.03 loops=6728)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "PRIMARY,ix_exp_purchase",
+        "key": "ix_exp_purchase",
+        "key_len": "5",
+        "ref": null,
+        "rows": 12478,
+        "filtered": 100.0,
+        "Extra": "Using where; Using index; Using temporary; Using filesort"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": null
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=23..23 rows=4 loops=1)",
+        "first_row_ms": 23.0,
+        "last_row_ms": 23.0,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Stream results  (actual time=20.3..23 rows=4 loops=1)",
+        "first_row_ms": 20.3,
+        "last_row_ms": 23.0,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=20.3..23 rows=4 loops=1)",
+        "first_row_ms": 20.3,
+        "last_row_ms": 23.0,
+        "actual_rows_per_loop": 4.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Sort: p.payment_type  (actual time=19.8..20.3 rows=6952 loops=1)",
+        "first_row_ms": 19.8,
+        "last_row_ms": 20.3,
+        "actual_rows_per_loop": 6952.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Stream results",
+        "first_row_ms": 0.109,
+        "last_row_ms": 17.2,
+        "actual_rows_per_loop": 6952.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 0.108,
+        "last_row_ms": 16.1,
+        "actual_rows_per_loop": 6952.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 0.102,
+        "last_row_ms": 2.07,
+        "actual_rows_per_loop": 6728.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')",
+        "first_row_ms": 0.101,
+        "last_row_ms": 1.36,
+        "actual_rows_per_loop": 6728.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index lookup on p using PRIMARY (order_id=o.order_id)",
+        "first_row_ms": 0.00166,
+        "last_row_ms": 0.00193,
+        "actual_rows_per_loop": 1.03,
+        "loops": 6728
+      }
+    ]
+  },
+  {
+    "query": "Q3",
+    "design": "after_main_trials",
+    "window": "narrow",
+    "parameter": "default",
+    "sql": "SELECT i.seller_id, s.seller_city, s.seller_state,\n p.product_category_name, p.product_category_name_english,\n SUM(i.price) AS item_amount_brl, SUM(i.freight_value) AS freight_amount_brl,\n COUNT(DISTINCT i.order_id) AS distinct_orders\nFROM Orders o JOIN OrderItems i ON i.order_id=o.order_id\nJOIN Products p ON p.product_id=i.product_id JOIN Sellers s ON s.seller_id=i.seller_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND o.order_status=%s GROUP BY i.seller_id, s.seller_city, s.seller_state,\n p.product_category_name, p.product_category_name_english\nORDER BY item_amount_brl DESC, i.seller_id, p.product_category_name",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "delivered"
+    ],
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=7067 rows=1424)\n                    -> Nested loop inner join  (cost=7067 rows=1424)\n                        -> Nested loop inner join  (cost=6568 rows=1424)\n                            -> Nested loop inner join  (cost=6070 rows=1424)\n                                -> Filter: (o.order_status = 'delivered')  (cost=5615 rows=1248)\n                                    -> Index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00'), with index condition: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=5615 rows=12478)\n                                -> Index lookup on i using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.14)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Single-row index lookup on p using PRIMARY (product_id=i.product_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name  (actual time=79.7..79.9 rows=1427 loops=1)\n    -> Stream results  (actual time=71.7..78.1 rows=1427 loops=1)\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)  (actual time=71.7..77.4 rows=1427 loops=1)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english  (actual time=71.6..73 rows=7518 loops=1)\n                -> Stream results  (cost=7067 rows=1424) (actual time=1.63..64.8 rows=7518 loops=1)\n                    -> Nested loop inner join  (cost=7067 rows=1424) (actual time=1.63..61.9 rows=7518 loops=1)\n                        -> Nested loop inner join  (cost=6568 rows=1424) (actual time=1.62..48.5 rows=7518 loops=1)\n                            -> Nested loop inner join  (cost=6070 rows=1424) (actual time=1.6..38.7 rows=7518 loops=1)\n                                -> Filter: (o.order_status = 'delivered')  (cost=5615 rows=1248) (actual time=1.56..13.8 rows=6555 loops=1)\n                                    -> Index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00'), with index condition: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=5615 rows=12478) (actual time=1.56..12.8 rows=6728 loops=1)\n                                -> Index lookup on i using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.14) (actual time=0.0033..0.00364 rows=1.15 loops=6555)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1) (actual time=0.00113..0.00116 rows=1 loops=7518)\n                        -> Single-row index lookup on p using PRIMARY (product_id=i.product_id)  (cost=0.25 rows=1) (actual time=0.00161..0.00164 rows=1 loops=7518)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "PRIMARY,ix_exp_purchase",
+        "key": "ix_exp_purchase",
+        "key_len": "5",
+        "ref": null,
+        "rows": 12478,
+        "filtered": 10.0,
+        "Extra": "Using index condition; Using where; Using temporary; Using filesort"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "i",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "PRIMARY,ix_items_product,ix_items_seller",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": null
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "s",
+        "partitions": null,
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.i.seller_id",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": null
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "32",
+        "ref": "olist_demo.i.product_id",
+        "rows": 1,
+        "filtered": 100.0,
+        "Extra": null
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name  (actual time=79.7..79.9 rows=1427 loops=1)",
+        "first_row_ms": 79.7,
+        "last_row_ms": 79.9,
+        "actual_rows_per_loop": 1427.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Stream results  (actual time=71.7..78.1 rows=1427 loops=1)",
+        "first_row_ms": 71.7,
+        "last_row_ms": 78.1,
+        "actual_rows_per_loop": 1427.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)  (actual time=71.7..77.4 rows=1427 loops=1)",
+        "first_row_ms": 71.7,
+        "last_row_ms": 77.4,
+        "actual_rows_per_loop": 1427.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Sort: i.seller_id, p.product_category_name, p.product_category_name_english  (actual time=71.6..73 rows=7518 loops=1)",
+        "first_row_ms": 71.6,
+        "last_row_ms": 73.0,
+        "actual_rows_per_loop": 7518.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Stream results",
+        "first_row_ms": 1.63,
+        "last_row_ms": 64.8,
+        "actual_rows_per_loop": 7518.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 1.63,
+        "last_row_ms": 61.9,
+        "actual_rows_per_loop": 7518.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 1.62,
+        "last_row_ms": 48.5,
+        "actual_rows_per_loop": 7518.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop inner join",
+        "first_row_ms": 1.6,
+        "last_row_ms": 38.7,
+        "actual_rows_per_loop": 7518.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: (o.order_status = 'delivered')",
+        "first_row_ms": 1.56,
+        "last_row_ms": 13.8,
+        "actual_rows_per_loop": 6555.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00'), with index condition: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 1.56,
+        "last_row_ms": 12.8,
+        "actual_rows_per_loop": 6728.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index lookup on i using PRIMARY (order_id=o.order_id)",
+        "first_row_ms": 0.0033,
+        "last_row_ms": 0.00364,
+        "actual_rows_per_loop": 1.15,
+        "loops": 6555
+      },
+      {
+        "operation": "-> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)",
+        "first_row_ms": 0.00113,
+        "last_row_ms": 0.00116,
+        "actual_rows_per_loop": 1.0,
+        "loops": 7518
+      },
+      {
+        "operation": "-> Single-row index lookup on p using PRIMARY (product_id=i.product_id)",
+        "first_row_ms": 0.00161,
+        "last_row_ms": 0.00164,
+        "actual_rows_per_loop": 1.0,
+        "loops": 7518
+      }
+    ]
+  },
+  {
+    "query": "Q4",
+    "design": "after_main_trials",
+    "window": "narrow",
+    "parameter": "default",
+    "sql": "WITH item_totals AS (\n SELECT order_id, COUNT(*) AS item_records, SUM(price+freight_value) AS item_charge_brl\n FROM OrderItems GROUP BY order_id\n), payment_totals AS (\n SELECT order_id, COUNT(*) AS payment_records, SUM(payment_value) AS payment_amount_brl\n FROM Payments GROUP BY order_id\n)\nSELECT o.order_id, o.order_status, o.order_purchase_timestamp,\n i.item_records, p.payment_records, i.item_charge_brl, p.payment_amount_brl,\n i.item_charge_brl-p.payment_amount_brl AS difference_brl,\n CASE WHEN i.order_id IS NULL AND p.order_id IS NULL THEN 'Missing items and payments'\n      WHEN i.order_id IS NULL THEN 'Missing items'\n      WHEN p.order_id IS NULL THEN 'Missing payments'\n      ELSE 'Amount difference > 0.01 BRL' END AS check_reason\nFROM Orders o LEFT JOIN item_totals i ON i.order_id=o.order_id\nLEFT JOIN payment_totals p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s\n AND (i.order_id IS NULL OR p.order_id IS NULL OR ABS(i.item_charge_brl-p.payment_amount_brl)>0.01)\nORDER BY (i.order_id IS NULL OR p.order_id IS NULL) DESC,\n ABS(i.item_charge_brl-p.payment_amount_brl) DESC, o.order_id",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00"
+    ],
+    "tree": "-> Sort: ((i.order_id is null) or (p.order_id is null)) DESC, abs((i.item_charge_brl - p.payment_amount_brl)) DESC, o.order_id\n    -> Stream results  (cost=13.1e+12 rows=131e+12)\n        -> Filter: ((i.order_id is null) or (p.order_id is null) or (abs((i.item_charge_brl - p.payment_amount_brl)) > 0.01))  (cost=13.1e+12 rows=131e+12)\n            -> Nested loop left join  (cost=13.1e+12 rows=131e+12)\n                -> Nested loop left join  (cost=122e+6 rows=1.22e+9)\n                    -> Index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00'), with index condition: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=5615 rows=12478)\n                    -> Index lookup on i using <auto_key0> (order_id=o.order_id)  (cost=32414..32416 rows=10)\n                        -> Materialize CTE item_totals  (cost=32414..32414 rows=97930)\n                            -> Group aggregate: count(0), sum((orderitems.price + orderitems.freight_value))  (cost=22621 rows=97930)\n                                -> Index scan on OrderItems using PRIMARY  (cost=11443 rows=111777)\n                -> Index lookup on p using <auto_key0> (order_id=o.order_id)  (cost=33628..33630 rows=10)\n                    -> Materialize CTE payment_totals  (cost=33628..33628 rows=106978)\n                        -> Group aggregate: count(0), sum(payments.payment_value)  (cost=22930 rows=106978)\n                            -> Index scan on Payments using PRIMARY  (cost=11573 rows=113564)\n",
+    "analyze": "-> Sort: `((i.order_id is null) or (p.order_id is null))` DESC, `abs((i.item_charge_brl - p.payment_amount_brl))` DESC, o.order_id  (actual time=324..324 rows=64 loops=1)\n    -> Stream results  (cost=13.1e+12 rows=131e+12) (actual time=290..324 rows=64 loops=1)\n        -> Filter: ((i.order_id is null) or (p.order_id is null) or (abs((i.item_charge_brl - p.payment_amount_brl)) > 0.01))  (cost=13.1e+12 rows=131e+12) (actual time=290..324 rows=64 loops=1)\n            -> Nested loop left join  (cost=13.1e+12 rows=131e+12) (actual time=289..323 rows=6728 loops=1)\n                -> Nested loop left join  (cost=122e+6 rows=1.22e+9) (actual time=155..177 rows=6728 loops=1)\n                    -> Index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00'), with index condition: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=5615 rows=12478) (actual time=1.58..13.2 rows=6728 loops=1)\n                    -> Index lookup on i using <auto_key0> (order_id=o.order_id)  (cost=32414..32416 rows=10) (actual time=0.0241..0.0243 rows=0.995 loops=6728)\n                        -> Materialize CTE item_totals  (cost=32414..32414 rows=97930) (actual time=153..153 rows=98666 loops=1)\n                            -> Group aggregate: count(0), sum((orderitems.price + orderitems.freight_value))  (cost=22621 rows=97930) (actual time=0.174..63.6 rows=98666 loops=1)\n                                -> Index scan on OrderItems using PRIMARY  (cost=11443 rows=111777) (actual time=0.171..26.7 rows=112650 loops=1)\n                -> Index lookup on p using <auto_key0> (order_id=o.order_id)  (cost=33628..33630 rows=10) (actual time=0.0213..0.0214 rows=1 loops=6728)\n                    -> Materialize CTE payment_totals  (cost=33628..33628 rows=106978) (actual time=134..134 rows=99440 loops=1)\n                        -> Group aggregate: count(0), sum(payments.payment_value)  (cost=22930 rows=106978) (actual time=0.13..47.5 rows=99440 loops=1)\n                            -> Index scan on Payments using PRIMARY  (cost=11573 rows=113564) (actual time=0.128..21.9 rows=103886 loops=1)\n",
+    "traditional": [
+      {
+        "id": 1,
+        "select_type": "PRIMARY",
+        "table": "o",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "ix_exp_purchase",
+        "key": "ix_exp_purchase",
+        "key_len": "5",
+        "ref": null,
+        "rows": 12478,
+        "filtered": 100.0,
+        "Extra": "Using index condition; Using temporary; Using filesort"
+      },
+      {
+        "id": 1,
+        "select_type": "PRIMARY",
+        "table": "<derived2>",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "<auto_key0>",
+        "key": "<auto_key0>",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 10,
+        "filtered": 100.0,
+        "Extra": null
+      },
+      {
+        "id": 1,
+        "select_type": "PRIMARY",
+        "table": "<derived3>",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "<auto_key0>",
+        "key": "<auto_key0>",
+        "key_len": "32",
+        "ref": "olist_demo.o.order_id",
+        "rows": 10,
+        "filtered": 100.0,
+        "Extra": "Using where"
+      },
+      {
+        "id": 3,
+        "select_type": "DERIVED",
+        "table": "Payments",
+        "partitions": null,
+        "type": "index",
+        "possible_keys": "PRIMARY,ix_exp_method_order",
+        "key": "PRIMARY",
+        "key_len": "36",
+        "ref": null,
+        "rows": 113564,
+        "filtered": 100.0,
+        "Extra": null
+      },
+      {
+        "id": 2,
+        "select_type": "DERIVED",
+        "table": "OrderItems",
+        "partitions": null,
+        "type": "index",
+        "possible_keys": "PRIMARY,ix_items_product,ix_items_seller",
+        "key": "PRIMARY",
+        "key_len": "36",
+        "ref": null,
+        "rows": 111777,
+        "filtered": 100.0,
+        "Extra": null
+      }
+    ],
+    "actual_nodes": [
+      {
+        "operation": "-> Sort: `((i.order_id is null) or (p.order_id is null))` DESC, `abs((i.item_charge_brl - p.payment_amount_brl))` DESC, o.order_id  (actual time=324..324 rows=64 loops=1)",
+        "first_row_ms": 324.0,
+        "last_row_ms": 324.0,
+        "actual_rows_per_loop": 64.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Stream results",
+        "first_row_ms": 290.0,
+        "last_row_ms": 324.0,
+        "actual_rows_per_loop": 64.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Filter: ((i.order_id is null) or (p.order_id is null) or (abs((i.item_charge_brl - p.payment_amount_brl)) > 0.01))",
+        "first_row_ms": 290.0,
+        "last_row_ms": 324.0,
+        "actual_rows_per_loop": 64.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop left join",
+        "first_row_ms": 289.0,
+        "last_row_ms": 323.0,
+        "actual_rows_per_loop": 6728.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Nested loop left join",
+        "first_row_ms": 155.0,
+        "last_row_ms": 177.0,
+        "actual_rows_per_loop": 6728.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00'), with index condition: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))",
+        "first_row_ms": 1.58,
+        "last_row_ms": 13.2,
+        "actual_rows_per_loop": 6728.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index lookup on i using <auto_key0> (order_id=o.order_id)",
+        "first_row_ms": 0.0241,
+        "last_row_ms": 0.0243,
+        "actual_rows_per_loop": 0.995,
+        "loops": 6728
+      },
+      {
+        "operation": "-> Materialize CTE item_totals",
+        "first_row_ms": 153.0,
+        "last_row_ms": 153.0,
+        "actual_rows_per_loop": 98666.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Group aggregate: count(0), sum((orderitems.price + orderitems.freight_value))",
+        "first_row_ms": 0.174,
+        "last_row_ms": 63.6,
+        "actual_rows_per_loop": 98666.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index scan on OrderItems using PRIMARY",
+        "first_row_ms": 0.171,
+        "last_row_ms": 26.7,
+        "actual_rows_per_loop": 112650.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index lookup on p using <auto_key0> (order_id=o.order_id)",
+        "first_row_ms": 0.0213,
+        "last_row_ms": 0.0214,
+        "actual_rows_per_loop": 1.0,
+        "loops": 6728
+      },
+      {
+        "operation": "-> Materialize CTE payment_totals",
+        "first_row_ms": 134.0,
+        "last_row_ms": 134.0,
+        "actual_rows_per_loop": 99440.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Group aggregate: count(0), sum(payments.payment_value)",
+        "first_row_ms": 0.13,
+        "last_row_ms": 47.5,
+        "actual_rows_per_loop": 99440.0,
+        "loops": 1
+      },
+      {
+        "operation": "-> Index scan on Payments using PRIMARY",
+        "first_row_ms": 0.128,
+        "last_row_ms": 21.9,
+        "actual_rows_per_loop": 103886.0,
+        "loops": 1
+      }
+    ]
+  }
+]

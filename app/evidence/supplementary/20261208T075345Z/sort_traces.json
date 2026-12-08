@@ -1,0 +1,1106 @@
+[
+  {
+    "experiment": "S1",
+    "window": "narrow",
+    "sort_buffer_size": 32768,
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 32768,
+          "key_size": 3246,
+          "row_size": 4544,
+          "max_rows_per_buffer": 7,
+          "num_rows_estimate": 14400,
+          "num_rows_found": 7518,
+          "num_initial_chunks_spilled_to_disk": 54,
+          "peak_memory_used": 34760,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      },
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 32768,
+          "key_size": 1658,
+          "row_size": 2951,
+          "max_rows_per_buffer": 11,
+          "num_rows_estimate": 18446744073709551615,
+          "num_rows_found": 1427,
+          "num_initial_chunks_spilled_to_disk": 10,
+          "peak_memory_used": 34728,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      }
+    ]
+  },
+  {
+    "experiment": "S1",
+    "window": "narrow",
+    "sort_buffer_size": 262144,
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 262144,
+          "key_size": 3246,
+          "row_size": 4544,
+          "max_rows_per_buffer": 57,
+          "num_rows_estimate": 14400,
+          "num_rows_found": 7518,
+          "num_initial_chunks_spilled_to_disk": 8,
+          "peak_memory_used": 270336,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      },
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 262144,
+          "key_size": 1658,
+          "row_size": 2951,
+          "max_rows_per_buffer": 88,
+          "num_rows_estimate": 18446744073709551615,
+          "num_rows_found": 1427,
+          "num_initial_chunks_spilled_to_disk": 2,
+          "peak_memory_used": 270336,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      }
+    ]
+  },
+  {
+    "experiment": "S1",
+    "window": "narrow",
+    "sort_buffer_size": 1048576,
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 1048576,
+          "key_size": 3246,
+          "row_size": 4544,
+          "max_rows_per_buffer": 230,
+          "num_rows_estimate": 14400,
+          "num_rows_found": 7518,
+          "num_initial_chunks_spilled_to_disk": 2,
+          "peak_memory_used": 1081344,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      },
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 1048576,
+          "key_size": 1658,
+          "row_size": 2951,
+          "max_rows_per_buffer": 354,
+          "num_rows_estimate": 18446744073709551615,
+          "num_rows_found": 1427,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 448512,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      }
+    ]
+  },
+  {
+    "experiment": "S1",
+    "window": "narrow",
+    "sort_buffer_size": 4194304,
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 4194304,
+          "key_size": 3246,
+          "row_size": 4544,
+          "max_rows_per_buffer": 921,
+          "num_rows_estimate": 14400,
+          "num_rows_found": 7518,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 2519424,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      },
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 4194304,
+          "key_size": 1658,
+          "row_size": 2951,
+          "max_rows_per_buffer": 1417,
+          "num_rows_estimate": 18446744073709551615,
+          "num_rows_found": 1427,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 448512,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      }
+    ]
+  },
+  {
+    "experiment": "S1",
+    "window": "narrow",
+    "sort_buffer_size": 16777216,
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 16777216,
+          "key_size": 3246,
+          "row_size": 4544,
+          "max_rows_per_buffer": 3685,
+          "num_rows_estimate": 14400,
+          "num_rows_found": 7518,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 2519424,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      },
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 16777216,
+          "key_size": 1658,
+          "row_size": 2951,
+          "max_rows_per_buffer": 5669,
+          "num_rows_estimate": 18446744073709551615,
+          "num_rows_found": 1427,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 448512,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      }
+    ]
+  },
+  {
+    "experiment": "S1",
+    "window": "narrow",
+    "sort_buffer_size": 67108864,
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 67108864,
+          "key_size": 3246,
+          "row_size": 4544,
+          "max_rows_per_buffer": 14400,
+          "num_rows_estimate": 14400,
+          "num_rows_found": 7518,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 2519424,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      },
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 67108864,
+          "key_size": 1658,
+          "row_size": 2951,
+          "max_rows_per_buffer": 22679,
+          "num_rows_estimate": 18446744073709551615,
+          "num_rows_found": 1427,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 448512,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      }
+    ]
+  },
+  {
+    "experiment": "S1",
+    "window": "wide",
+    "sort_buffer_size": 32768,
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 32768,
+          "key_size": 3246,
+          "row_size": 4544,
+          "max_rows_per_buffer": 7,
+          "num_rows_estimate": 60041,
+          "num_rows_found": 46219,
+          "num_initial_chunks_spilled_to_disk": 329,
+          "peak_memory_used": 34760,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      },
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 32768,
+          "key_size": 1658,
+          "row_size": 2951,
+          "max_rows_per_buffer": 11,
+          "num_rows_estimate": 18446744073709551615,
+          "num_rows_found": 3841,
+          "num_initial_chunks_spilled_to_disk": 25,
+          "peak_memory_used": 34728,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      }
+    ]
+  },
+  {
+    "experiment": "S1",
+    "window": "wide",
+    "sort_buffer_size": 262144,
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 262144,
+          "key_size": 3246,
+          "row_size": 4544,
+          "max_rows_per_buffer": 57,
+          "num_rows_estimate": 60041,
+          "num_rows_found": 46219,
+          "num_initial_chunks_spilled_to_disk": 44,
+          "peak_memory_used": 270336,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      },
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 262144,
+          "key_size": 1658,
+          "row_size": 2951,
+          "max_rows_per_buffer": 88,
+          "num_rows_estimate": 18446744073709551615,
+          "num_rows_found": 3841,
+          "num_initial_chunks_spilled_to_disk": 4,
+          "peak_memory_used": 270336,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      }
+    ]
+  },
+  {
+    "experiment": "S1",
+    "window": "wide",
+    "sort_buffer_size": 1048576,
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 1048576,
+          "key_size": 3246,
+          "row_size": 4544,
+          "max_rows_per_buffer": 230,
+          "num_rows_estimate": 60041,
+          "num_rows_found": 46219,
+          "num_initial_chunks_spilled_to_disk": 11,
+          "peak_memory_used": 1081344,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      },
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 1048576,
+          "key_size": 1658,
+          "row_size": 2951,
+          "max_rows_per_buffer": 354,
+          "num_rows_estimate": 18446744073709551615,
+          "num_rows_found": 3841,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 1048576,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      }
+    ]
+  },
+  {
+    "experiment": "S1",
+    "window": "wide",
+    "sort_buffer_size": 4194304,
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 4194304,
+          "key_size": 3246,
+          "row_size": 4544,
+          "max_rows_per_buffer": 923,
+          "num_rows_estimate": 60041,
+          "num_rows_found": 46219,
+          "num_initial_chunks_spilled_to_disk": 3,
+          "peak_memory_used": 4203576,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      },
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 4194304,
+          "key_size": 1658,
+          "row_size": 2951,
+          "max_rows_per_buffer": 1417,
+          "num_rows_estimate": 18446744073709551615,
+          "num_rows_found": 3841,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 1086976,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      }
+    ]
+  },
+  {
+    "experiment": "S1",
+    "window": "wide",
+    "sort_buffer_size": 16777216,
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 16777216,
+          "key_size": 3246,
+          "row_size": 4544,
+          "max_rows_per_buffer": 3685,
+          "num_rows_estimate": 60041,
+          "num_rows_found": 46219,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 13213336,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      },
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 16777216,
+          "key_size": 1658,
+          "row_size": 2951,
+          "max_rows_per_buffer": 5669,
+          "num_rows_estimate": 18446744073709551615,
+          "num_rows_found": 3841,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 1086976,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      }
+    ]
+  },
+  {
+    "experiment": "S1",
+    "window": "wide",
+    "sort_buffer_size": 67108864,
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 67108864,
+          "key_size": 3246,
+          "row_size": 4544,
+          "max_rows_per_buffer": 14742,
+          "num_rows_estimate": 60041,
+          "num_rows_found": 46219,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 13213336,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      },
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 67108864,
+          "key_size": 1658,
+          "row_size": 2951,
+          "max_rows_per_buffer": 22679,
+          "num_rows_estimate": 18446744073709551615,
+          "num_rows_found": 3841,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 1086976,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      }
+    ]
+  },
+  {
+    "experiment": "S1",
+    "window": "full",
+    "sort_buffer_size": 32768,
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 32768,
+          "key_size": 3246,
+          "row_size": 4544,
+          "max_rows_per_buffer": 7,
+          "num_rows_estimate": 60041,
+          "num_rows_found": 110197,
+          "num_initial_chunks_spilled_to_disk": 779,
+          "peak_memory_used": 34760,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      },
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 32768,
+          "key_size": 1658,
+          "row_size": 2951,
+          "max_rows_per_buffer": 11,
+          "num_rows_estimate": 18446744073709551615,
+          "num_rows_found": 6398,
+          "num_initial_chunks_spilled_to_disk": 42,
+          "peak_memory_used": 34728,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      }
+    ]
+  },
+  {
+    "experiment": "S1",
+    "window": "full",
+    "sort_buffer_size": 262144,
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 262144,
+          "key_size": 3246,
+          "row_size": 4544,
+          "max_rows_per_buffer": 57,
+          "num_rows_estimate": 60041,
+          "num_rows_found": 110197,
+          "num_initial_chunks_spilled_to_disk": 104,
+          "peak_memory_used": 270336,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      },
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 262144,
+          "key_size": 1658,
+          "row_size": 2951,
+          "max_rows_per_buffer": 88,
+          "num_rows_estimate": 18446744073709551615,
+          "num_rows_found": 6398,
+          "num_initial_chunks_spilled_to_disk": 6,
+          "peak_memory_used": 270336,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      }
+    ]
+  },
+  {
+    "experiment": "S1",
+    "window": "full",
+    "sort_buffer_size": 1048576,
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 1048576,
+          "key_size": 3246,
+          "row_size": 4544,
+          "max_rows_per_buffer": 230,
+          "num_rows_estimate": 60041,
+          "num_rows_found": 110197,
+          "num_initial_chunks_spilled_to_disk": 26,
+          "peak_memory_used": 1081344,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      },
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 1048576,
+          "key_size": 1658,
+          "row_size": 2951,
+          "max_rows_per_buffer": 355,
+          "num_rows_estimate": 18446744073709551615,
+          "num_rows_found": 6398,
+          "num_initial_chunks_spilled_to_disk": 2,
+          "peak_memory_used": 1081344,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      }
+    ]
+  },
+  {
+    "experiment": "S1",
+    "window": "full",
+    "sort_buffer_size": 4194304,
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 4194304,
+          "key_size": 3246,
+          "row_size": 4544,
+          "max_rows_per_buffer": 923,
+          "num_rows_estimate": 60041,
+          "num_rows_found": 110197,
+          "num_initial_chunks_spilled_to_disk": 7,
+          "peak_memory_used": 4205704,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      },
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 4194304,
+          "key_size": 1658,
+          "row_size": 2951,
+          "max_rows_per_buffer": 1417,
+          "num_rows_estimate": 18446744073709551615,
+          "num_rows_found": 6398,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 1679616,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      }
+    ]
+  },
+  {
+    "experiment": "S1",
+    "window": "full",
+    "sort_buffer_size": 16777216,
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 16777216,
+          "key_size": 3246,
+          "row_size": 4544,
+          "max_rows_per_buffer": 3692,
+          "num_rows_estimate": 60041,
+          "num_rows_found": 110197,
+          "num_initial_chunks_spilled_to_disk": 2,
+          "peak_memory_used": 16819856,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      },
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 16777216,
+          "key_size": 1658,
+          "row_size": 2951,
+          "max_rows_per_buffer": 5669,
+          "num_rows_estimate": 18446744073709551615,
+          "num_rows_found": 6398,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 1679616,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      }
+    ]
+  },
+  {
+    "experiment": "S1",
+    "window": "full",
+    "sort_buffer_size": 67108864,
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 67108864,
+          "key_size": 3246,
+          "row_size": 4544,
+          "max_rows_per_buffer": 14742,
+          "num_rows_estimate": 60041,
+          "num_rows_found": 110197,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 29680854,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      },
+      {
+        "filesort_priority_queue_optimization": {
+          "usable": false,
+          "cause": "not applicable (no LIMIT)"
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 67108864,
+          "key_size": 1658,
+          "row_size": 2951,
+          "max_rows_per_buffer": 22679,
+          "num_rows_estimate": 18446744073709551615,
+          "num_rows_found": 6398,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 1679616,
+          "sort_algorithm": "std::sort",
+          "sort_mode": "<varlen_sort_key, packed_additional_fields>"
+        }
+      }
+    ]
+  },
+  {
+    "experiment": "S1-Q1-limit",
+    "window": "narrow",
+    "sort_buffer_size": 32768,
+    "status_delta": {
+      "Sort_merge_passes": 0,
+      "Sort_rows": 50,
+      "Sort_range": 0,
+      "Sort_scan": 1,
+      "Created_tmp_tables": 0,
+      "Created_tmp_disk_tables": 0,
+      "Handler_read_key": 1,
+      "Handler_read_next": 0,
+      "Handler_read_prev": 0,
+      "Handler_read_rnd_next": 99442,
+      "Handler_read_first": 1
+    },
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "limit": 50,
+          "chosen": true
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 32768,
+          "key_size": 40,
+          "row_size": 159,
+          "max_rows_per_buffer": 51,
+          "num_rows_estimate": 105207,
+          "num_rows_found": 6555,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 8517,
+          "sort_algorithm": "std::sort",
+          "unpacked_addon_fields": "using_priority_queue",
+          "sort_mode": "<fixed_sort_key, additional_fields>"
+        }
+      }
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=10834 rows=50)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=10834 rows=105207)\n        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=10834 rows=105207)\n            -> Table scan on o  (cost=10834 rows=105207)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=10834 rows=50) (actual time=41..41 rows=50 loops=1)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=10834 rows=105207) (actual time=41..41 rows=50 loops=1)\n        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=10834 rows=105207) (actual time=0.142..39.8 rows=6555 loops=1)\n            -> Table scan on o  (cost=10834 rows=105207) (actual time=0.137..22.7 rows=99441 loops=1)\n"
+  },
+  {
+    "experiment": "S1-Q1-limit",
+    "window": "wide",
+    "sort_buffer_size": 32768,
+    "status_delta": {
+      "Sort_merge_passes": 0,
+      "Sort_rows": 50,
+      "Sort_range": 0,
+      "Sort_scan": 1,
+      "Created_tmp_tables": 0,
+      "Created_tmp_disk_tables": 0,
+      "Handler_read_key": 1,
+      "Handler_read_next": 0,
+      "Handler_read_prev": 0,
+      "Handler_read_rnd_next": 99442,
+      "Handler_read_first": 1
+    },
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "limit": 50,
+          "chosen": true
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 32768,
+          "key_size": 40,
+          "row_size": 159,
+          "max_rows_per_buffer": 51,
+          "num_rows_estimate": 105207,
+          "num_rows_found": 40273,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 8517,
+          "sort_algorithm": "std::sort",
+          "unpacked_addon_fields": "using_priority_queue",
+          "sort_mode": "<fixed_sort_key, additional_fields>"
+        }
+      }
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=10834 rows=50)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=10834 rows=105207)\n        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10834 rows=105207)\n            -> Table scan on o  (cost=10834 rows=105207)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=10834 rows=50) (actual time=46.5..46.5 rows=50 loops=1)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=10834 rows=105207) (actual time=46.5..46.5 rows=50 loops=1)\n        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10834 rows=105207) (actual time=0.133..40.1 rows=40273 loops=1)\n            -> Table scan on o  (cost=10834 rows=105207) (actual time=0.131..21.9 rows=99441 loops=1)\n"
+  },
+  {
+    "experiment": "S1-Q1-limit",
+    "window": "full",
+    "sort_buffer_size": 32768,
+    "status_delta": {
+      "Sort_merge_passes": 0,
+      "Sort_rows": 50,
+      "Sort_range": 0,
+      "Sort_scan": 1,
+      "Created_tmp_tables": 0,
+      "Created_tmp_disk_tables": 0,
+      "Handler_read_key": 1,
+      "Handler_read_next": 0,
+      "Handler_read_prev": 0,
+      "Handler_read_rnd_next": 99442,
+      "Handler_read_first": 1
+    },
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "limit": 50,
+          "chosen": true
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 32768,
+          "key_size": 40,
+          "row_size": 159,
+          "max_rows_per_buffer": 51,
+          "num_rows_estimate": 105207,
+          "num_rows_found": 96478,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 8517,
+          "sort_algorithm": "std::sort",
+          "unpacked_addon_fields": "using_priority_queue",
+          "sort_mode": "<fixed_sort_key, additional_fields>"
+        }
+      }
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=10834 rows=50)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=10834 rows=105207)\n        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=10834 rows=105207)\n            -> Table scan on o  (cost=10834 rows=105207)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=10834 rows=50) (actual time=57.9..57.9 rows=50 loops=1)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=10834 rows=105207) (actual time=57.9..57.9 rows=50 loops=1)\n        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=10834 rows=105207) (actual time=0.138..42.7 rows=96478 loops=1)\n            -> Table scan on o  (cost=10834 rows=105207) (actual time=0.137..22.2 rows=99441 loops=1)\n"
+  },
+  {
+    "experiment": "S1-Q1-limit",
+    "window": "narrow",
+    "sort_buffer_size": 262144,
+    "status_delta": {
+      "Sort_merge_passes": 0,
+      "Sort_rows": 50,
+      "Sort_range": 0,
+      "Sort_scan": 1,
+      "Created_tmp_tables": 0,
+      "Created_tmp_disk_tables": 0,
+      "Handler_read_key": 1,
+      "Handler_read_next": 0,
+      "Handler_read_prev": 0,
+      "Handler_read_rnd_next": 99442,
+      "Handler_read_first": 1
+    },
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "limit": 50,
+          "chosen": true
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 262144,
+          "key_size": 40,
+          "row_size": 159,
+          "max_rows_per_buffer": 51,
+          "num_rows_estimate": 105207,
+          "num_rows_found": 6555,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 8517,
+          "sort_algorithm": "std::sort",
+          "unpacked_addon_fields": "using_priority_queue",
+          "sort_mode": "<fixed_sort_key, additional_fields>"
+        }
+      }
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=10834 rows=50)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=10834 rows=105207)\n        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=10834 rows=105207)\n            -> Table scan on o  (cost=10834 rows=105207)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=10834 rows=50) (actual time=39.7..39.7 rows=50 loops=1)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=10834 rows=105207) (actual time=39.7..39.7 rows=50 loops=1)\n        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=10834 rows=105207) (actual time=0.133..38.6 rows=6555 loops=1)\n            -> Table scan on o  (cost=10834 rows=105207) (actual time=0.129..21.9 rows=99441 loops=1)\n"
+  },
+  {
+    "experiment": "S1-Q1-limit",
+    "window": "wide",
+    "sort_buffer_size": 262144,
+    "status_delta": {
+      "Sort_merge_passes": 0,
+      "Sort_rows": 50,
+      "Sort_range": 0,
+      "Sort_scan": 1,
+      "Created_tmp_tables": 0,
+      "Created_tmp_disk_tables": 0,
+      "Handler_read_key": 1,
+      "Handler_read_next": 0,
+      "Handler_read_prev": 0,
+      "Handler_read_rnd_next": 99442,
+      "Handler_read_first": 1
+    },
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "limit": 50,
+          "chosen": true
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 262144,
+          "key_size": 40,
+          "row_size": 159,
+          "max_rows_per_buffer": 51,
+          "num_rows_estimate": 105207,
+          "num_rows_found": 40273,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 8517,
+          "sort_algorithm": "std::sort",
+          "unpacked_addon_fields": "using_priority_queue",
+          "sort_mode": "<fixed_sort_key, additional_fields>"
+        }
+      }
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=10834 rows=50)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=10834 rows=105207)\n        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10834 rows=105207)\n            -> Table scan on o  (cost=10834 rows=105207)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=10834 rows=50) (actual time=46.6..46.6 rows=50 loops=1)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=10834 rows=105207) (actual time=46.6..46.6 rows=50 loops=1)\n        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=10834 rows=105207) (actual time=0.13..40.2 rows=40273 loops=1)\n            -> Table scan on o  (cost=10834 rows=105207) (actual time=0.128..22 rows=99441 loops=1)\n"
+  },
+  {
+    "experiment": "S1-Q1-limit",
+    "window": "full",
+    "sort_buffer_size": 262144,
+    "status_delta": {
+      "Sort_merge_passes": 0,
+      "Sort_rows": 50,
+      "Sort_range": 0,
+      "Sort_scan": 1,
+      "Created_tmp_tables": 0,
+      "Created_tmp_disk_tables": 0,
+      "Handler_read_key": 1,
+      "Handler_read_next": 0,
+      "Handler_read_prev": 0,
+      "Handler_read_rnd_next": 99442,
+      "Handler_read_first": 1
+    },
+    "filesort": [
+      {
+        "filesort_priority_queue_optimization": {
+          "limit": 50,
+          "chosen": true
+        }
+      },
+      {
+        "filesort_summary": {
+          "memory_available": 262144,
+          "key_size": 40,
+          "row_size": 159,
+          "max_rows_per_buffer": 51,
+          "num_rows_estimate": 105207,
+          "num_rows_found": 96478,
+          "num_initial_chunks_spilled_to_disk": 0,
+          "peak_memory_used": 8517,
+          "sort_algorithm": "std::sort",
+          "unpacked_addon_fields": "using_priority_queue",
+          "sort_mode": "<fixed_sort_key, additional_fields>"
+        }
+      }
+    ],
+    "tree": "-> Limit: 50 row(s)  (cost=10834 rows=50)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=10834 rows=105207)\n        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=10834 rows=105207)\n            -> Table scan on o  (cost=10834 rows=105207)\n",
+    "analyze": "-> Limit: 50 row(s)  (cost=10834 rows=50) (actual time=59.5..59.5 rows=50 loops=1)\n    -> Sort: o.order_purchase_timestamp DESC, o.order_id DESC, limit input to 50 row(s) per chunk  (cost=10834 rows=105207) (actual time=59.5..59.5 rows=50 loops=1)\n        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=10834 rows=105207) (actual time=0.188..44 rows=96478 loops=1)\n            -> Table scan on o  (cost=10834 rows=105207) (actual time=0.187..23.1 rows=99441 loops=1)\n"
+  }
+]

@@ -1,0 +1,4002 @@
+[
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 1,
+    "milliseconds": 0.439125,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 1,
+    "milliseconds": 0.55625,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 1,
+    "milliseconds": 0.538208,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 1,
+    "milliseconds": 0.425375,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 1,
+    "milliseconds": 2.04075,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 1,
+    "milliseconds": 9.288583,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 1,
+    "milliseconds": 28.234208,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 1,
+    "milliseconds": 1.70675,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 1,
+    "milliseconds": 37.188459,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 1,
+    "milliseconds": 43.134583,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 1,
+    "milliseconds": 24.130042,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 1,
+    "milliseconds": 24.258083,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 1,
+    "milliseconds": 4.90775,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 1,
+    "milliseconds": 0.540375,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 1,
+    "milliseconds": 0.542916,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 1,
+    "milliseconds": 1.785833,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 2,
+    "milliseconds": 28.259167,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 2,
+    "milliseconds": 1.756584,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 2,
+    "milliseconds": 1.683167,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 2,
+    "milliseconds": 9.214042,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 2,
+    "milliseconds": 24.0715,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 2,
+    "milliseconds": 37.653584,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 2,
+    "milliseconds": 42.882417,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 2,
+    "milliseconds": 23.803541,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 2,
+    "milliseconds": 0.577708,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 2,
+    "milliseconds": 0.415875,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 2,
+    "milliseconds": 0.557416,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 2,
+    "milliseconds": 0.439709,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 2,
+    "milliseconds": 4.783792,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 2,
+    "milliseconds": 0.535458,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 2,
+    "milliseconds": 0.534625,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 2,
+    "milliseconds": 1.749125,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 3,
+    "milliseconds": 27.857916,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 3,
+    "milliseconds": 1.76375,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 3,
+    "milliseconds": 8.612417,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 3,
+    "milliseconds": 1.672042,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 3,
+    "milliseconds": 23.91725,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 3,
+    "milliseconds": 24.088125,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 3,
+    "milliseconds": 42.841459,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 3,
+    "milliseconds": 37.471125,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 3,
+    "milliseconds": 4.785917,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 3,
+    "milliseconds": 0.60375,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 3,
+    "milliseconds": 1.805208,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 3,
+    "milliseconds": 0.550083,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 3,
+    "milliseconds": 0.427,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 3,
+    "milliseconds": 0.56725,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 3,
+    "milliseconds": 0.561833,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 3,
+    "milliseconds": 0.419042,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 4,
+    "milliseconds": 1.711959,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 4,
+    "milliseconds": 27.039917,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 4,
+    "milliseconds": 1.682292,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 4,
+    "milliseconds": 8.649541,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 4,
+    "milliseconds": 42.322208,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 4,
+    "milliseconds": 37.619916,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 4,
+    "milliseconds": 24.040208,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 4,
+    "milliseconds": 23.96425,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 4,
+    "milliseconds": 0.54225,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 4,
+    "milliseconds": 4.885334,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 4,
+    "milliseconds": 0.578208,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 4,
+    "milliseconds": 1.771,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 4,
+    "milliseconds": 0.540041,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 4,
+    "milliseconds": 0.3935,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 4,
+    "milliseconds": 0.529333,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 4,
+    "milliseconds": 0.393292,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 5,
+    "milliseconds": 26.486042,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 5,
+    "milliseconds": 8.990583,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 5,
+    "milliseconds": 1.683417,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 5,
+    "milliseconds": 1.648667,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 5,
+    "milliseconds": 42.466209,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 5,
+    "milliseconds": 24.135042,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 5,
+    "milliseconds": 24.01425,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 5,
+    "milliseconds": 39.16075,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 5,
+    "milliseconds": 0.517708,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 5,
+    "milliseconds": 0.415416,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 5,
+    "milliseconds": 0.543791,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 5,
+    "milliseconds": 0.537458,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 5,
+    "milliseconds": 4.8015,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 5,
+    "milliseconds": 1.9105,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 5,
+    "milliseconds": 0.537292,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 5,
+    "milliseconds": 0.538459,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 6,
+    "milliseconds": 24.3345,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 6,
+    "milliseconds": 24.254334,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 6,
+    "milliseconds": 38.970292,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 6,
+    "milliseconds": 42.819292,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 6,
+    "milliseconds": 26.89775,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 6,
+    "milliseconds": 1.678416,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 6,
+    "milliseconds": 1.671708,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 6,
+    "milliseconds": 8.555583,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 6,
+    "milliseconds": 4.785041,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 6,
+    "milliseconds": 1.783083,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 6,
+    "milliseconds": 0.539792,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 6,
+    "milliseconds": 0.552875,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 6,
+    "milliseconds": 0.445583,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 6,
+    "milliseconds": 0.426792,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 6,
+    "milliseconds": 0.5715,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 6,
+    "milliseconds": 0.554417,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 7,
+    "milliseconds": 0.448875,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 7,
+    "milliseconds": 0.550792,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 7,
+    "milliseconds": 0.406333,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 7,
+    "milliseconds": 0.558666,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 7,
+    "milliseconds": 24.362833,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 7,
+    "milliseconds": 42.543042,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 7,
+    "milliseconds": 36.809584,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 7,
+    "milliseconds": 24.124583,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 7,
+    "milliseconds": 26.563458,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 7,
+    "milliseconds": 1.718916,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 7,
+    "milliseconds": 1.680167,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 7,
+    "milliseconds": 8.563875,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 7,
+    "milliseconds": 0.587042,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 7,
+    "milliseconds": 4.746333,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 7,
+    "milliseconds": 1.81375,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 7,
+    "milliseconds": 0.54425,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 8,
+    "milliseconds": 24.229375,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 8,
+    "milliseconds": 42.293125,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 8,
+    "milliseconds": 51.004708,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 8,
+    "milliseconds": 24.534209,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 8,
+    "milliseconds": 0.407917,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 8,
+    "milliseconds": 0.5425,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 8,
+    "milliseconds": 0.5215,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 8,
+    "milliseconds": 0.540333,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 8,
+    "milliseconds": 1.810583,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 8,
+    "milliseconds": 0.55725,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 8,
+    "milliseconds": 0.546542,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 8,
+    "milliseconds": 4.727042,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 8,
+    "milliseconds": 1.714333,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 8,
+    "milliseconds": 26.364084,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 8,
+    "milliseconds": 1.652333,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 8,
+    "milliseconds": 8.619833,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 9,
+    "milliseconds": 1.685458,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 9,
+    "milliseconds": 1.653292,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 9,
+    "milliseconds": 8.68675,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 9,
+    "milliseconds": 27.261583,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 9,
+    "milliseconds": 0.898708,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 9,
+    "milliseconds": 0.559084,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 9,
+    "milliseconds": 5.062459,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 9,
+    "milliseconds": 1.832959,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 9,
+    "milliseconds": 0.425083,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 9,
+    "milliseconds": 0.554,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 9,
+    "milliseconds": 0.660084,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 9,
+    "milliseconds": 0.620167,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 9,
+    "milliseconds": 38.026417,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 9,
+    "milliseconds": 25.245167,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 9,
+    "milliseconds": 44.462417,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 9,
+    "milliseconds": 24.769458,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 10,
+    "milliseconds": 0.561625,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 10,
+    "milliseconds": 0.492667,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 10,
+    "milliseconds": 0.422083,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "status_purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 10,
+    "milliseconds": 0.56125,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 10,
+    "milliseconds": 1.831792,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 10,
+    "milliseconds": 9.391292,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 10,
+    "milliseconds": 1.67925,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 10,
+    "milliseconds": 28.415667,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 10,
+    "milliseconds": 4.932584,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 10,
+    "milliseconds": 0.544125,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 10,
+    "milliseconds": 1.869875,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "purchase_status",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 10,
+    "milliseconds": 0.561042,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "canceled",
+    "repeat": 10,
+    "milliseconds": 24.812208,
+    "returned_rows": 50,
+    "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "delivered",
+    "repeat": 10,
+    "milliseconds": 38.300708,
+    "returned_rows": 50,
+    "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "canceled",
+    "repeat": 10,
+    "milliseconds": 24.301667,
+    "returned_rows": 50,
+    "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7"
+  },
+  {
+    "query": "Q1",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "delivered",
+    "repeat": 10,
+    "milliseconds": 43.031833,
+    "returned_rows": 50,
+    "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 1,
+    "milliseconds": 129.35775,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 1,
+    "milliseconds": 226.882292,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 1,
+    "milliseconds": 20.43875,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 1,
+    "milliseconds": 14.580625,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 1,
+    "milliseconds": 15.958583,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 1,
+    "milliseconds": 15.0695,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 1,
+    "milliseconds": 108.764167,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 1,
+    "milliseconds": 17.943083,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 1,
+    "milliseconds": 15.726458,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 1,
+    "milliseconds": 42.595375,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 1,
+    "milliseconds": 141.471625,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 1,
+    "milliseconds": 40.700959,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 1,
+    "milliseconds": 44.14375,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 1,
+    "milliseconds": 137.253083,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 1,
+    "milliseconds": 35.861959,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 1,
+    "milliseconds": 107.911208,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 1,
+    "milliseconds": 141.514542,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 1,
+    "milliseconds": 38.110792,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 1,
+    "milliseconds": 33.176,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 1,
+    "milliseconds": 134.728,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 1,
+    "milliseconds": 13.773542,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 1,
+    "milliseconds": 16.152792,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 1,
+    "milliseconds": 154.094667,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 1,
+    "milliseconds": 22.124291,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 2,
+    "milliseconds": 22.200916,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 2,
+    "milliseconds": 34.08875,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 2,
+    "milliseconds": 14.604875,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 2,
+    "milliseconds": 16.309541,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 2,
+    "milliseconds": 135.063917,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 2,
+    "milliseconds": 153.391833,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 2,
+    "milliseconds": 15.1135,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 2,
+    "milliseconds": 49.852666,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 2,
+    "milliseconds": 14.787417,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 2,
+    "milliseconds": 36.975125,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 2,
+    "milliseconds": 135.790583,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 2,
+    "milliseconds": 107.645917,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 2,
+    "milliseconds": 94.729792,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 2,
+    "milliseconds": 35.486167,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 2,
+    "milliseconds": 36.910292,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 2,
+    "milliseconds": 41.446208,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 2,
+    "milliseconds": 135.868833,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 2,
+    "milliseconds": 107.784625,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 2,
+    "milliseconds": 28.981625,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 2,
+    "milliseconds": 228.302417,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 2,
+    "milliseconds": 137.545541,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 2,
+    "milliseconds": 15.568833,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 2,
+    "milliseconds": 15.116041,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 2,
+    "milliseconds": 20.336875,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 3,
+    "milliseconds": 14.22175,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 3,
+    "milliseconds": 32.183,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 3,
+    "milliseconds": 152.871833,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 3,
+    "milliseconds": 20.52825,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 3,
+    "milliseconds": 15.941917,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 3,
+    "milliseconds": 141.296834,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 3,
+    "milliseconds": 32.139917,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 3,
+    "milliseconds": 145.6725,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 3,
+    "milliseconds": 138.702666,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 3,
+    "milliseconds": 155.677375,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 3,
+    "milliseconds": 31.994958,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 3,
+    "milliseconds": 42.417875,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 3,
+    "milliseconds": 27.833709,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 3,
+    "milliseconds": 228.056417,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 3,
+    "milliseconds": 14.518792,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 3,
+    "milliseconds": 20.2085,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 3,
+    "milliseconds": 135.913625,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 3,
+    "milliseconds": 15.1345,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 3,
+    "milliseconds": 108.528166,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 3,
+    "milliseconds": 43.0615,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 3,
+    "milliseconds": 14.556833,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 3,
+    "milliseconds": 39.376,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 3,
+    "milliseconds": 18.587875,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 3,
+    "milliseconds": 144.495291,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 4,
+    "milliseconds": 15.016916,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 4,
+    "milliseconds": 143.925084,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 4,
+    "milliseconds": 16.668791,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 4,
+    "milliseconds": 15.13675,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 4,
+    "milliseconds": 227.073709,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 4,
+    "milliseconds": 21.140917,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 4,
+    "milliseconds": 42.127417,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 4,
+    "milliseconds": 15.011708,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 4,
+    "milliseconds": 135.257625,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 4,
+    "milliseconds": 107.327292,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 4,
+    "milliseconds": 36.756417,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 4,
+    "milliseconds": 14.330667,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 4,
+    "milliseconds": 35.166208,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 4,
+    "milliseconds": 127.528458,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 4,
+    "milliseconds": 20.340167,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 4,
+    "milliseconds": 13.848917,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 4,
+    "milliseconds": 153.331959,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 4,
+    "milliseconds": 16.221167,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 4,
+    "milliseconds": 106.824917,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 4,
+    "milliseconds": 95.431791,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 4,
+    "milliseconds": 36.042709,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 4,
+    "milliseconds": 43.814667,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 4,
+    "milliseconds": 136.346666,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 4,
+    "milliseconds": 37.31575,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 5,
+    "milliseconds": 139.890875,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 5,
+    "milliseconds": 15.29725,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 5,
+    "milliseconds": 226.748542,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 5,
+    "milliseconds": 20.606334,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 5,
+    "milliseconds": 15.966208,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 5,
+    "milliseconds": 15.032166,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 5,
+    "milliseconds": 107.543708,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 5,
+    "milliseconds": 94.028666,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 5,
+    "milliseconds": 137.605334,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 5,
+    "milliseconds": 41.851834,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 5,
+    "milliseconds": 37.130208,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 5,
+    "milliseconds": 36.270709,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 5,
+    "milliseconds": 33.6925,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 5,
+    "milliseconds": 17.211666,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 5,
+    "milliseconds": 21.922792,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 5,
+    "milliseconds": 132.081,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 5,
+    "milliseconds": 14.331125,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 5,
+    "milliseconds": 153.903917,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 5,
+    "milliseconds": 15.24125,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 5,
+    "milliseconds": 135.502166,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 5,
+    "milliseconds": 107.704375,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 5,
+    "milliseconds": 14.506291,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 5,
+    "milliseconds": 41.827375,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 5,
+    "milliseconds": 37.124958,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 6,
+    "milliseconds": 107.095416,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 6,
+    "milliseconds": 41.477625,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 6,
+    "milliseconds": 41.960541,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 6,
+    "milliseconds": 135.086583,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 6,
+    "milliseconds": 35.517791,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 6,
+    "milliseconds": 93.987708,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 6,
+    "milliseconds": 131.587625,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 6,
+    "milliseconds": 21.016458,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 6,
+    "milliseconds": 14.987666,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 6,
+    "milliseconds": 16.440708,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 6,
+    "milliseconds": 227.92625,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 6,
+    "milliseconds": 15.241125,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 6,
+    "milliseconds": 15.047834,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 6,
+    "milliseconds": 14.873083,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 6,
+    "milliseconds": 174.04625,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 6,
+    "milliseconds": 41.945583,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 6,
+    "milliseconds": 47.902125,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 6,
+    "milliseconds": 134.752333,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 6,
+    "milliseconds": 16.011458,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 6,
+    "milliseconds": 20.658834,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 6,
+    "milliseconds": 13.706208,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 6,
+    "milliseconds": 153.080584,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 6,
+    "milliseconds": 32.591167,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 6,
+    "milliseconds": 127.16075,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 7,
+    "milliseconds": 21.470583,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 7,
+    "milliseconds": 14.349208,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 7,
+    "milliseconds": 16.529208,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 7,
+    "milliseconds": 153.812334,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 7,
+    "milliseconds": 32.762667,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 7,
+    "milliseconds": 181.784792,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 7,
+    "milliseconds": 175.041125,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 7,
+    "milliseconds": 144.132167,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 7,
+    "milliseconds": 135.567083,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 7,
+    "milliseconds": 32.0395,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 7,
+    "milliseconds": 41.847542,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 7,
+    "milliseconds": 32.41,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 7,
+    "milliseconds": 190.933625,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 7,
+    "milliseconds": 20.748334,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 7,
+    "milliseconds": 15.279667,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 7,
+    "milliseconds": 229.7615,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 7,
+    "milliseconds": 28.78075,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 7,
+    "milliseconds": 15.598792,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 7,
+    "milliseconds": 15.76825,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 7,
+    "milliseconds": 42.805375,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 7,
+    "milliseconds": 37.981875,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 7,
+    "milliseconds": 15.654,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 7,
+    "milliseconds": 107.737042,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 7,
+    "milliseconds": 137.049042,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 8,
+    "milliseconds": 13.9015,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 8,
+    "milliseconds": 15.984083,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 8,
+    "milliseconds": 136.190958,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 8,
+    "milliseconds": 20.863625,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 8,
+    "milliseconds": 157.082875,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 8,
+    "milliseconds": 32.424,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 8,
+    "milliseconds": 93.769917,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 8,
+    "milliseconds": 146.493375,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 8,
+    "milliseconds": 35.268125,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 8,
+    "milliseconds": 37.133583,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 8,
+    "milliseconds": 111.459792,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 8,
+    "milliseconds": 43.577875,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 8,
+    "milliseconds": 143.030667,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 8,
+    "milliseconds": 48.42325,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 8,
+    "milliseconds": 174.945667,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 8,
+    "milliseconds": 15.514792,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 8,
+    "milliseconds": 42.012208,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 8,
+    "milliseconds": 15.22725,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 8,
+    "milliseconds": 21.881042,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 8,
+    "milliseconds": 15.16775,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 8,
+    "milliseconds": 14.500416,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 8,
+    "milliseconds": 15.949,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 8,
+    "milliseconds": 177.584417,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 8,
+    "milliseconds": 225.358958,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 9,
+    "milliseconds": 183.645125,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 9,
+    "milliseconds": 144.580542,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 9,
+    "milliseconds": 33.090083,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 9,
+    "milliseconds": 32.4535,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 9,
+    "milliseconds": 42.641792,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 9,
+    "milliseconds": 153.032875,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 9,
+    "milliseconds": 42.423792,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 9,
+    "milliseconds": 14.642334,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 9,
+    "milliseconds": 106.764417,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 9,
+    "milliseconds": 14.975666,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 9,
+    "milliseconds": 144.8915,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 9,
+    "milliseconds": 37.26275,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 9,
+    "milliseconds": 227.613833,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 9,
+    "milliseconds": 16.102792,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 9,
+    "milliseconds": 127.782833,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 9,
+    "milliseconds": 14.844042,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 9,
+    "milliseconds": 20.494667,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 9,
+    "milliseconds": 14.992667,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 9,
+    "milliseconds": 20.577709,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 9,
+    "milliseconds": 154.544542,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 9,
+    "milliseconds": 14.255625,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 9,
+    "milliseconds": 33.248875,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 9,
+    "milliseconds": 16.533958,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 9,
+    "milliseconds": 129.895375,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 10,
+    "milliseconds": 41.8235,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 10,
+    "milliseconds": 143.018333,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 10,
+    "milliseconds": 136.033417,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 10,
+    "milliseconds": 32.4775,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 10,
+    "milliseconds": 31.835375,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "baseline",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 10,
+    "milliseconds": 153.032875,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 10,
+    "milliseconds": 20.320084,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 10,
+    "milliseconds": 32.209417,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 10,
+    "milliseconds": 127.869958,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 10,
+    "milliseconds": 13.864792,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 10,
+    "milliseconds": 16.024417,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "purchase",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 10,
+    "milliseconds": 153.72825,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 10,
+    "milliseconds": 14.990625,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 10,
+    "milliseconds": 42.748125,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 10,
+    "milliseconds": 136.390584,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 10,
+    "milliseconds": 37.738583,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 10,
+    "milliseconds": 108.9935,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "method_order",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 10,
+    "milliseconds": 15.600334,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "all",
+    "repeat": 10,
+    "milliseconds": 20.290208,
+    "returned_rows": 4,
+    "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "all",
+    "repeat": 10,
+    "milliseconds": 132.093958,
+    "returned_rows": 4,
+    "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "voucher",
+    "repeat": 10,
+    "milliseconds": 15.064167,
+    "returned_rows": 1,
+    "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "narrow",
+    "parameter": "credit_card",
+    "repeat": 10,
+    "milliseconds": 16.200958,
+    "returned_rows": 1,
+    "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "credit_card",
+    "repeat": 10,
+    "milliseconds": 226.835042,
+    "returned_rows": 1,
+    "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487"
+  },
+  {
+    "query": "Q2",
+    "design": "both",
+    "window": "wide",
+    "parameter": "voucher",
+    "repeat": 10,
+    "milliseconds": 15.244625,
+    "returned_rows": 1,
+    "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634"
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "query": "Q1",
+    "repeat": 1,
+    "design_order": [
+      "status_purchase",
+      "purchase",
+      "baseline",
+      "purchase_status"
+    ]
+  },
+  {
+    "query": "Q1",
+    "repeat": 2,
+    "design_order": [
+      "purchase",
+      "baseline",
+      "status_purchase",
+      "purchase_status"
+    ]
+  },
+  {
+    "query": "Q1",
+    "repeat": 3,
+    "design_order": [
+      "purchase",
+      "baseline",
+      "purchase_status",
+      "status_purchase"
+    ]
+  },
+  {
+    "query": "Q1",
+    "repeat": 4,
+    "design_order": [
+      "purchase",
+      "baseline",
+      "purchase_status",
+      "status_purchase"
+    ]
+  },
+  {
+    "query": "Q1",
+    "repeat": 5,
+    "design_order": [
+      "purchase",
+      "baseline",
+      "status_purchase",
+      "purchase_status"
+    ]
+  },
+  {
+    "query": "Q1",
+    "repeat": 6,
+    "design_order": [
+      "baseline",
+      "purchase",
+      "purchase_status",
+      "status_purchase"
+    ]
+  },
+  {
+    "query": "Q1",
+    "repeat": 7,
+    "design_order": [
+      "status_purchase",
+      "baseline",
+      "purchase",
+      "purchase_status"
+    ]
+  },
+  {
+    "query": "Q1",
+    "repeat": 8,
+    "design_order": [
+      "baseline",
+      "status_purchase",
+      "purchase_status",
+      "purchase"
+    ]
+  },
+  {
+    "query": "Q1",
+    "repeat": 9,
+    "design_order": [
+      "purchase",
+      "purchase_status",
+      "status_purchase",
+      "baseline"
+    ]
+  },
+  {
+    "query": "Q1",
+    "repeat": 10,
+    "design_order": [
+      "status_purchase",
+      "purchase",
+      "purchase_status",
+      "baseline"
+    ]
+  },
+  {
+    "query": "Q2",
+    "repeat": 1,
+    "design_order": [
+      "both",
+      "method_order",
+      "baseline",
+      "purchase"
+    ]
+  },
+  {
+    "query": "Q2",
+    "repeat": 2,
+    "design_order": [
+      "purchase",
+      "method_order",
+      "baseline",
+      "both"
+    ]
+  },
+  {
+    "query": "Q2",
+    "repeat": 3,
+    "design_order": [
+      "purchase",
+      "baseline",
+      "both",
+      "method_order"
+    ]
+  },
+  {
+    "query": "Q2",
+    "repeat": 4,
+    "design_order": [
+      "both",
+      "method_order",
+      "purchase",
+      "baseline"
+    ]
+  },
+  {
+    "query": "Q2",
+    "repeat": 5,
+    "design_order": [
+      "both",
+      "baseline",
+      "purchase",
+      "method_order"
+    ]
+  },
+  {
+    "query": "Q2",
+    "repeat": 6,
+    "design_order": [
+      "baseline",
+      "both",
+      "method_order",
+      "purchase"
+    ]
+  },
+  {
+    "query": "Q2",
+    "repeat": 7,
+    "design_order": [
+      "purchase",
+      "baseline",
+      "both",
+      "method_order"
+    ]
+  },
+  {
+    "query": "Q2",
+    "repeat": 8,
+    "design_order": [
+      "purchase",
+      "baseline",
+      "method_order",
+      "both"
+    ]
+  },
+  {
+    "query": "Q2",
+    "repeat": 9,
+    "design_order": [
+      "baseline",
+      "method_order",
+      "both",
+      "purchase"
+    ]
+  },
+  {
+    "query": "Q2",
+    "repeat": 10,
+    "design_order": [
+      "baseline",
+      "purchase",
+      "method_order",
+      "both"
+    ]
+  }
+]

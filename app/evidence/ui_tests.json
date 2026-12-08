@@ -1,0 +1,25 @@
+{
+  "recorded_at_utc": "2026-12-08T08:01:41.425350+00:00",
+  "pages": [
+    "A · Data acquisition",
+    "B · Database",
+    "C · Query workload",
+    "D · Physical-design experiment",
+    "E · Query processing",
+    "Demo preparation"
+  ],
+  "queries": [
+    "Q1 · Historical order search",
+    "Q2 · Payment method summary",
+    "Q3 · Seller and category ranking",
+    "Q4 · Order charge record check"
+  ],
+  "acquisition_validation": true,
+  "processing_examples": 3,
+  "order_details": true,
+  "invalid_period": true,
+  "voucher_filter": true,
+  "missing_category_filter": true,
+  "same_order_two_detail_entrypoints": true,
+  "exceptions": 0
+}

@@ -1,0 +1,4 @@
+PyMySQL==1.1.1
+streamlit==1.50.0
+pandas==2.3.2
+Markdown==3.4.1

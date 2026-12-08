@@ -1,0 +1,10 @@
+# local runtime, never committed
+app/.runtime
+app/.downloads
+app/.venv
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+app/evidence/load_error.json
+~$*

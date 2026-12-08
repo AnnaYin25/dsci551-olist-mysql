@@ -1,0 +1,92 @@
+{
+  "started_at_utc": "2026-11-20T09:49:34.596368+00:00",
+  "version": "8.4.7",
+  "python": "3.11.7",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "cpu_count": 8,
+  "variables": [
+    {
+      "Variable_name": "character_set_server",
+      "Value": "utf8mb4"
+    },
+    {
+      "Variable_name": "collation_server",
+      "Value": "utf8mb4_0900_ai_ci"
+    },
+    {
+      "Variable_name": "innodb_adaptive_hash_index",
+      "Value": "OFF"
+    },
+    {
+      "Variable_name": "innodb_buffer_pool_instances",
+      "Value": "1"
+    },
+    {
+      "Variable_name": "innodb_buffer_pool_size",
+      "Value": "268435456"
+    },
+    {
+      "Variable_name": "innodb_page_size",
+      "Value": "16384"
+    },
+    {
+      "Variable_name": "innodb_stats_persistent",
+      "Value": "ON"
+    },
+    {
+      "Variable_name": "innodb_stats_persistent_sample_pages",
+      "Value": "20"
+    },
+    {
+      "Variable_name": "join_buffer_size",
+      "Value": "262144"
+    },
+    {
+      "Variable_name": "lower_case_table_names",
+      "Value": "2"
+    },
+    {
+      "Variable_name": "max_heap_table_size",
+      "Value": "16777216"
+    },
+    {
+      "Variable_name": "optimizer_switch",
+      "Value": "index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on"
+    },
+    {
+      "Variable_name": "sort_buffer_size",
+      "Value": "262144"
+    },
+    {
+      "Variable_name": "sql_mode",
+      "Value": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION"
+    },
+    {
+      "Variable_name": "tmp_table_size",
+      "Value": "16777216"
+    },
+    {
+      "Variable_name": "version_compile_machine",
+      "Value": "arm64"
+    }
+  ],
+  "counts": {
+    "CustomerRecords": 99441,
+    "Products": 32951,
+    "Sellers": 3095,
+    "Orders": 99441,
+    "OrderItems": 112650,
+    "Payments": 103886
+  },
+  "method": {
+    "repetitions": 10,
+    "warmups_per_design_visit": 2,
+    "seed": 5512026,
+    "timing": "perf_counter_ns around cursor execute + full fetch on existing Unix-socket connection; excludes DDL, ANALYZE TABLE, EXPLAIN, hash check and UI",
+    "cache": "warm workload, no cache flush, no cold-disk claims; no concurrent project queries during timing",
+    "plan_phase": "EXPLAIN ANALYZE collected after all timings; each timed visit has a non-executing TREE snapshot; rebuilt indexes can refresh sampled statistics",
+    "order": "shuffle design order each round and condition order each visit; rebuild only changed candidate indexes; ANALYZE TABLE after switching designs",
+    "limits": "single local machine; index builds and sampled statistics may influence cache and plans; close timings do not prove a universal ranking"
+  }
+}

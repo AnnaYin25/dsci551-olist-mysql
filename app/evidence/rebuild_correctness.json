@@ -1,0 +1,237 @@
+{
+  "recorded_at_utc": "2026-11-20T09:53:10.053961+00:00",
+  "version": "8.4.7",
+  "method": "Independent raw CSV joins/grouping in Python with integer cents; compared every output row/column and ordering to SQL.",
+  "passed_cases": 36,
+  "cases": [
+    {
+      "name": "Q1 2018-02-01 2018-03-01 delivered None",
+      "rows": 50,
+      "result_sha256": "7fe0c1af29af4922e0d58497279d8fc3dd90ffa572ba10fcdba3dc659eb1c233",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q1 2018-02-01 2018-03-01 delivered SP",
+      "rows": 50,
+      "result_sha256": "2509f5ed87a1b61c77472274dde3a2107942fa71b0e3289d67e3ddfc068927c6",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q1 2018-02-01 2018-03-01 canceled None",
+      "rows": 50,
+      "result_sha256": "b27ca12610f561c8a891c9bb41ac206286b47d9ab9858641dbf7fbacbc4619a7",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q1 2018-02-01 2018-03-01 canceled SP",
+      "rows": 40,
+      "result_sha256": "3f28bc62ff16cd40df8192506661293b77c04a3820de5ec8d29522f926541f26",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q2 2018-02-01 2018-03-01 None",
+      "rows": 4,
+      "result_sha256": "a2ba7e66c5ad17c3162daa61e2ddab593342972bc02d545eff7a9f10998f20e7",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q2 2018-02-01 2018-03-01 credit_card",
+      "rows": 1,
+      "result_sha256": "11c9a862216b733b7aa2617693beb832a4b303863157ec7d20d7f9a3b115ebd7",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q2 2018-02-01 2018-03-01 voucher",
+      "rows": 1,
+      "result_sha256": "03760c5b7eae653c917381f0ed888f1c26bf6c0e7a032aa6e01f1bb5d80dbdce",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q3 2018-02-01 2018-03-01 None",
+      "rows": 1427,
+      "result_sha256": "2f1bbda9323a23a309d740969b422e0610d142ff9c13e2f877a0dcdfd31f7dee",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q3 2018-02-01 2018-03-01 beleza_saude",
+      "rows": 128,
+      "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q3 2018-02-01 2018-03-01 __MISSING__",
+      "rows": 33,
+      "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q4 2018-02-01 2018-03-01",
+      "rows": 64,
+      "result_sha256": "c80bb285619cfd51e2c9b94ee0095f2448bb69ae6848d3dba47ff5574b67d831",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q1 2018-01-01 2018-07-01 delivered None",
+      "rows": 50,
+      "result_sha256": "839e56795b52e8d4d2bc10d6509b37057be5cf0b40d8c6cc07b384fac674bd53",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q1 2018-01-01 2018-07-01 delivered SP",
+      "rows": 50,
+      "result_sha256": "43f3136655195794e0a50928207ddd76a5fd2d123d89a60197c9342aaafff29f",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q1 2018-01-01 2018-07-01 canceled None",
+      "rows": 50,
+      "result_sha256": "0e88ce575ee566221cc01e26af2a691ec83f8a0db48525fdc08e678f0307c0d2",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q1 2018-01-01 2018-07-01 canceled SP",
+      "rows": 50,
+      "result_sha256": "3e6aa7884e148cc59cabfe84619f8b5120f1a3eeaff24936c1e085374be3d15b",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q2 2018-01-01 2018-07-01 None",
+      "rows": 4,
+      "result_sha256": "bbda7a5d70e11036f17cfce51a21fd79d456b32db718034637a29fac260cf5d9",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q2 2018-01-01 2018-07-01 credit_card",
+      "rows": 1,
+      "result_sha256": "b94d75f5e53b0a19838bd29ee669070cf87f5053ce69fc72af84a81152fb8487",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q2 2018-01-01 2018-07-01 voucher",
+      "rows": 1,
+      "result_sha256": "6a69f19e3ddd98165bbcaf913263e1e9152770b22355035df67f94cb5b41a634",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q3 2018-01-01 2018-07-01 None",
+      "rows": 3841,
+      "result_sha256": "39948bc5ceea97bdcc4af6f483e9637681be1b0e2e666fc6745c969d33190957",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q3 2018-01-01 2018-07-01 beleza_saude",
+      "rows": 314,
+      "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q3 2018-01-01 2018-07-01 __MISSING__",
+      "rows": 94,
+      "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q4 2018-01-01 2018-07-01",
+      "rows": 251,
+      "result_sha256": "3d6d03690680afc19c98a593264e8cb38c1a0e372325f9db152d0e8c6f6052b0",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q1 2016-01-01 2019-01-01 delivered None",
+      "rows": 50,
+      "result_sha256": "00ece3de1a36b60f12593890378e0844f631442e51017797f3d9142f4a9463b2",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q1 2016-01-01 2019-01-01 delivered SP",
+      "rows": 50,
+      "result_sha256": "047fe81f11288dd215966fd9cedd51d2e72abfd31214a971b56022b09fc4a522",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q1 2016-01-01 2019-01-01 canceled None",
+      "rows": 50,
+      "result_sha256": "05506089c6cc9b54939c80b7e745b466bcadbb3a6fa391871aa347076ce57559",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q1 2016-01-01 2019-01-01 canceled SP",
+      "rows": 50,
+      "result_sha256": "4632c40ba83f6ac0af20b4ab1fb9d664107002308169e61465ddbf13d768cec0",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q2 2016-01-01 2019-01-01 None",
+      "rows": 5,
+      "result_sha256": "7aa980ec9a8c81f137184824a4ce8d46fd42d945e5a7d58b2169b65056598cf9",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q2 2016-01-01 2019-01-01 credit_card",
+      "rows": 1,
+      "result_sha256": "0da46d25c0fc616ca9a3ce47f64b922ef73a4852572ad29ceda42ac00d4bd80e",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q2 2016-01-01 2019-01-01 voucher",
+      "rows": 1,
+      "result_sha256": "465dac794668599eda8f8e3caca20f3d93062526769b999eb77977bffc80041e",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q3 2016-01-01 2019-01-01 None",
+      "rows": 6398,
+      "result_sha256": "86d4d2a698a0cda4a614ba330a5a00e34f9ba0d026231d68cfdaac99369af4a0",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q3 2016-01-01 2019-01-01 beleza_saude",
+      "rows": 479,
+      "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q3 2016-01-01 2019-01-01 __MISSING__",
+      "rows": 247,
+      "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q4 2016-01-01 2019-01-01",
+      "rows": 1079,
+      "result_sha256": "c3f31f195486fb70b46e7981df974e0056be8ee05bd28d5100114b185299cc3c",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q1 exact inclusive second",
+      "rows": 1,
+      "result_sha256": "d5cb4d8bcff4d8f7736fce616d51faa4b627b78d391288eebe0b5bb5ab653877",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q1 empty future period",
+      "rows": 0,
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "independent_csv_match": true
+    },
+    {
+      "name": "Q4 empty future period",
+      "rows": 0,
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "independent_csv_match": true
+    }
+  ],
+  "relationship_checks": {
+    "orders_without_items": 775,
+    "orders_without_payments": 1,
+    "orders_with_multiple_items": 9803,
+    "orders_with_multiple_payments": 2961
+  },
+  "multi_detail_example": {
+    "order_id": "32e4fa9bb468884309b58b9348de70c3",
+    "items": 2,
+    "payments": 2,
+    "correct_item_charge_brl": "144.14",
+    "correct_payment_brl": "144.14"
+  }
+}
