@@ -11,7 +11,7 @@ OUT = Path(__file__).resolve().parent / 'figures'
 OUT.mkdir(exist_ok=True)
 SERIES = ['#257de0', '#f47230', '#00b894', '#f2a600']
 TEXT, TEXT2, GRID = '#191919', '#666666', '#e6e6e6'
-plt.rcParams.update({'font.family': 'Arial', 'font.size': 9, 'axes.edgecolor': '#bdbdbd', 'axes.labelcolor': TEXT2,
+plt.rcParams.update({'font.family': 'Times New Roman', 'font.size': 9.5, 'axes.edgecolor': '#bdbdbd', 'axes.labelcolor': TEXT2,
                      'xtick.color': TEXT2, 'ytick.color': TEXT2, 'axes.spines.top': False, 'axes.spines.right': False,
                      'axes.grid': True, 'grid.color': GRID, 'grid.linewidth': 0.6, 'axes.axisbelow': True})
 
