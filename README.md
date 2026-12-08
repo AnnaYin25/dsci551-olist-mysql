@@ -20,7 +20,7 @@ query-processing experiments. The final report is in [`report/`](report/).
 
 | Path | What it holds |
 | --- | --- |
-| `report/` | Final report (PDF and Word) |
+| `report/` | Final report (PDF and Word); `make_figures.py` redraws Figures 3–5 from the evidence |
 | `proposal/` | Phase I proposal |
 | `data/raw/` | The 7 unchanged publisher CSV files the database uses (CC BY-NC-SA 4.0, see `DATA_SOURCE.md`) |
 | `data/source/official_source_manifest.json` | Publisher URL, archive hash and SHA-256 of every source file |
@@ -30,13 +30,14 @@ query-processing experiments. The final report is in [`report/`](report/).
 | `app/verify.py` | Independent CSV recomputation (integer cents) compared row-by-row with MySQL output |
 | `app/experiments.py` | Formal Q1/Q2 index-design matrix (randomized order, warm-up, 10 reps, plans per run) |
 | `app/supplementary.py` | Sorting, join-algorithm and Q4 rewrite experiments (no DDL; hints / session variables only) |
+| `app/q3_category.py` | Q3 category-index experiment (creates one candidate index on Products and always drops it) |
 | `app/live_compare.py` | Small before/after index comparison used in the live demo |
 | `app/app.py`, `app/demo_pages.py` | Streamlit interface (A acquisition → B database → C queries → D physical design → E processing) |
 | `app/tests/`, `app/ui_tests.py`, `app/acceptance.py` | Unit tests, interface tests against the real DB, final acceptance checks |
 | `app/evidence/` | Evidence written by the scripts: load reports, correctness hashes, raw timings, every EXPLAIN / EXPLAIN ANALYZE, optimizer traces |
 
 Formal results: `app/evidence/experiments/20261120T094934Z/` (index matrix) and the folder named in
-`app/evidence/latest_supplementary.txt` (sorting / joins / Q4). Each folder has `environment.json`,
+`app/evidence/latest_supplementary.txt` (sorting / joins / Q4) and `app/evidence/latest_q3_category.txt` (Q3 category index). Each folder has `environment.json`,
 `raw_timings.json`/`timings.csv`, `summary.json` (median, IQR, min/max), `plans.json` and `completion.json`.
 
 ## Reproduce
@@ -74,6 +75,7 @@ This server listens only on a private Unix socket. It never touches a system MyS
 .venv/bin/python verify.py
 .venv/bin/python experiments.py      # a few minutes; creates/drops only the four allow-listed candidate indexes, then restores the app layout
 .venv/bin/python supplementary.py    # a few minutes; requires the app index layout that experiments.py leaves behind
+.venv/bin/python q3_category.py      # about a minute; adds and then drops ix_exp_category on Products
 .venv/bin/python ui_tests.py
 .venv/bin/python acceptance.py
 ```

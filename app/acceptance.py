@@ -42,6 +42,9 @@ def run():
     checks['live_equal_results_and_layout_restored']=len(live['results'])==2 and len({r['result_sha256'] for r in live['results']})==1 and set(live['restored_indexes'])=={'ix_exp_purchase','ix_exp_status_purchase','ix_exp_method_order'}
     supp=ROOT/(EVIDENCE/'latest_supplementary.txt').read_text().strip()
     supp_raw=json.loads((supp/'raw_timings.json').read_text());supp_done=json.loads((supp/'completion.json').read_text())
+    q3c=ROOT/(EVIDENCE/'latest_q3_category.txt').read_text().strip()
+    q3c_raw=json.loads((q3c/'raw_timings.json').read_text());q3c_done=json.loads((q3c/'completion.json').read_text())
+    checks['q3_category_index_all_correct_and_dropped']=q3c_done['category_index_dropped_after_run'] and q3c_done['timed_runs']==len(q3c_raw)==120 and all(r['result_sha256'] in golden for r in q3c_raw)
     checks['supplementary_sort_join_q4_all_correct']=supp_done['all_results_match_independent_csv'] and supp_done['timed_runs']==len(supp_raw) and all(r['result_sha256'] in golden for r in supp_raw)
     checks['acquisition_live_validation']=json.loads((EVIDENCE/'acquisition_validation.json').read_text())['passed']
     checks['restart_data_intact']=checks['six_table_exact_counts'] and checks['independent_36_cases']

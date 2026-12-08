@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-08T08:27:18.359794+00:00",
+  "recorded_at_utc": "2026-12-08T08:40:50.442955+00:00",
   "version": "8.4.7",
   "database": "olist_demo",
   "counts": {
@@ -27,6 +27,7 @@
     "ordered_demo_sections_and_queries": true,
     "browser_no_errors_after_regression": true,
     "live_equal_results_and_layout_restored": true,
+    "q3_category_index_all_correct_and_dropped": true,
     "supplementary_sort_join_q4_all_correct": true,
     "acquisition_live_validation": true,
     "restart_data_intact": true
@@ -88,7 +89,7 @@
         "Seq_in_index": 1,
         "Column_name": "product_id",
         "Collation": "A",
-        "Cardinality": 31744,
+        "Cardinality": 34635,
         "Sub_part": null,
         "Packed": null,
         "Null": "",

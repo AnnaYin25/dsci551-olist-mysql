@@ -1,0 +1,39 @@
+{
+  "started_at_utc": "2026-12-08T08:39:05.248739+00:00",
+  "version": "8.4.7",
+  "method": {
+    "repetitions": 10,
+    "warmups_per_visit": 2,
+    "seed": 5512028,
+    "designs": [
+      "app_layout",
+      "with_category_index"
+    ],
+    "windows": {
+      "narrow": [
+        "2018-02-01",
+        "2018-03-01"
+      ],
+      "wide": [
+        "2018-01-01",
+        "2018-07-01"
+      ],
+      "full": [
+        "2016-01-01",
+        "2019-01-01"
+      ]
+    },
+    "categories": [
+      "beleza_saude",
+      "__MISSING__"
+    ]
+  },
+  "selectivity": {
+    "products_total": 32951,
+    "products_beleza_saude": 2444,
+    "products_missing_category": 610,
+    "items_beleza_saude": 9670,
+    "items_missing_category": 1603,
+    "items_total": 112650
+  }
+}

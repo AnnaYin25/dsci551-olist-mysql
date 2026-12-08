@@ -1,0 +1,1202 @@
+[
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 1,
+    "milliseconds": 48.171958,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=989)\n                    -> Nested loop inner join  (cost=9123 rows=989)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 1,
+    "milliseconds": 57.187125,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 1,
+    "milliseconds": 65.655667,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 1,
+    "milliseconds": 11.595958,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 1,
+    "milliseconds": 9.388208,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 1,
+    "milliseconds": 8.456084,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=247)\n                    -> Nested loop inner join  (cost=2376 rows=247)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 1,
+    "milliseconds": 65.0865,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=15684 rows=5798)\n                    -> Nested loop inner join  (cost=15684 rows=5798)\n                        -> Nested loop inner join  (cost=11625 rows=11597)\n                            -> Nested loop inner join  (cost=7567 rows=11597)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3508 rows=3436)\n                                    -> Table scan on p  (cost=3508 rows=34355)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 1,
+    "milliseconds": 16.801,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=15684 rows=1391)\n                    -> Nested loop inner join  (cost=15684 rows=1391)\n                        -> Nested loop inner join  (cost=11625 rows=11597)\n                            -> Nested loop inner join  (cost=7567 rows=11597)\n                                -> Filter: (p.product_category_name is null)  (cost=3508 rows=3436)\n                                    -> Table scan on p  (cost=3508 rows=34355)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 1,
+    "milliseconds": 19.70875,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=15684 rows=5798)\n                    -> Nested loop inner join  (cost=15684 rows=5798)\n                        -> Nested loop inner join  (cost=11625 rows=11597)\n                            -> Nested loop inner join  (cost=7567 rows=11597)\n                                -> Filter: (p.product_category_name is null)  (cost=3508 rows=3436)\n                                    -> Table scan on p  (cost=3508 rows=34355)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 1,
+    "milliseconds": 55.956792,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=15684 rows=1391)\n                    -> Nested loop inner join  (cost=15684 rows=1391)\n                        -> Nested loop inner join  (cost=11625 rows=11597)\n                            -> Nested loop inner join  (cost=7567 rows=11597)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3508 rows=3436)\n                                    -> Table scan on p  (cost=3508 rows=34355)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 1,
+    "milliseconds": 17.584167,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=15684 rows=5798)\n                    -> Nested loop inner join  (cost=15684 rows=5798)\n                        -> Nested loop inner join  (cost=11625 rows=11597)\n                            -> Nested loop inner join  (cost=7567 rows=11597)\n                                -> Filter: (p.product_category_name is null)  (cost=3508 rows=3436)\n                                    -> Table scan on p  (cost=3508 rows=34355)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 1,
+    "milliseconds": 73.845083,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=15684 rows=5798)\n                    -> Nested loop inner join  (cost=15684 rows=5798)\n                        -> Nested loop inner join  (cost=11625 rows=11597)\n                            -> Nested loop inner join  (cost=7567 rows=11597)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3508 rows=3436)\n                                    -> Table scan on p  (cost=3508 rows=34355)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 2,
+    "milliseconds": 71.72375,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14553 rows=5378)\n                    -> Nested loop inner join  (cost=14553 rows=5378)\n                        -> Nested loop inner join  (cost=10788 rows=10756)\n                            -> Nested loop inner join  (cost=7024 rows=10756)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3259 rows=3187)\n                                    -> Table scan on p  (cost=3259 rows=31866)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 2,
+    "milliseconds": 53.933333,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14553 rows=1290)\n                    -> Nested loop inner join  (cost=14553 rows=1290)\n                        -> Nested loop inner join  (cost=10788 rows=10756)\n                            -> Nested loop inner join  (cost=7024 rows=10756)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3259 rows=3187)\n                                    -> Table scan on p  (cost=3259 rows=31866)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 2,
+    "milliseconds": 17.925541,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14553 rows=5378)\n                    -> Nested loop inner join  (cost=14553 rows=5378)\n                        -> Nested loop inner join  (cost=10788 rows=10756)\n                            -> Nested loop inner join  (cost=7024 rows=10756)\n                                -> Filter: (p.product_category_name is null)  (cost=3259 rows=3187)\n                                    -> Table scan on p  (cost=3259 rows=31866)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 2,
+    "milliseconds": 15.9765,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14553 rows=1290)\n                    -> Nested loop inner join  (cost=14553 rows=1290)\n                        -> Nested loop inner join  (cost=10788 rows=10756)\n                            -> Nested loop inner join  (cost=7024 rows=10756)\n                                -> Filter: (p.product_category_name is null)  (cost=3259 rows=3187)\n                                    -> Table scan on p  (cost=3259 rows=31866)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 2,
+    "milliseconds": 19.439541,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14553 rows=5378)\n                    -> Nested loop inner join  (cost=14553 rows=5378)\n                        -> Nested loop inner join  (cost=10788 rows=10756)\n                            -> Nested loop inner join  (cost=7024 rows=10756)\n                                -> Filter: (p.product_category_name is null)  (cost=3259 rows=3187)\n                                    -> Table scan on p  (cost=3259 rows=31866)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 2,
+    "milliseconds": 62.428083,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14553 rows=5378)\n                    -> Nested loop inner join  (cost=14553 rows=5378)\n                        -> Nested loop inner join  (cost=10788 rows=10756)\n                            -> Nested loop inner join  (cost=7024 rows=10756)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3259 rows=3187)\n                                    -> Table scan on p  (cost=3259 rows=31866)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 2,
+    "milliseconds": 72.374292,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 2,
+    "milliseconds": 9.936709,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=247)\n                    -> Nested loop inner join  (cost=2376 rows=247)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 2,
+    "milliseconds": 12.456792,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 2,
+    "milliseconds": 9.611,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 2,
+    "milliseconds": 52.45425,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=989)\n                    -> Nested loop inner join  (cost=9123 rows=989)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 2,
+    "milliseconds": 59.626875,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 3,
+    "milliseconds": 9.429792,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 3,
+    "milliseconds": 67.818917,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 3,
+    "milliseconds": 11.839542,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 3,
+    "milliseconds": 47.369625,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=989)\n                    -> Nested loop inner join  (cost=9123 rows=989)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 3,
+    "milliseconds": 56.487709,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 3,
+    "milliseconds": 8.663125,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=247)\n                    -> Nested loop inner join  (cost=2376 rows=247)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 3,
+    "milliseconds": 74.018875,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14243 rows=5263)\n                    -> Nested loop inner join  (cost=14243 rows=5263)\n                        -> Nested loop inner join  (cost=10559 rows=10526)\n                            -> Nested loop inner join  (cost=6875 rows=10526)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3191 rows=3118)\n                                    -> Table scan on p  (cost=3191 rows=31183)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 3,
+    "milliseconds": 17.327458,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14243 rows=5263)\n                    -> Nested loop inner join  (cost=14243 rows=5263)\n                        -> Nested loop inner join  (cost=10559 rows=10526)\n                            -> Nested loop inner join  (cost=6875 rows=10526)\n                                -> Filter: (p.product_category_name is null)  (cost=3191 rows=3118)\n                                    -> Table scan on p  (cost=3191 rows=31183)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 3,
+    "milliseconds": 55.357333,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14243 rows=1262)\n                    -> Nested loop inner join  (cost=14243 rows=1262)\n                        -> Nested loop inner join  (cost=10559 rows=10526)\n                            -> Nested loop inner join  (cost=6875 rows=10526)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3191 rows=3118)\n                                    -> Table scan on p  (cost=3191 rows=31183)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 3,
+    "milliseconds": 16.419083,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14243 rows=1262)\n                    -> Nested loop inner join  (cost=14243 rows=1262)\n                        -> Nested loop inner join  (cost=10559 rows=10526)\n                            -> Nested loop inner join  (cost=6875 rows=10526)\n                                -> Filter: (p.product_category_name is null)  (cost=3191 rows=3118)\n                                    -> Table scan on p  (cost=3191 rows=31183)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 3,
+    "milliseconds": 19.31175,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14243 rows=5263)\n                    -> Nested loop inner join  (cost=14243 rows=5263)\n                        -> Nested loop inner join  (cost=10559 rows=10526)\n                            -> Nested loop inner join  (cost=6875 rows=10526)\n                                -> Filter: (p.product_category_name is null)  (cost=3191 rows=3118)\n                                    -> Table scan on p  (cost=3191 rows=31183)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 3,
+    "milliseconds": 63.358375,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14243 rows=5263)\n                    -> Nested loop inner join  (cost=14243 rows=5263)\n                        -> Nested loop inner join  (cost=10559 rows=10526)\n                            -> Nested loop inner join  (cost=6875 rows=10526)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3191 rows=3118)\n                                    -> Table scan on p  (cost=3191 rows=31183)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 4,
+    "milliseconds": 65.698084,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 4,
+    "milliseconds": 55.790417,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 4,
+    "milliseconds": 8.510625,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=247)\n                    -> Nested loop inner join  (cost=2376 rows=247)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 4,
+    "milliseconds": 47.947042,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=989)\n                    -> Nested loop inner join  (cost=9123 rows=989)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 4,
+    "milliseconds": 11.686833,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 4,
+    "milliseconds": 9.734333,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 4,
+    "milliseconds": 26.343042,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14980 rows=5537)\n                    -> Nested loop inner join  (cost=14980 rows=5537)\n                        -> Nested loop inner join  (cost=11104 rows=11073)\n                            -> Nested loop inner join  (cost=7228 rows=11073)\n                                -> Filter: (p.product_category_name is null)  (cost=3353 rows=3281)\n                                    -> Table scan on p  (cost=3353 rows=32805)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 4,
+    "milliseconds": 76.459708,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14980 rows=1328)\n                    -> Nested loop inner join  (cost=14980 rows=1328)\n                        -> Nested loop inner join  (cost=11104 rows=11073)\n                            -> Nested loop inner join  (cost=7228 rows=11073)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3353 rows=3281)\n                                    -> Table scan on p  (cost=3353 rows=32805)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 4,
+    "milliseconds": 20.785375,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14980 rows=1328)\n                    -> Nested loop inner join  (cost=14980 rows=1328)\n                        -> Nested loop inner join  (cost=11104 rows=11073)\n                            -> Nested loop inner join  (cost=7228 rows=11073)\n                                -> Filter: (p.product_category_name is null)  (cost=3353 rows=3281)\n                                    -> Table scan on p  (cost=3353 rows=32805)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 4,
+    "milliseconds": 85.25575,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14980 rows=5537)\n                    -> Nested loop inner join  (cost=14980 rows=5537)\n                        -> Nested loop inner join  (cost=11104 rows=11073)\n                            -> Nested loop inner join  (cost=7228 rows=11073)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3353 rows=3281)\n                                    -> Table scan on p  (cost=3353 rows=32805)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 4,
+    "milliseconds": 66.124958,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14980 rows=5537)\n                    -> Nested loop inner join  (cost=14980 rows=5537)\n                        -> Nested loop inner join  (cost=11104 rows=11073)\n                            -> Nested loop inner join  (cost=7228 rows=11073)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3353 rows=3281)\n                                    -> Table scan on p  (cost=3353 rows=32805)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 4,
+    "milliseconds": 17.674334,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14980 rows=5537)\n                    -> Nested loop inner join  (cost=14980 rows=5537)\n                        -> Nested loop inner join  (cost=11104 rows=11073)\n                            -> Nested loop inner join  (cost=7228 rows=11073)\n                                -> Filter: (p.product_category_name is null)  (cost=3353 rows=3281)\n                                    -> Table scan on p  (cost=3353 rows=32805)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 5,
+    "milliseconds": 9.437,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=247)\n                    -> Nested loop inner join  (cost=2376 rows=247)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 5,
+    "milliseconds": 58.010833,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 5,
+    "milliseconds": 11.59975,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 5,
+    "milliseconds": 48.236209,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=989)\n                    -> Nested loop inner join  (cost=9123 rows=989)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 5,
+    "milliseconds": 9.541167,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 5,
+    "milliseconds": 65.25775,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 5,
+    "milliseconds": 72.590375,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=16122 rows=5961)\n                    -> Nested loop inner join  (cost=16122 rows=5961)\n                        -> Nested loop inner join  (cost=11950 rows=11922)\n                            -> Nested loop inner join  (cost=7777 rows=11922)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3604 rows=3532)\n                                    -> Table scan on p  (cost=3604 rows=35319)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 5,
+    "milliseconds": 16.118875,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=16122 rows=1430)\n                    -> Nested loop inner join  (cost=16122 rows=1430)\n                        -> Nested loop inner join  (cost=11950 rows=11922)\n                            -> Nested loop inner join  (cost=7777 rows=11922)\n                                -> Filter: (p.product_category_name is null)  (cost=3604 rows=3532)\n                                    -> Table scan on p  (cost=3604 rows=35319)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 5,
+    "milliseconds": 16.854958,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=16122 rows=5961)\n                    -> Nested loop inner join  (cost=16122 rows=5961)\n                        -> Nested loop inner join  (cost=11950 rows=11922)\n                            -> Nested loop inner join  (cost=7777 rows=11922)\n                                -> Filter: (p.product_category_name is null)  (cost=3604 rows=3532)\n                                    -> Table scan on p  (cost=3604 rows=35319)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 5,
+    "milliseconds": 62.261833,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=16122 rows=5961)\n                    -> Nested loop inner join  (cost=16122 rows=5961)\n                        -> Nested loop inner join  (cost=11950 rows=11922)\n                            -> Nested loop inner join  (cost=7777 rows=11922)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3604 rows=3532)\n                                    -> Table scan on p  (cost=3604 rows=35319)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 5,
+    "milliseconds": 19.369584,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=16122 rows=5961)\n                    -> Nested loop inner join  (cost=16122 rows=5961)\n                        -> Nested loop inner join  (cost=11950 rows=11922)\n                            -> Nested loop inner join  (cost=7777 rows=11922)\n                                -> Filter: (p.product_category_name is null)  (cost=3604 rows=3532)\n                                    -> Table scan on p  (cost=3604 rows=35319)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 5,
+    "milliseconds": 53.990958,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=16122 rows=1430)\n                    -> Nested loop inner join  (cost=16122 rows=1430)\n                        -> Nested loop inner join  (cost=11950 rows=11922)\n                            -> Nested loop inner join  (cost=7777 rows=11922)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3604 rows=3532)\n                                    -> Table scan on p  (cost=3604 rows=35319)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 6,
+    "milliseconds": 62.829167,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14359 rows=5306)\n                    -> Nested loop inner join  (cost=14359 rows=5306)\n                        -> Nested loop inner join  (cost=10645 rows=10612)\n                            -> Nested loop inner join  (cost=6930 rows=10612)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3216 rows=3144)\n                                    -> Table scan on p  (cost=3216 rows=31439)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 6,
+    "milliseconds": 16.393625,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14359 rows=1273)\n                    -> Nested loop inner join  (cost=14359 rows=1273)\n                        -> Nested loop inner join  (cost=10645 rows=10612)\n                            -> Nested loop inner join  (cost=6930 rows=10612)\n                                -> Filter: (p.product_category_name is null)  (cost=3216 rows=3144)\n                                    -> Table scan on p  (cost=3216 rows=31439)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 6,
+    "milliseconds": 19.259583,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14359 rows=5306)\n                    -> Nested loop inner join  (cost=14359 rows=5306)\n                        -> Nested loop inner join  (cost=10645 rows=10612)\n                            -> Nested loop inner join  (cost=6930 rows=10612)\n                                -> Filter: (p.product_category_name is null)  (cost=3216 rows=3144)\n                                    -> Table scan on p  (cost=3216 rows=31439)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 6,
+    "milliseconds": 74.027542,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14359 rows=5306)\n                    -> Nested loop inner join  (cost=14359 rows=5306)\n                        -> Nested loop inner join  (cost=10645 rows=10612)\n                            -> Nested loop inner join  (cost=6930 rows=10612)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3216 rows=3144)\n                                    -> Table scan on p  (cost=3216 rows=31439)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 6,
+    "milliseconds": 17.068334,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14359 rows=5306)\n                    -> Nested loop inner join  (cost=14359 rows=5306)\n                        -> Nested loop inner join  (cost=10645 rows=10612)\n                            -> Nested loop inner join  (cost=6930 rows=10612)\n                                -> Filter: (p.product_category_name is null)  (cost=3216 rows=3144)\n                                    -> Table scan on p  (cost=3216 rows=31439)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 6,
+    "milliseconds": 53.827833,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14359 rows=1273)\n                    -> Nested loop inner join  (cost=14359 rows=1273)\n                        -> Nested loop inner join  (cost=10645 rows=10612)\n                            -> Nested loop inner join  (cost=6930 rows=10612)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3216 rows=3144)\n                                    -> Table scan on p  (cost=3216 rows=31439)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 6,
+    "milliseconds": 11.582375,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 6,
+    "milliseconds": 55.7895,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 6,
+    "milliseconds": 47.914,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=989)\n                    -> Nested loop inner join  (cost=9123 rows=989)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 6,
+    "milliseconds": 8.485667,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=247)\n                    -> Nested loop inner join  (cost=2376 rows=247)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 6,
+    "milliseconds": 66.88175,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 6,
+    "milliseconds": 9.500292,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 7,
+    "milliseconds": 74.344208,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=15679 rows=5796)\n                    -> Nested loop inner join  (cost=15679 rows=5796)\n                        -> Nested loop inner join  (cost=11621 rows=11593)\n                            -> Nested loop inner join  (cost=7564 rows=11593)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3507 rows=3434)\n                                    -> Table scan on p  (cost=3507 rows=34343)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 7,
+    "milliseconds": 54.481541,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=15679 rows=1390)\n                    -> Nested loop inner join  (cost=15679 rows=1390)\n                        -> Nested loop inner join  (cost=11621 rows=11593)\n                            -> Nested loop inner join  (cost=7564 rows=11593)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3507 rows=3434)\n                                    -> Table scan on p  (cost=3507 rows=34343)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 7,
+    "milliseconds": 16.36425,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=15679 rows=1390)\n                    -> Nested loop inner join  (cost=15679 rows=1390)\n                        -> Nested loop inner join  (cost=11621 rows=11593)\n                            -> Nested loop inner join  (cost=7564 rows=11593)\n                                -> Filter: (p.product_category_name is null)  (cost=3507 rows=3434)\n                                    -> Table scan on p  (cost=3507 rows=34343)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 7,
+    "milliseconds": 63.313916,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=15679 rows=5796)\n                    -> Nested loop inner join  (cost=15679 rows=5796)\n                        -> Nested loop inner join  (cost=11621 rows=11593)\n                            -> Nested loop inner join  (cost=7564 rows=11593)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3507 rows=3434)\n                                    -> Table scan on p  (cost=3507 rows=34343)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 7,
+    "milliseconds": 17.322833,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=15679 rows=5796)\n                    -> Nested loop inner join  (cost=15679 rows=5796)\n                        -> Nested loop inner join  (cost=11621 rows=11593)\n                            -> Nested loop inner join  (cost=7564 rows=11593)\n                                -> Filter: (p.product_category_name is null)  (cost=3507 rows=3434)\n                                    -> Table scan on p  (cost=3507 rows=34343)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 7,
+    "milliseconds": 19.210834,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=15679 rows=5796)\n                    -> Nested loop inner join  (cost=15679 rows=5796)\n                        -> Nested loop inner join  (cost=11621 rows=11593)\n                            -> Nested loop inner join  (cost=7564 rows=11593)\n                                -> Filter: (p.product_category_name is null)  (cost=3507 rows=3434)\n                                    -> Table scan on p  (cost=3507 rows=34343)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 7,
+    "milliseconds": 68.522667,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 7,
+    "milliseconds": 9.473041,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 7,
+    "milliseconds": 8.476958,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=247)\n                    -> Nested loop inner join  (cost=2376 rows=247)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 7,
+    "milliseconds": 47.149291,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=989)\n                    -> Nested loop inner join  (cost=9123 rows=989)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 7,
+    "milliseconds": 59.432541,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 7,
+    "milliseconds": 11.671166,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 8,
+    "milliseconds": 11.636917,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 8,
+    "milliseconds": 58.997084,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 8,
+    "milliseconds": 8.747583,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=247)\n                    -> Nested loop inner join  (cost=2376 rows=247)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 8,
+    "milliseconds": 48.342625,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=989)\n                    -> Nested loop inner join  (cost=9123 rows=989)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 8,
+    "milliseconds": 150.195125,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 8,
+    "milliseconds": 9.912458,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 8,
+    "milliseconds": 19.581333,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14619 rows=5403)\n                    -> Nested loop inner join  (cost=14619 rows=5403)\n                        -> Nested loop inner join  (cost=10837 rows=10806)\n                            -> Nested loop inner join  (cost=7055 rows=10806)\n                                -> Filter: (p.product_category_name is null)  (cost=3273 rows=3201)\n                                    -> Table scan on p  (cost=3273 rows=32012)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 8,
+    "milliseconds": 17.399125,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14619 rows=5403)\n                    -> Nested loop inner join  (cost=14619 rows=5403)\n                        -> Nested loop inner join  (cost=10837 rows=10806)\n                            -> Nested loop inner join  (cost=7055 rows=10806)\n                                -> Filter: (p.product_category_name is null)  (cost=3273 rows=3201)\n                                    -> Table scan on p  (cost=3273 rows=32012)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 8,
+    "milliseconds": 16.492958,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14619 rows=1296)\n                    -> Nested loop inner join  (cost=14619 rows=1296)\n                        -> Nested loop inner join  (cost=10837 rows=10806)\n                            -> Nested loop inner join  (cost=7055 rows=10806)\n                                -> Filter: (p.product_category_name is null)  (cost=3273 rows=3201)\n                                    -> Table scan on p  (cost=3273 rows=32012)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 8,
+    "milliseconds": 59.608875,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14619 rows=1296)\n                    -> Nested loop inner join  (cost=14619 rows=1296)\n                        -> Nested loop inner join  (cost=10837 rows=10806)\n                            -> Nested loop inner join  (cost=7055 rows=10806)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3273 rows=3201)\n                                    -> Table scan on p  (cost=3273 rows=32012)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 8,
+    "milliseconds": 64.605166,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14619 rows=5403)\n                    -> Nested loop inner join  (cost=14619 rows=5403)\n                        -> Nested loop inner join  (cost=10837 rows=10806)\n                            -> Nested loop inner join  (cost=7055 rows=10806)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3273 rows=3201)\n                                    -> Table scan on p  (cost=3273 rows=32012)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 8,
+    "milliseconds": 74.1255,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14619 rows=5403)\n                    -> Nested loop inner join  (cost=14619 rows=5403)\n                        -> Nested loop inner join  (cost=10837 rows=10806)\n                            -> Nested loop inner join  (cost=7055 rows=10806)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3273 rows=3201)\n                                    -> Table scan on p  (cost=3273 rows=32012)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 9,
+    "milliseconds": 20.098708,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14598 rows=5395)\n                    -> Nested loop inner join  (cost=14598 rows=5395)\n                        -> Nested loop inner join  (cost=10821 rows=10790)\n                            -> Nested loop inner join  (cost=7045 rows=10790)\n                                -> Filter: (p.product_category_name is null)  (cost=3269 rows=3196)\n                                    -> Table scan on p  (cost=3269 rows=31964)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 9,
+    "milliseconds": 74.163625,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14598 rows=5395)\n                    -> Nested loop inner join  (cost=14598 rows=5395)\n                        -> Nested loop inner join  (cost=10821 rows=10790)\n                            -> Nested loop inner join  (cost=7045 rows=10790)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3269 rows=3196)\n                                    -> Table scan on p  (cost=3269 rows=31964)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 9,
+    "milliseconds": 17.464417,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14598 rows=5395)\n                    -> Nested loop inner join  (cost=14598 rows=5395)\n                        -> Nested loop inner join  (cost=10821 rows=10790)\n                            -> Nested loop inner join  (cost=7045 rows=10790)\n                                -> Filter: (p.product_category_name is null)  (cost=3269 rows=3196)\n                                    -> Table scan on p  (cost=3269 rows=31964)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 9,
+    "milliseconds": 62.182417,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14598 rows=5395)\n                    -> Nested loop inner join  (cost=14598 rows=5395)\n                        -> Nested loop inner join  (cost=10821 rows=10790)\n                            -> Nested loop inner join  (cost=7045 rows=10790)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3269 rows=3196)\n                                    -> Table scan on p  (cost=3269 rows=31964)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 9,
+    "milliseconds": 54.44725,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14598 rows=1294)\n                    -> Nested loop inner join  (cost=14598 rows=1294)\n                        -> Nested loop inner join  (cost=10821 rows=10790)\n                            -> Nested loop inner join  (cost=7045 rows=10790)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3269 rows=3196)\n                                    -> Table scan on p  (cost=3269 rows=31964)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 9,
+    "milliseconds": 16.231292,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14598 rows=1294)\n                    -> Nested loop inner join  (cost=14598 rows=1294)\n                        -> Nested loop inner join  (cost=10821 rows=10790)\n                            -> Nested loop inner join  (cost=7045 rows=10790)\n                                -> Filter: (p.product_category_name is null)  (cost=3269 rows=3196)\n                                    -> Table scan on p  (cost=3269 rows=31964)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 9,
+    "milliseconds": 65.185708,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 9,
+    "milliseconds": 55.24325,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 9,
+    "milliseconds": 11.585958,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 9,
+    "milliseconds": 9.360875,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 9,
+    "milliseconds": 8.451792,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=247)\n                    -> Nested loop inner join  (cost=2376 rows=247)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 9,
+    "milliseconds": 47.761167,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=989)\n                    -> Nested loop inner join  (cost=9123 rows=989)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 10,
+    "milliseconds": 48.553209,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=989)\n                    -> Nested loop inner join  (cost=9123 rows=989)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 10,
+    "milliseconds": 65.211625,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 10,
+    "milliseconds": 11.59125,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 10,
+    "milliseconds": 8.414541,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=247)\n                    -> Nested loop inner join  (cost=2376 rows=247)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|beleza_saude",
+    "repeat": 10,
+    "milliseconds": 57.455,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=9123 rows=4125)\n                    -> Nested loop inner join  (cost=9123 rows=4125)\n                        -> Nested loop inner join  (cost=6236 rows=8250)\n                            -> Nested loop inner join  (cost=3349 rows=8250)\n                                -> Index lookup on p using ix_exp_category (product_category_name='beleza_saude')  (cost=461 rows=2444)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "with_category_index|__MISSING__",
+    "repeat": 10,
+    "milliseconds": 9.776,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=2376 rows=1030)\n                    -> Nested loop inner join  (cost=2376 rows=1030)\n                        -> Nested loop inner join  (cost=1655 rows=2059)\n                            -> Nested loop inner join  (cost=934 rows=2059)\n                                -> Index lookup on p using ix_exp_category (product_category_name=NULL), with index condition: (p.product_category_name is null)  (cost=214 rows=610)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 10,
+    "milliseconds": 19.763292,
+    "returned_rows": 247,
+    "result_sha256": "2a0eec6ad144b935c076f99f48893a0b5981b129911171f04608436007acee70",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14254 rows=5267)\n                    -> Nested loop inner join  (cost=14254 rows=5267)\n                        -> Nested loop inner join  (cost=10567 rows=10534)\n                            -> Nested loop inner join  (cost=6880 rows=10534)\n                                -> Filter: (p.product_category_name is null)  (cost=3193 rows=3121)\n                                    -> Table scan on p  (cost=3193 rows=31207)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 10,
+    "milliseconds": 53.74975,
+    "returned_rows": 128,
+    "result_sha256": "2a23317cfc8ef14e2a12dbfdb8f24ecc683078a6c4980c29684de3be83cc991e",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14254 rows=1263)\n                    -> Nested loop inner join  (cost=14254 rows=1263)\n                        -> Nested loop inner join  (cost=10567 rows=10534)\n                            -> Nested loop inner join  (cost=6880 rows=10534)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3193 rows=3121)\n                                    -> Table scan on p  (cost=3193 rows=31207)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 10,
+    "milliseconds": 17.233917,
+    "returned_rows": 94,
+    "result_sha256": "6faba20900d2420156b0fcbf699a26e8c3fa1739d9ddbaccaa0d0125ab742996",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14254 rows=5267)\n                    -> Nested loop inner join  (cost=14254 rows=5267)\n                        -> Nested loop inner join  (cost=10567 rows=10534)\n                            -> Nested loop inner join  (cost=6880 rows=10534)\n                                -> Filter: (p.product_category_name is null)  (cost=3193 rows=3121)\n                                    -> Table scan on p  (cost=3193 rows=31207)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "narrow",
+    "variant": "app_layout|__MISSING__",
+    "repeat": 10,
+    "milliseconds": 17.615834,
+    "returned_rows": 33,
+    "result_sha256": "1c56c936bccd5c91ae19bac7386424827850b84a24d926ae7f75a6271a44c6c3",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id, p.product_category_name\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name, p.product_category_name_english\n                -> Stream results  (cost=14254 rows=1263)\n                    -> Nested loop inner join  (cost=14254 rows=1263)\n                        -> Nested loop inner join  (cost=10567 rows=10534)\n                            -> Nested loop inner join  (cost=6880 rows=10534)\n                                -> Filter: (p.product_category_name is null)  (cost=3193 rows=3121)\n                                    -> Table scan on p  (cost=3193 rows=31207)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.12)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "wide",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 10,
+    "milliseconds": 64.253041,
+    "returned_rows": 314,
+    "result_sha256": "a77b074bd94ca18e8900a3dedc40847f5e6eec711f75e2b54fdb8f892c7a2070",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14254 rows=5267)\n                    -> Nested loop inner join  (cost=14254 rows=5267)\n                        -> Nested loop inner join  (cost=10567 rows=10534)\n                            -> Nested loop inner join  (cost=6880 rows=10534)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3193 rows=3121)\n                                    -> Table scan on p  (cost=3193 rows=31207)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  },
+  {
+    "experiment": "Q3cat",
+    "window": "full",
+    "variant": "app_layout|beleza_saude",
+    "repeat": 10,
+    "milliseconds": 73.316959,
+    "returned_rows": 479,
+    "result_sha256": "88f005e18413bbe2df36d7d1391528a49f27581affeaa4c1a0b9ffad5c1bcc10",
+    "tree": "-> Sort: item_amount_brl DESC, i.seller_id\n    -> Stream results\n        -> Group aggregate: sum(orderitems.price), sum(orderitems.freight_value), count(distinct orderitems.order_id)\n            -> Sort: i.seller_id, p.product_category_name_english\n                -> Stream results  (cost=14254 rows=5267)\n                    -> Nested loop inner join  (cost=14254 rows=5267)\n                        -> Nested loop inner join  (cost=10567 rows=10534)\n                            -> Nested loop inner join  (cost=6880 rows=10534)\n                                -> Filter: (p.product_category_name = 'beleza_saude')  (cost=3193 rows=3121)\n                                    -> Table scan on p  (cost=3193 rows=31207)\n                                -> Index lookup on i using ix_items_product (product_id=p.product_id)  (cost=0.844 rows=3.38)\n                            -> Single-row index lookup on s using PRIMARY (seller_id=i.seller_id)  (cost=0.25 rows=1)\n                        -> Filter: ((o.order_status = 'delivered') and (o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n                            -> Single-row index lookup on o using PRIMARY (order_id=i.order_id)  (cost=0.25 rows=1)\n"
+  }
+]
