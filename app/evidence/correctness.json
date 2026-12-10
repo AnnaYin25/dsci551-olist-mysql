@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-08T08:01:51.138935+00:00",
+  "recorded_at_utc": "2026-12-09T03:09:31.553302+00:00",
   "version": "8.4.7",
   "method": "Independent raw CSV joins/grouping in Python with integer cents; compared every output row/column and ordering to SQL.",
   "passed_cases": 36,

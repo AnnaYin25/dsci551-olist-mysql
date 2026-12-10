@@ -1,0 +1,54 @@
+{
+  "started_at_utc": "2026-12-09T11:50:00.126028+00:00",
+  "version": "8.4.7",
+  "method": {
+    "repetitions": 10,
+    "warmups_per_cell_visit": 2,
+    "seed": 5512030,
+    "windows": {
+      "narrow": [
+        "2018-02-01",
+        "2018-03-01"
+      ],
+      "wide": [
+        "2018-01-01",
+        "2018-07-01"
+      ],
+      "full": [
+        "2016-01-01",
+        "2019-01-01"
+      ]
+    },
+    "join_buffer_sizes": [
+      262144,
+      1048576,
+      4194304,
+      16777216,
+      67108864
+    ],
+    "index_layout": [
+      "ix_exp_status_purchase",
+      "ix_exp_purchase",
+      "ix_exp_method_order"
+    ],
+    "timing": "perf_counter_ns around execute + full fetch; counters read outside the timed interval"
+  },
+  "variables": [
+    {
+      "Variable_name": "innodb_buffer_pool_size",
+      "Value": "268435456"
+    },
+    {
+      "Variable_name": "join_buffer_size",
+      "Value": "262144"
+    },
+    {
+      "Variable_name": "sort_buffer_size",
+      "Value": "262144"
+    },
+    {
+      "Variable_name": "tmpdir",
+      "Value": "/var/folders/3x/965brkhd69n7ryjn7dpggkw80000gn/T/"
+    }
+  ]
+}

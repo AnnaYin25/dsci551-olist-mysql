@@ -17,7 +17,12 @@ CANDIDATES={
  'ix_exp_purchase':('Orders','order_purchase_timestamp'),
  'ix_exp_status_purchase':('Orders','order_status, order_purchase_timestamp'),
  'ix_exp_purchase_status':('Orders','order_purchase_timestamp, order_status'),
- 'ix_exp_method_order':('Payments','payment_type, order_id')}
+ 'ix_exp_method_order':('Payments','payment_type, order_id'),
+ 'ix_exp_method_cover':('Payments','payment_type, order_id, payment_value')}
+# Application layout. The Payments index was (payment_type, order_id) during the formal and supplementary
+# trials; the Q2 follow-up (q2_followup.py) showed the covering version is faster in every cell, so it was adopted.
+MEASURED_LAYOUT=['ix_exp_status_purchase','ix_exp_purchase','ix_exp_method_order']
+APP_LAYOUT=['ix_exp_status_purchase','ix_exp_purchase','ix_exp_method_cover']
 DESIGNS={
  'Q1':{'baseline':[], 'purchase':['ix_exp_purchase'], 'status_purchase':['ix_exp_status_purchase'], 'purchase_status':['ix_exp_purchase_status']},
  'Q2':{'baseline':[], 'purchase':['ix_exp_purchase'], 'method_order':['ix_exp_method_order'], 'both':['ix_exp_purchase','ix_exp_method_order']}}
@@ -135,7 +140,7 @@ def run():
                 sql,args=build(*WINDOWS['narrow']);plans.append({'query':q,'design':'after_main_trials','window':'narrow','parameter':'default','sql':sql,'parameters':args,**plan(conn,sql,args)})
         finally:
             # Keep a usable application layout after both success and failure; never keep a half-switched experimental design.
-            set_design(conn,['ix_exp_status_purchase','ix_exp_purchase','ix_exp_method_order'])
+            set_design(conn,APP_LAYOUT)
         summary=[]
         for q,designs in DESIGNS.items():
             for design in designs:

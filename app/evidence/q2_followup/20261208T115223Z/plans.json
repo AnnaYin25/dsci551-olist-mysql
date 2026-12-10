@@ -1,0 +1,686 @@
+[
+  {
+    "variant": "time_only",
+    "window": "narrow",
+    "method": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=6877 rows=12478)\n                    -> Nested loop inner join  (cost=6877 rows=12478)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=24.1..24.1 rows=4 loops=1)\n    -> Stream results  (actual time=21.4..24.1 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=21.4..24.1 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=20.8..21.4 rows=6952 loops=1)\n                -> Stream results  (cost=6877 rows=12478) (actual time=0.105..17.8 rows=6952 loops=1)\n                    -> Nested loop inner join  (cost=6877 rows=12478) (actual time=0.104..16.6 rows=6952 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478) (actual time=0.0973..2.1 rows=6728 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478) (actual time=0.0966..1.38 rows=6728 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1) (actual time=0.00173..0.00201 rows=1.03 loops=6728)\n"
+  },
+  {
+    "variant": "time_only",
+    "window": "narrow",
+    "method": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=7002 rows=1)\n    -> Nested loop inner join  (cost=6877 rows=1248)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.1)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=7002 rows=1) (actual time=18.9..18.9 rows=1 loops=1)\n    -> Nested loop inner join  (cost=6877 rows=1248) (actual time=0.0995..17.2 rows=5253 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478) (actual time=0.095..2.12 rows=6728 loops=1)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478) (actual time=0.0946..1.37 rows=6728 loops=1)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.1) (actual time=0.00185..0.00211 rows=0.781 loops=6728)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1) (actual time=0.00158..0.00185 rows=1.03 loops=6728)\n"
+  },
+  {
+    "variant": "time_only",
+    "window": "narrow",
+    "method": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=7002 rows=1)\n    -> Nested loop inner join  (cost=6877 rows=1248)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478)\n        -> Filter: (p.payment_type = 'voucher')  (cost=0.25 rows=0.1)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=7002 rows=1) (actual time=16.1..16.1 rows=1 loops=1)\n    -> Nested loop inner join  (cost=6877 rows=1248) (actual time=0.136..16 rows=305 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478) (actual time=0.0967..2.11 rows=6728 loops=1)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478) (actual time=0.096..1.36 rows=6728 loops=1)\n        -> Filter: (p.payment_type = 'voucher')  (cost=0.25 rows=0.1) (actual time=0.00196..0.00198 rows=0.0453 loops=6728)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1) (actual time=0.00154..0.00181 rows=1.03 loops=6728)\n"
+  },
+  {
+    "variant": "time_only",
+    "window": "wide",
+    "method": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=25916 rows=47024)\n                    -> Nested loop inner join  (cost=25916 rows=47024)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9458 rows=47024)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')  (cost=9458 rows=47024)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=156..156 rows=4 loops=1)\n    -> Stream results  (actual time=137..156 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=137..156 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=133..137 rows=42790 loops=1)\n                -> Stream results  (cost=25916 rows=47024) (actual time=0.105..106 rows=42790 loops=1)\n                    -> Nested loop inner join  (cost=25916 rows=47024) (actual time=0.103..98.6 rows=42790 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9458 rows=47024) (actual time=0.0974..12.7 rows=41187 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')  (cost=9458 rows=47024) (actual time=0.0967..8.31 rows=41187 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1) (actual time=0.00165..0.00193 rows=1.04 loops=41187)\n"
+  },
+  {
+    "variant": "time_only",
+    "window": "wide",
+    "method": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=14730 rows=1)\n    -> Nested loop inner join  (cost=14212 rows=5183)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=10584 rows=10367)\n            -> Table scan on p  (cost=10584 rows=103667)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=14730 rows=1) (actual time=187..187 rows=1 loops=1)\n    -> Nested loop inner join  (cost=14212 rows=5183) (actual time=0.131..176 rows=32229 loops=1)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=10584 rows=10367) (actual time=0.118..38.8 rows=76795 loops=1)\n            -> Table scan on p  (cost=10584 rows=103667) (actual time=0.117..24.2 rows=103886 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00164..0.00167 rows=0.42 loops=76795)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00144..0.00147 rows=1 loops=76795)\n"
+  },
+  {
+    "variant": "time_only",
+    "window": "wide",
+    "method": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=14730 rows=1)\n    -> Nested loop inner join  (cost=14212 rows=5183)\n        -> Filter: (p.payment_type = 'voucher')  (cost=10584 rows=10367)\n            -> Table scan on p  (cost=10584 rows=103667)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=14730 rows=1) (actual time=38.8..38.8 rows=1 loops=1)\n    -> Nested loop inner join  (cost=14212 rows=5183) (actual time=0.133..38.2 rows=2130 loops=1)\n        -> Filter: (p.payment_type = 'voucher')  (cost=10584 rows=10367) (actual time=0.12..29.2 rows=5775 loops=1)\n            -> Table scan on p  (cost=10584 rows=103667) (actual time=0.114..23.9 rows=103886 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00143..0.00146 rows=0.369 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00123..0.00126 rows=1 loops=5775)\n"
+  },
+  {
+    "variant": "time_only",
+    "window": "full",
+    "method": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2016-01-01 00:00:00",
+      "2019-01-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=25916 rows=47024)\n                    -> Nested loop inner join  (cost=25916 rows=47024)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=9458 rows=47024)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2016-01-01 00:00:00' <= order_purchase_timestamp < '2019-01-01 00:00:00')  (cost=9458 rows=47024)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=377..377 rows=5 loops=1)\n    -> Stream results  (actual time=329..377 rows=5 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=329..377 rows=5 loops=1)\n            -> Sort: p.payment_type  (actual time=319..328 rows=103886 loops=1)\n                -> Stream results  (cost=25916 rows=47024) (actual time=0.11..254 rows=103886 loops=1)\n                    -> Nested loop inner join  (cost=25916 rows=47024) (actual time=0.109..237 rows=103886 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=9458 rows=47024) (actual time=0.101..30.6 rows=99441 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2016-01-01 00:00:00' <= order_purchase_timestamp < '2019-01-01 00:00:00')  (cost=9458 rows=47024) (actual time=0.101..20 rows=99441 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1) (actual time=0.00164..0.00191 rows=1.04 loops=99441)\n"
+  },
+  {
+    "variant": "time_only",
+    "window": "full",
+    "method": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2016-01-01 00:00:00",
+      "2019-01-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=14730 rows=1)\n    -> Nested loop inner join  (cost=14212 rows=5183)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=10584 rows=10367)\n            -> Table scan on p  (cost=10584 rows=103667)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=14730 rows=1) (actual time=207..207 rows=1 loops=1)\n    -> Nested loop inner join  (cost=14212 rows=5183) (actual time=0.124..179 rows=76795 loops=1)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=10584 rows=10367) (actual time=0.116..38.4 rows=76795 loops=1)\n            -> Table scan on p  (cost=10584 rows=103667) (actual time=0.115..23.9 rows=103886 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.0016..0.00168 rows=1 loops=76795)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00143..0.00146 rows=1 loops=76795)\n"
+  },
+  {
+    "variant": "time_only",
+    "window": "full",
+    "method": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2016-01-01 00:00:00",
+      "2019-01-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=14730 rows=1)\n    -> Nested loop inner join  (cost=14212 rows=5183)\n        -> Filter: (p.payment_type = 'voucher')  (cost=10584 rows=10367)\n            -> Table scan on p  (cost=10584 rows=103667)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=14730 rows=1) (actual time=39.6..39.6 rows=1 loops=1)\n    -> Nested loop inner join  (cost=14212 rows=5183) (actual time=0.125..38.1 rows=5775 loops=1)\n        -> Filter: (p.payment_type = 'voucher')  (cost=10584 rows=10367) (actual time=0.118..28.8 rows=5775 loops=1)\n            -> Table scan on p  (cost=10584 rows=103667) (actual time=0.112..23.7 rows=103886 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00138..0.00146 rows=1 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00121..0.00124 rows=1 loops=5775)\n"
+  },
+  {
+    "variant": "time_only_histogram",
+    "window": "narrow",
+    "method": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=7074 rows=14444)\n                    -> Nested loop inner join  (cost=7074 rows=14444)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.16)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=24.8..24.8 rows=4 loops=1)\n    -> Stream results  (actual time=22.1..24.8 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=22.1..24.8 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=21.5..22.1 rows=6952 loops=1)\n                -> Stream results  (cost=7074 rows=14444) (actual time=0.111..18.9 rows=6952 loops=1)\n                    -> Nested loop inner join  (cost=7074 rows=14444) (actual time=0.11..17.7 rows=6952 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478) (actual time=0.1..2.08 rows=6728 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478) (actual time=0.099..1.36 rows=6728 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.16) (actual time=0.0019..0.00217 rows=1.03 loops=6728)\n"
+  },
+  {
+    "variant": "time_only_histogram",
+    "window": "narrow",
+    "method": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=8142 rows=1)\n    -> Nested loop inner join  (cost=7074 rows=10686)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.856)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.16)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=8142 rows=1) (actual time=18.7..18.7 rows=1 loops=1)\n    -> Nested loop inner join  (cost=7074 rows=10686) (actual time=0.104..17 rows=5253 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478) (actual time=0.0975..2.12 rows=6728 loops=1)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478) (actual time=0.0968..1.37 rows=6728 loops=1)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.856) (actual time=0.00182..0.00208 rows=0.781 loops=6728)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.16) (actual time=0.00155..0.00182 rows=1.03 loops=6728)\n"
+  },
+  {
+    "variant": "time_only_histogram",
+    "window": "narrow",
+    "method": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=7152 rows=1)\n    -> Nested loop inner join  (cost=7074 rows=786)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478)\n        -> Filter: (p.payment_type = 'voucher')  (cost=0.25 rows=0.063)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.16)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=7152 rows=1) (actual time=15.9..15.9 rows=1 loops=1)\n    -> Nested loop inner join  (cost=7074 rows=786) (actual time=0.131..15.8 rows=305 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478) (actual time=0.0953..2.1 rows=6728 loops=1)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478) (actual time=0.0948..1.35 rows=6728 loops=1)\n        -> Filter: (p.payment_type = 'voucher')  (cost=0.25 rows=0.063) (actual time=0.00193..0.00194 rows=0.0453 loops=6728)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.16) (actual time=0.0015..0.00177 rows=1.03 loops=6728)\n"
+  },
+  {
+    "variant": "time_only_histogram",
+    "window": "wide",
+    "method": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=26657 rows=54435)\n                    -> Nested loop inner join  (cost=26657 rows=54435)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9458 rows=47024)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')  (cost=9458 rows=47024)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.16)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=140..140 rows=4 loops=1)\n    -> Stream results  (actual time=121..140 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=121..140 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=118..121 rows=42790 loops=1)\n                -> Stream results  (cost=26657 rows=54435) (actual time=0.105..102 rows=42790 loops=1)\n                    -> Nested loop inner join  (cost=26657 rows=54435) (actual time=0.103..94.8 rows=42790 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9458 rows=47024) (actual time=0.0999..12.6 rows=41187 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')  (cost=9458 rows=47024) (actual time=0.0995..8.25 rows=41187 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.16) (actual time=0.00157..0.00184 rows=1.04 loops=41187)\n"
+  },
+  {
+    "variant": "time_only_histogram",
+    "window": "wide",
+    "method": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=30685 rows=1)\n    -> Nested loop inner join  (cost=26657 rows=40272)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9458 rows=47024)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')  (cost=9458 rows=47024)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.856)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.16)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=30685 rows=1) (actual time=117..117 rows=1 loops=1)\n    -> Nested loop inner join  (cost=26657 rows=40272) (actual time=0.104..104 rows=32229 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9458 rows=47024) (actual time=0.0983..13 rows=41187 loops=1)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')  (cost=9458 rows=47024) (actual time=0.0977..8.37 rows=41187 loops=1)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.856) (actual time=0.00182..0.00208 rows=0.783 loops=41187)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.16) (actual time=0.00155..0.00183 rows=1.04 loops=41187)\n"
+  },
+  {
+    "variant": "time_only_histogram",
+    "window": "wide",
+    "method": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=12475 rows=1)\n    -> Nested loop inner join  (cost=12201 rows=2738)\n        -> Filter: (p.payment_type = 'voucher')  (cost=10285 rows=5476)\n            -> Table scan on p  (cost=10285 rows=100676)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=12475 rows=1) (actual time=37.8..37.8 rows=1 loops=1)\n    -> Nested loop inner join  (cost=12201 rows=2738) (actual time=0.129..37.2 rows=2130 loops=1)\n        -> Filter: (p.payment_type = 'voucher')  (cost=10285 rows=5476) (actual time=0.115..28.4 rows=5775 loops=1)\n            -> Table scan on p  (cost=10285 rows=100676) (actual time=0.108..23.3 rows=103886 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00138..0.00142 rows=0.369 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00119..0.00122 rows=1 loops=5775)\n"
+  },
+  {
+    "variant": "time_only_histogram",
+    "window": "full",
+    "method": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2016-01-01 00:00:00",
+      "2019-01-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=26657 rows=54435)\n                    -> Nested loop inner join  (cost=26657 rows=54435)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=9458 rows=47024)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2016-01-01 00:00:00' <= order_purchase_timestamp < '2019-01-01 00:00:00')  (cost=9458 rows=47024)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.16)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=360..360 rows=5 loops=1)\n    -> Stream results  (actual time=313..360 rows=5 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=313..360 rows=5 loops=1)\n            -> Sort: p.payment_type  (actual time=303..312 rows=103886 loops=1)\n                -> Stream results  (cost=26657 rows=54435) (actual time=0.104..244 rows=103886 loops=1)\n                    -> Nested loop inner join  (cost=26657 rows=54435) (actual time=0.103..227 rows=103886 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=9458 rows=47024) (actual time=0.0983..30.5 rows=99441 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2016-01-01 00:00:00' <= order_purchase_timestamp < '2019-01-01 00:00:00')  (cost=9458 rows=47024) (actual time=0.0978..20 rows=99441 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.16) (actual time=0.00155..0.00182 rows=1.04 loops=99441)\n"
+  },
+  {
+    "variant": "time_only_histogram",
+    "window": "full",
+    "method": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2016-01-01 00:00:00",
+      "2019-01-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=30685 rows=1)\n    -> Nested loop inner join  (cost=26657 rows=40272)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=9458 rows=47024)\n            -> Covering index range scan on o using ix_exp_purchase over ('2016-01-01 00:00:00' <= order_purchase_timestamp < '2019-01-01 00:00:00')  (cost=9458 rows=47024)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.856)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.16)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=30685 rows=1) (actual time=287..287 rows=1 loops=1)\n    -> Nested loop inner join  (cost=26657 rows=40272) (actual time=0.103..254 rows=76795 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=9458 rows=47024) (actual time=0.097..31.3 rows=99441 loops=1)\n            -> Covering index range scan on o using ix_exp_purchase over ('2016-01-01 00:00:00' <= order_purchase_timestamp < '2019-01-01 00:00:00')  (cost=9458 rows=47024) (actual time=0.0963..20.3 rows=99441 loops=1)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.856) (actual time=0.00185..0.0021 rows=0.772 loops=99441)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.16) (actual time=0.00157..0.00184 rows=1.04 loops=99441)\n"
+  },
+  {
+    "variant": "time_only_histogram",
+    "window": "full",
+    "method": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2016-01-01 00:00:00",
+      "2019-01-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=12475 rows=1)\n    -> Nested loop inner join  (cost=12201 rows=2738)\n        -> Filter: (p.payment_type = 'voucher')  (cost=10285 rows=5476)\n            -> Table scan on p  (cost=10285 rows=100676)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=12475 rows=1) (actual time=39.8..39.8 rows=1 loops=1)\n    -> Nested loop inner join  (cost=12201 rows=2738) (actual time=0.128..38.2 rows=5775 loops=1)\n        -> Filter: (p.payment_type = 'voucher')  (cost=10285 rows=5476) (actual time=0.12..28.9 rows=5775 loops=1)\n            -> Table scan on p  (cost=10285 rows=100676) (actual time=0.112..23.7 rows=103886 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00139..0.00148 rows=1 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00122..0.00125 rows=1 loops=5775)\n"
+  },
+  {
+    "variant": "app_layout",
+    "window": "narrow",
+    "method": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=7226 rows=15966)\n                    -> Nested loop inner join  (cost=7226 rows=15966)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.28)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=23.2..23.2 rows=4 loops=1)\n    -> Stream results  (actual time=20.6..23.2 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=20.6..23.2 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=20..20.6 rows=6952 loops=1)\n                -> Stream results  (cost=7226 rows=15966) (actual time=0.109..17.4 rows=6952 loops=1)\n                    -> Nested loop inner join  (cost=7226 rows=15966) (actual time=0.108..16.3 rows=6952 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478) (actual time=0.101..2.07 rows=6728 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478) (actual time=0.1..1.36 rows=6728 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.28) (actual time=0.00168..0.00196 rows=1.03 loops=6728)\n"
+  },
+  {
+    "variant": "app_layout",
+    "window": "narrow",
+    "method": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=8024 rows=1)\n    -> Nested loop inner join  (cost=7226 rows=7983)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.64)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.28)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=8024 rows=1) (actual time=18.6..18.6 rows=1 loops=1)\n    -> Nested loop inner join  (cost=7226 rows=7983) (actual time=0.106..16.9 rows=5253 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478) (actual time=0.101..2.11 rows=6728 loops=1)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478) (actual time=0.101..1.37 rows=6728 loops=1)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.64) (actual time=0.00181..0.00206 rows=0.781 loops=6728)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.28) (actual time=0.00154..0.00181 rows=1.03 loops=6728)\n"
+  },
+  {
+    "variant": "app_layout",
+    "window": "narrow",
+    "method": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5613 rows=1)\n    -> Nested loop inner join  (cost=5470 rows=1421)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.133)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5613 rows=1) (actual time=17.1..17.1 rows=1 loops=1)\n    -> Nested loop inner join  (cost=5470 rows=1421) (actual time=1.16..17 rows=305 loops=1)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710) (actual time=1.06..8.6 rows=5775 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.133) (actual time=0.00136..0.00136 rows=0.0528 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00115..0.00118 rows=1 loops=5775)\n"
+  },
+  {
+    "variant": "app_layout",
+    "window": "wide",
+    "method": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=27231 rows=60168)\n                    -> Nested loop inner join  (cost=27231 rows=60168)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9458 rows=47024)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')  (cost=9458 rows=47024)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.28)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=150..150 rows=4 loops=1)\n    -> Stream results  (actual time=131..150 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=131..150 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=128..131 rows=42790 loops=1)\n                -> Stream results  (cost=27231 rows=60168) (actual time=0.102..102 rows=42790 loops=1)\n                    -> Nested loop inner join  (cost=27231 rows=60168) (actual time=0.101..95.3 rows=42790 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9458 rows=47024) (actual time=0.0966..12.7 rows=41187 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')  (cost=9458 rows=47024) (actual time=0.096..8.32 rows=41187 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.28) (actual time=0.00158..0.00185 rows=1.04 loops=41187)\n"
+  },
+  {
+    "variant": "app_layout",
+    "window": "wide",
+    "method": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=28926 rows=1)\n    -> Nested loop inner join  (cost=26098 rows=28275)\n        -> Index lookup on p using ix_exp_method_order (payment_type='credit_card')  (cost=6306 rows=56550)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=28926 rows=1) (actual time=254..254 rows=1 loops=1)\n    -> Nested loop inner join  (cost=26098 rows=28275) (actual time=1.03..244 rows=32229 loops=1)\n        -> Index lookup on p using ix_exp_method_order (payment_type='credit_card')  (cost=6306 rows=56550) (actual time=1.02..111 rows=76795 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00159..0.00163 rows=0.42 loops=76795)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.0014..0.00143 rows=1 loops=76795)\n"
+  },
+  {
+    "variant": "app_layout",
+    "window": "wide",
+    "method": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=6006 rows=1)\n    -> Nested loop inner join  (cost=5470 rows=5355)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=6006 rows=1) (actual time=17.6..17.6 rows=1 loops=1)\n    -> Nested loop inner join  (cost=5470 rows=5355) (actual time=1.11..17.1 rows=2130 loops=1)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710) (actual time=1.1..8.68 rows=5775 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00132..0.00135 rows=0.369 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00113..0.00116 rows=1 loops=5775)\n"
+  },
+  {
+    "variant": "app_layout",
+    "window": "full",
+    "method": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2016-01-01 00:00:00",
+      "2019-01-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=27231 rows=60168)\n                    -> Nested loop inner join  (cost=27231 rows=60168)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=9458 rows=47024)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2016-01-01 00:00:00' <= order_purchase_timestamp < '2019-01-01 00:00:00')  (cost=9458 rows=47024)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.28)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=345..345 rows=5 loops=1)\n    -> Stream results  (actual time=298..345 rows=5 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=298..345 rows=5 loops=1)\n            -> Sort: p.payment_type  (actual time=289..297 rows=103886 loops=1)\n                -> Stream results  (cost=27231 rows=60168) (actual time=0.104..246 rows=103886 loops=1)\n                    -> Nested loop inner join  (cost=27231 rows=60168) (actual time=0.103..229 rows=103886 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=9458 rows=47024) (actual time=0.0986..30.6 rows=99441 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2016-01-01 00:00:00' <= order_purchase_timestamp < '2019-01-01 00:00:00')  (cost=9458 rows=47024) (actual time=0.0977..20 rows=99441 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.28) (actual time=0.00157..0.00184 rows=1.04 loops=99441)\n"
+  },
+  {
+    "variant": "app_layout",
+    "window": "full",
+    "method": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2016-01-01 00:00:00",
+      "2019-01-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=28926 rows=1)\n    -> Nested loop inner join  (cost=26098 rows=28275)\n        -> Index lookup on p using ix_exp_method_order (payment_type='credit_card')  (cost=6306 rows=56550)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=28926 rows=1) (actual time=274..274 rows=1 loops=1)\n    -> Nested loop inner join  (cost=26098 rows=28275) (actual time=1.03..248 rows=76795 loops=1)\n        -> Index lookup on p using ix_exp_method_order (payment_type='credit_card')  (cost=6306 rows=56550) (actual time=1.02..109 rows=76795 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00157..0.00166 rows=1 loops=76795)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.0014..0.00143 rows=1 loops=76795)\n"
+  },
+  {
+    "variant": "app_layout",
+    "window": "full",
+    "method": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2016-01-01 00:00:00",
+      "2019-01-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=6006 rows=1)\n    -> Nested loop inner join  (cost=5470 rows=5355)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=6006 rows=1) (actual time=19.3..19.3 rows=1 loops=1)\n    -> Nested loop inner join  (cost=5470 rows=5355) (actual time=1.13..17.8 rows=5775 loops=1)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710) (actual time=1.12..8.84 rows=5775 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00132..0.00141 rows=1 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00115..0.00118 rows=1 loops=5775)\n"
+  },
+  {
+    "variant": "histogram",
+    "window": "narrow",
+    "method": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=6909 rows=12800)\n                    -> Nested loop inner join  (cost=6909 rows=12800)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.03)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=25.3..25.3 rows=4 loops=1)\n    -> Stream results  (actual time=22.7..25.3 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=22.7..25.3 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=22.1..22.7 rows=6952 loops=1)\n                -> Stream results  (cost=6909 rows=12800) (actual time=0.112..19.3 rows=6952 loops=1)\n                    -> Nested loop inner join  (cost=6909 rows=12800) (actual time=0.11..18.2 rows=6952 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478) (actual time=0.103..2.08 rows=6728 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478) (actual time=0.102..1.36 rows=6728 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.03) (actual time=0.00196..0.00224 rows=1.03 loops=6728)\n"
+  },
+  {
+    "variant": "histogram",
+    "window": "narrow",
+    "method": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=7549 rows=1)\n    -> Nested loop inner join  (cost=6909 rows=6400)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.513)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.03)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=7549 rows=1) (actual time=18.5..18.5 rows=1 loops=1)\n    -> Nested loop inner join  (cost=6909 rows=6400) (actual time=0.1..16.9 rows=5253 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478) (actual time=0.0954..2.09 rows=6728 loops=1)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478) (actual time=0.0952..1.37 rows=6728 loops=1)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.513) (actual time=0.00181..0.00206 rows=0.781 loops=6728)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.03) (actual time=0.00153..0.0018 rows=1.03 loops=6728)\n"
+  },
+  {
+    "variant": "histogram",
+    "window": "narrow",
+    "method": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5613 rows=1)\n    -> Nested loop inner join  (cost=5470 rows=1421)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.133)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5613 rows=1) (actual time=16.7..16.7 rows=1 loops=1)\n    -> Nested loop inner join  (cost=5470 rows=1421) (actual time=1.15..16.6 rows=305 loops=1)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710) (actual time=1.05..8.34 rows=5775 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.133) (actual time=0.00134..0.00134 rows=0.0528 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00114..0.00117 rows=1 loops=5775)\n"
+  },
+  {
+    "variant": "histogram",
+    "window": "wide",
+    "method": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=26038 rows=48239)\n                    -> Nested loop inner join  (cost=26038 rows=48239)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9458 rows=47024)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')  (cost=9458 rows=47024)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.03)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=140..140 rows=4 loops=1)\n    -> Stream results  (actual time=121..140 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=121..140 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=118..121 rows=42790 loops=1)\n                -> Stream results  (cost=26038 rows=48239) (actual time=0.105..101 rows=42790 loops=1)\n                    -> Nested loop inner join  (cost=26038 rows=48239) (actual time=0.103..94.5 rows=42790 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9458 rows=47024) (actual time=0.0978..12.6 rows=41187 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')  (cost=9458 rows=47024) (actual time=0.0972..8.25 rows=41187 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.03) (actual time=0.00156..0.00183 rows=1.04 loops=41187)\n"
+  },
+  {
+    "variant": "histogram",
+    "window": "wide",
+    "method": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=26087 rows=1)\n    -> Nested loop inner join  (cost=23543 rows=25436)\n        -> Index lookup on p using ix_exp_method_order (payment_type='credit_card')  (cost=5738 rows=50872)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=26087 rows=1) (actual time=252..252 rows=1 loops=1)\n    -> Nested loop inner join  (cost=23543 rows=25436) (actual time=1.01..241 rows=32229 loops=1)\n        -> Index lookup on p using ix_exp_method_order (payment_type='credit_card')  (cost=5738 rows=50872) (actual time=0.995..108 rows=76795 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.0016..0.00163 rows=0.42 loops=76795)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.0014..0.00143 rows=1 loops=76795)\n"
+  },
+  {
+    "variant": "histogram",
+    "window": "wide",
+    "method": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=6006 rows=1)\n    -> Nested loop inner join  (cost=5470 rows=5355)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=6006 rows=1) (actual time=17.6..17.6 rows=1 loops=1)\n    -> Nested loop inner join  (cost=5470 rows=5355) (actual time=1.11..17 rows=2130 loops=1)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710) (actual time=1.1..8.61 rows=5775 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00132..0.00135 rows=0.369 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00113..0.00116 rows=1 loops=5775)\n"
+  },
+  {
+    "variant": "histogram",
+    "window": "full",
+    "method": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2016-01-01 00:00:00",
+      "2019-01-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=26038 rows=48239)\n                    -> Nested loop inner join  (cost=26038 rows=48239)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=9458 rows=47024)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2016-01-01 00:00:00' <= order_purchase_timestamp < '2019-01-01 00:00:00')  (cost=9458 rows=47024)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.03)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=342..342 rows=5 loops=1)\n    -> Stream results  (actual time=294..342 rows=5 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=294..342 rows=5 loops=1)\n            -> Sort: p.payment_type  (actual time=285..293 rows=103886 loops=1)\n                -> Stream results  (cost=26038 rows=48239) (actual time=0.103..246 rows=103886 loops=1)\n                    -> Nested loop inner join  (cost=26038 rows=48239) (actual time=0.102..229 rows=103886 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=9458 rows=47024) (actual time=0.0967..30.5 rows=99441 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2016-01-01 00:00:00' <= order_purchase_timestamp < '2019-01-01 00:00:00')  (cost=9458 rows=47024) (actual time=0.096..20 rows=99441 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.03) (actual time=0.00156..0.00184 rows=1.04 loops=99441)\n"
+  },
+  {
+    "variant": "histogram",
+    "window": "full",
+    "method": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2016-01-01 00:00:00",
+      "2019-01-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=26087 rows=1)\n    -> Nested loop inner join  (cost=23543 rows=25436)\n        -> Index lookup on p using ix_exp_method_order (payment_type='credit_card')  (cost=5738 rows=50872)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=26087 rows=1) (actual time=271..271 rows=1 loops=1)\n    -> Nested loop inner join  (cost=23543 rows=25436) (actual time=1.01..245 rows=76795 loops=1)\n        -> Index lookup on p using ix_exp_method_order (payment_type='credit_card')  (cost=5738 rows=50872) (actual time=0.999..107 rows=76795 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00156..0.00165 rows=1 loops=76795)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.0014..0.00143 rows=1 loops=76795)\n"
+  },
+  {
+    "variant": "histogram",
+    "window": "full",
+    "method": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2016-01-01 00:00:00",
+      "2019-01-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=6006 rows=1)\n    -> Nested loop inner join  (cost=5470 rows=5355)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=6006 rows=1) (actual time=18.9..18.9 rows=1 loops=1)\n    -> Nested loop inner join  (cost=5470 rows=5355) (actual time=1.12..17.5 rows=5775 loops=1)\n        -> Index lookup on p using ix_exp_method_order (payment_type='voucher')  (cost=1722 rows=10710) (actual time=1.11..8.66 rows=5775 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00129..0.00138 rows=1 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00112..0.00116 rows=1 loops=5775)\n"
+  },
+  {
+    "variant": "covering",
+    "window": "narrow",
+    "method": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=6985 rows=13555)\n                    -> Nested loop inner join  (cost=6985 rows=13555)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.09)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=23.9..23.9 rows=4 loops=1)\n    -> Stream results  (actual time=21.2..23.8 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=21.2..23.8 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=20.6..21.2 rows=6952 loops=1)\n                -> Stream results  (cost=6985 rows=13555) (actual time=0.11..17.7 rows=6952 loops=1)\n                    -> Nested loop inner join  (cost=6985 rows=13555) (actual time=0.109..16.6 rows=6952 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478) (actual time=0.102..2.07 rows=6728 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478) (actual time=0.101..1.36 rows=6728 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.09) (actual time=0.00173..0.002 rows=1.03 loops=6728)\n"
+  },
+  {
+    "variant": "covering",
+    "window": "narrow",
+    "method": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=7663 rows=1)\n    -> Nested loop inner join  (cost=6985 rows=6778)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.543)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.09)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=7663 rows=1) (actual time=19.2..19.2 rows=1 loops=1)\n    -> Nested loop inner join  (cost=6985 rows=6778) (actual time=0.105..17.5 rows=5253 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478) (actual time=0.0975..2.13 rows=6728 loops=1)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478) (actual time=0.0965..1.38 rows=6728 loops=1)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.543) (actual time=0.00189..0.00214 rows=0.781 loops=6728)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.09) (actual time=0.00161..0.00189 rows=1.03 loops=6728)\n"
+  },
+  {
+    "variant": "covering",
+    "window": "narrow",
+    "method": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5517 rows=1)\n    -> Nested loop inner join  (cost=5366 rows=1502)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='voucher')  (cost=1403 rows=11324)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.133)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5517 rows=1) (actual time=10.3..10.3 rows=1 loops=1)\n    -> Nested loop inner join  (cost=5366 rows=1502) (actual time=0.263..10.3 rows=305 loops=1)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='voucher')  (cost=1403 rows=11324) (actual time=0.165..1.74 rows=5775 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.133) (actual time=0.00138..0.00139 rows=0.0528 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00118..0.00121 rows=1 loops=5775)\n"
+  },
+  {
+    "variant": "covering",
+    "window": "wide",
+    "method": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=26322 rows=51084)\n                    -> Nested loop inner join  (cost=26322 rows=51084)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9458 rows=47024)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')  (cost=9458 rows=47024)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.09)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=154..154 rows=4 loops=1)\n    -> Stream results  (actual time=136..154 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=136..154 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=132..136 rows=42790 loops=1)\n                -> Stream results  (cost=26322 rows=51084) (actual time=0.102..104 rows=42790 loops=1)\n                    -> Nested loop inner join  (cost=26322 rows=51084) (actual time=0.101..96.7 rows=42790 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9458 rows=47024) (actual time=0.0953..12.6 rows=41187 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')  (cost=9458 rows=47024) (actual time=0.0948..8.28 rows=41187 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.09) (actual time=0.00161..0.00189 rows=1.04 loops=41187)\n"
+  },
+  {
+    "variant": "covering",
+    "window": "wide",
+    "method": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=27096 rows=1)\n    -> Nested loop inner join  (cost=24509 rows=25863)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='credit_card')  (cost=6405 rows=51726)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=27096 rows=1) (actual time=170..170 rows=1 loops=1)\n    -> Nested loop inner join  (cost=24509 rows=25863) (actual time=0.202..160 rows=32229 loops=1)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='credit_card')  (cost=6405 rows=51726) (actual time=0.192..26.3 rows=76795 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00159..0.00163 rows=0.42 loops=76795)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.0014..0.00143 rows=1 loops=76795)\n"
+  },
+  {
+    "variant": "covering",
+    "window": "wide",
+    "method": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5933 rows=1)\n    -> Nested loop inner join  (cost=5366 rows=5662)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='voucher')  (cost=1403 rows=11324)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5933 rows=1) (actual time=10.6..10.6 rows=1 loops=1)\n    -> Nested loop inner join  (cost=5366 rows=5662) (actual time=0.172..10.1 rows=2130 loops=1)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='voucher')  (cost=1403 rows=11324) (actual time=0.164..1.69 rows=5775 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00132..0.00135 rows=0.369 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00112..0.00116 rows=1 loops=5775)\n"
+  },
+  {
+    "variant": "covering",
+    "window": "full",
+    "method": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2016-01-01 00:00:00",
+      "2019-01-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=26322 rows=51084)\n                    -> Nested loop inner join  (cost=26322 rows=51084)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=9458 rows=47024)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2016-01-01 00:00:00' <= order_purchase_timestamp < '2019-01-01 00:00:00')  (cost=9458 rows=47024)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.09)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=391..391 rows=5 loops=1)\n    -> Stream results  (actual time=337..391 rows=5 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=337..391 rows=5 loops=1)\n            -> Sort: p.payment_type  (actual time=328..337 rows=103886 loops=1)\n                -> Stream results  (cost=26322 rows=51084) (actual time=0.111..247 rows=103886 loops=1)\n                    -> Nested loop inner join  (cost=26322 rows=51084) (actual time=0.109..230 rows=103886 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=9458 rows=47024) (actual time=0.102..30.5 rows=99441 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2016-01-01 00:00:00' <= order_purchase_timestamp < '2019-01-01 00:00:00')  (cost=9458 rows=47024) (actual time=0.102..20 rows=99441 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.09) (actual time=0.00157..0.00185 rows=1.04 loops=99441)\n"
+  },
+  {
+    "variant": "covering",
+    "window": "full",
+    "method": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2016-01-01 00:00:00",
+      "2019-01-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=27096 rows=1)\n    -> Nested loop inner join  (cost=24509 rows=25863)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='credit_card')  (cost=6405 rows=51726)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=27096 rows=1) (actual time=190..190 rows=1 loops=1)\n    -> Nested loop inner join  (cost=24509 rows=25863) (actual time=0.204..163 rows=76795 loops=1)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='credit_card')  (cost=6405 rows=51726) (actual time=0.196..25.4 rows=76795 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00156..0.00165 rows=1 loops=76795)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.0014..0.00143 rows=1 loops=76795)\n"
+  },
+  {
+    "variant": "covering",
+    "window": "full",
+    "method": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2016-01-01 00:00:00",
+      "2019-01-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5933 rows=1)\n    -> Nested loop inner join  (cost=5366 rows=5662)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='voucher')  (cost=1403 rows=11324)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5933 rows=1) (actual time=11.9..11.9 rows=1 loops=1)\n    -> Nested loop inner join  (cost=5366 rows=5662) (actual time=0.181..10.4 rows=5775 loops=1)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='voucher')  (cost=1403 rows=11324) (actual time=0.174..1.7 rows=5775 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00128..0.00136 rows=1 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00111..0.00114 rows=1 loops=5775)\n"
+  },
+  {
+    "variant": "covering_histogram",
+    "window": "narrow",
+    "method": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=6926 rows=12966)\n                    -> Nested loop inner join  (cost=6926 rows=12966)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.04)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=25.3..25.3 rows=4 loops=1)\n    -> Stream results  (actual time=22.6..25.3 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=22.6..25.3 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=22..22.6 rows=6952 loops=1)\n                -> Stream results  (cost=6926 rows=12966) (actual time=0.111..19.3 rows=6952 loops=1)\n                    -> Nested loop inner join  (cost=6926 rows=12966) (actual time=0.11..18.2 rows=6952 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478) (actual time=0.102..2.07 rows=6728 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478) (actual time=0.101..1.36 rows=6728 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.04) (actual time=0.00196..0.00224 rows=1.03 loops=6728)\n"
+  },
+  {
+    "variant": "covering_histogram",
+    "window": "narrow",
+    "method": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=7574 rows=1)\n    -> Nested loop inner join  (cost=6926 rows=6483)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.52)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.04)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=7574 rows=1) (actual time=18.6..18.6 rows=1 loops=1)\n    -> Nested loop inner join  (cost=6926 rows=6483) (actual time=0.0996..16.9 rows=5253 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=2510 rows=12478) (actual time=0.0952..2.1 rows=6728 loops=1)\n            -> Covering index range scan on o using ix_exp_purchase over ('2018-02-01 00:00:00' <= order_purchase_timestamp < '2018-03-01 00:00:00')  (cost=2510 rows=12478) (actual time=0.0949..1.36 rows=6728 loops=1)\n        -> Filter: (p.payment_type = 'credit_card')  (cost=0.25 rows=0.52) (actual time=0.00181..0.00207 rows=0.781 loops=6728)\n            -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.04) (actual time=0.00154..0.00181 rows=1.03 loops=6728)\n"
+  },
+  {
+    "variant": "covering_histogram",
+    "window": "narrow",
+    "method": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-02-01 00:00:00",
+      "2018-03-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5517 rows=1)\n    -> Nested loop inner join  (cost=5366 rows=1502)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='voucher')  (cost=1403 rows=11324)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.133)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5517 rows=1) (actual time=10.1..10.1 rows=1 loops=1)\n    -> Nested loop inner join  (cost=5366 rows=1502) (actual time=0.261..10 rows=305 loops=1)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='voucher')  (cost=1403 rows=11324) (actual time=0.162..1.69 rows=5775 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-02-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-03-01 00:00:00'))  (cost=0.25 rows=0.133) (actual time=0.00135..0.00136 rows=0.0528 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00115..0.00118 rows=1 loops=5775)\n"
+  },
+  {
+    "variant": "covering_histogram",
+    "window": "wide",
+    "method": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=26100 rows=48864)\n                    -> Nested loop inner join  (cost=26100 rows=48864)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9458 rows=47024)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')  (cost=9458 rows=47024)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.04)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=151..151 rows=4 loops=1)\n    -> Stream results  (actual time=133..151 rows=4 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=133..151 rows=4 loops=1)\n            -> Sort: p.payment_type  (actual time=129..133 rows=42790 loops=1)\n                -> Stream results  (cost=26100 rows=48864) (actual time=0.103..102 rows=42790 loops=1)\n                    -> Nested loop inner join  (cost=26100 rows=48864) (actual time=0.102..95 rows=42790 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=9458 rows=47024) (actual time=0.0964..12.7 rows=41187 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2018-01-01 00:00:00' <= order_purchase_timestamp < '2018-07-01 00:00:00')  (cost=9458 rows=47024) (actual time=0.0959..8.3 rows=41187 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.04) (actual time=0.00157..0.00185 rows=1.04 loops=41187)\n"
+  },
+  {
+    "variant": "covering_histogram",
+    "window": "wide",
+    "method": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=26984 rows=1)\n    -> Nested loop inner join  (cost=24408 rows=25756)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='credit_card')  (cost=6379 rows=51513)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=26984 rows=1) (actual time=169..169 rows=1 loops=1)\n    -> Nested loop inner join  (cost=24408 rows=25756) (actual time=0.203..159 rows=32229 loops=1)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='credit_card')  (cost=6379 rows=51513) (actual time=0.192..25.3 rows=76795 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00159..0.00163 rows=0.42 loops=76795)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.0014..0.00143 rows=1 loops=76795)\n"
+  },
+  {
+    "variant": "covering_histogram",
+    "window": "wide",
+    "method": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2018-01-01 00:00:00",
+      "2018-07-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5933 rows=1)\n    -> Nested loop inner join  (cost=5366 rows=5662)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='voucher')  (cost=1403 rows=11324)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5933 rows=1) (actual time=10.5..10.5 rows=1 loops=1)\n    -> Nested loop inner join  (cost=5366 rows=5662) (actual time=0.172..10 rows=2130 loops=1)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='voucher')  (cost=1403 rows=11324) (actual time=0.163..1.68 rows=5775 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2018-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2018-07-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.0013..0.00133 rows=0.369 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00111..0.00114 rows=1 loops=5775)\n"
+  },
+  {
+    "variant": "covering_histogram",
+    "window": "full",
+    "method": "all",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2016-01-01 00:00:00",
+      "2019-01-01 00:00:00"
+    ],
+    "tree": "-> Sort: payment_amount_brl DESC, p.payment_type\n    -> Stream results\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)\n            -> Sort: p.payment_type\n                -> Stream results  (cost=26100 rows=48864)\n                    -> Nested loop inner join  (cost=26100 rows=48864)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=9458 rows=47024)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2016-01-01 00:00:00' <= order_purchase_timestamp < '2019-01-01 00:00:00')  (cost=9458 rows=47024)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.04)\n",
+    "analyze": "-> Sort: payment_amount_brl DESC, p.payment_type  (actual time=378..378 rows=5 loops=1)\n    -> Stream results  (actual time=329..378 rows=5 loops=1)\n        -> Group aggregate: count(0), count(distinct payments.order_id), sum(payments.payment_value)  (actual time=329..378 rows=5 loops=1)\n            -> Sort: p.payment_type  (actual time=320..328 rows=103886 loops=1)\n                -> Stream results  (cost=26100 rows=48864) (actual time=0.12..246 rows=103886 loops=1)\n                    -> Nested loop inner join  (cost=26100 rows=48864) (actual time=0.119..229 rows=103886 loops=1)\n                        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=9458 rows=47024) (actual time=0.113..30.5 rows=99441 loops=1)\n                            -> Covering index range scan on o using ix_exp_purchase over ('2016-01-01 00:00:00' <= order_purchase_timestamp < '2019-01-01 00:00:00')  (cost=9458 rows=47024) (actual time=0.112..20 rows=99441 loops=1)\n                        -> Index lookup on p using PRIMARY (order_id=o.order_id)  (cost=0.25 rows=1.04) (actual time=0.00157..0.00184 rows=1.04 loops=99441)\n"
+  },
+  {
+    "variant": "covering_histogram",
+    "window": "full",
+    "method": "credit_card",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2016-01-01 00:00:00",
+      "2019-01-01 00:00:00",
+      "credit_card"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=26984 rows=1)\n    -> Nested loop inner join  (cost=24408 rows=25756)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='credit_card')  (cost=6379 rows=51513)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=26984 rows=1) (actual time=189..189 rows=1 loops=1)\n    -> Nested loop inner join  (cost=24408 rows=25756) (actual time=0.2..163 rows=76795 loops=1)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='credit_card')  (cost=6379 rows=51513) (actual time=0.193..25.4 rows=76795 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00156..0.00165 rows=1 loops=76795)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00139..0.00143 rows=1 loops=76795)\n"
+  },
+  {
+    "variant": "covering_histogram",
+    "window": "full",
+    "method": "voucher",
+    "sql": "SELECT p.payment_type, COUNT(*) AS payment_records,\n COUNT(DISTINCT p.order_id) AS distinct_orders, SUM(p.payment_value) AS payment_amount_brl\nFROM Orders o JOIN Payments p ON p.order_id=o.order_id\nWHERE o.order_purchase_timestamp >= %s AND o.order_purchase_timestamp < %s AND p.payment_type=%s GROUP BY p.payment_type ORDER BY payment_amount_brl DESC, p.payment_type",
+    "parameters": [
+      "2016-01-01 00:00:00",
+      "2019-01-01 00:00:00",
+      "voucher"
+    ],
+    "tree": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5933 rows=1)\n    -> Nested loop inner join  (cost=5366 rows=5662)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='voucher')  (cost=1403 rows=11324)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1)\n",
+    "analyze": "-> Group aggregate: count(0), count(distinct p.order_id), sum(p.payment_value)  (cost=5933 rows=1) (actual time=11.9..11.9 rows=1 loops=1)\n    -> Nested loop inner join  (cost=5366 rows=5662) (actual time=0.183..10.4 rows=5775 loops=1)\n        -> Covering index lookup on p using ix_exp_method_cover (payment_type='voucher')  (cost=1403 rows=11324) (actual time=0.177..1.7 rows=5775 loops=1)\n        -> Filter: ((o.order_purchase_timestamp >= TIMESTAMP'2016-01-01 00:00:00') and (o.order_purchase_timestamp < TIMESTAMP'2019-01-01 00:00:00'))  (cost=0.25 rows=0.5) (actual time=0.00128..0.00137 rows=1 loops=5775)\n            -> Single-row index lookup on o using PRIMARY (order_id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00111..0.00114 rows=1 loops=5775)\n"
+  }
+]

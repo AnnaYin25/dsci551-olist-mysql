@@ -39,12 +39,20 @@ def run():
     ui=json.loads((EVIDENCE/'ui_tests.json').read_text());browser=json.loads((EVIDENCE/'browser_qa.json').read_text());live=json.loads((EVIDENCE/'live_comparison.json').read_text())
     checks['ordered_demo_sections_and_queries']=len(ui['pages'])==6 and len(ui.get('queries',[]))==4 and ui.get('acquisition_validation',False) and ui.get('processing_examples')==3 and ui['exceptions']==0 and ui['invalid_period'] and ui['voucher_filter'] and ui['missing_category_filter'] and ui['same_order_two_detail_entrypoints']
     checks['browser_no_errors_after_regression']=not browser['errors']
-    checks['live_equal_results_and_layout_restored']=len(live['results'])==2 and len({r['result_sha256'] for r in live['results']})==1 and set(live['restored_indexes'])=={'ix_exp_purchase','ix_exp_status_purchase','ix_exp_method_order'}
+    checks['live_equal_results_and_layout_restored']=len(live['results'])==2 and len({r['result_sha256'] for r in live['results']})==1 and set(live['restored_indexes'])=={'ix_exp_purchase','ix_exp_status_purchase','ix_exp_method_cover'}
     supp=ROOT/(EVIDENCE/'latest_supplementary.txt').read_text().strip()
     supp_raw=json.loads((supp/'raw_timings.json').read_text());supp_done=json.loads((supp/'completion.json').read_text())
     q3c=ROOT/(EVIDENCE/'latest_q3_category.txt').read_text().strip()
     q3c_raw=json.loads((q3c/'raw_timings.json').read_text());q3c_done=json.loads((q3c/'completion.json').read_text())
     checks['q3_category_index_all_correct_and_dropped']=q3c_done['category_index_dropped_after_run'] and q3c_done['timed_runs']==len(q3c_raw)==120 and all(r['result_sha256'] in golden for r in q3c_raw)
+    q2f=ROOT/(EVIDENCE/'latest_q2_followup.txt').read_text().strip()
+    q2f_raw=json.loads((q2f/'raw_timings.json').read_text());q2f_done=json.loads((q2f/'completion.json').read_text())
+    checks['q2_followup_all_correct_and_layout_restored']=q2f_done['app_layout_restored'] and q2f_done['histogram_dropped_after_run'] and q2f_done['timed_runs']==len(q2f_raw)==540 and all(r['result_sha256'] in golden for r in q2f_raw)
+    ist=json.loads((ROOT/(EVIDENCE/'latest_index_stats.txt').read_text().strip()/'index_stats.json').read_text())
+    checks['index_stats_recorded']=len(ist['indexes'])==len({(t,x['Key_name']) for t,rows in idx.items() for x in rows}) and all(r['height']>=1 for r in ist['indexes'])
+    jm=ROOT/(EVIDENCE/'latest_join_memory.txt').read_text().strip()
+    jm_raw=json.loads((jm/'raw_timings.json').read_text());jm_done=json.loads((jm/'completion.json').read_text())
+    checks['join_memory_all_correct_and_layout_restored']=jm_done['app_layout_restored'] and jm_done['timed_runs']==len(jm_raw)==180 and all(r['result_sha256'] in golden for r in jm_raw)
     checks['supplementary_sort_join_q4_all_correct']=supp_done['all_results_match_independent_csv'] and supp_done['timed_runs']==len(supp_raw) and all(r['result_sha256'] in golden for r in supp_raw)
     checks['acquisition_live_validation']=json.loads((EVIDENCE/'acquisition_validation.json').read_text())['passed']
     checks['restart_data_intact']=checks['six_table_exact_counts'] and checks['independent_36_cases']

@@ -1,0 +1,57 @@
+{
+  "time_only": {
+    "PRIMARY": {
+      "n_leaf_pages": 712,
+      "size": 868
+    }
+  },
+  "time_only_histogram": {
+    "PRIMARY": {
+      "n_leaf_pages": 712,
+      "size": 868
+    },
+    "histogram": "{\"buckets\": [[\"base64:type254:Ym9sZXRv\", 0.19114906050073044], [\"base64:type254:Y3JlZGl0X2NhcmQ=\", 0.930973250717848], [\"base64:type254:ZGViaXRfY2FyZA==\", 0.9455694927207697], [\"base64:type254:bm90X2RlZmluZWQ=\", 0.9456072741927359], [\"base64:type254:dm91Y2hlcg==\", 1.0]], \"data-type\": \"string\", \"auto-update\": false, \"null-values\": 0.0, \"collation-id\": 255, \"last-updated\": \"2026-12-08 11:55:48.861664\", \"sampling-rate\": 0.7303569049694653, \"histogram-type\": \"singleton\", \"number-of-buckets-specified\": 16}"
+  },
+  "app_layout": {
+    "PRIMARY": {
+      "n_leaf_pages": 712,
+      "size": 868
+    },
+    "ix_exp_method_order": {
+      "n_leaf_pages": 336,
+      "size": 419
+    }
+  },
+  "histogram": {
+    "PRIMARY": {
+      "n_leaf_pages": 712,
+      "size": 868
+    },
+    "ix_exp_method_order": {
+      "n_leaf_pages": 336,
+      "size": 419
+    },
+    "histogram": "{\"buckets\": [[\"base64:type254:Ym9sZXRv\", 0.1900991130618252], [\"base64:type254:Y3JlZGl0X2NhcmQ=\", 0.9299566298954168], [\"base64:type254:ZGViaXRfY2FyZA==\", 0.9446607884763157], [\"base64:type254:bm90X2RlZmluZWQ=\", 0.9446738125317461], [\"base64:type254:dm91Y2hlcg==\", 1.0]], \"data-type\": \"string\", \"auto-update\": false, \"null-values\": 0.0, \"collation-id\": 255, \"last-updated\": \"2026-12-08 11:55:51.893941\", \"sampling-rate\": 0.722690397121264, \"histogram-type\": \"singleton\", \"number-of-buckets-specified\": 16}"
+  },
+  "covering": {
+    "PRIMARY": {
+      "n_leaf_pages": 712,
+      "size": 868
+    },
+    "ix_exp_method_cover": {
+      "n_leaf_pages": 373,
+      "size": 483
+    }
+  },
+  "covering_histogram": {
+    "PRIMARY": {
+      "n_leaf_pages": 712,
+      "size": 868
+    },
+    "ix_exp_method_cover": {
+      "n_leaf_pages": 373,
+      "size": 483
+    },
+    "histogram": "{\"buckets\": [[\"base64:type254:Ym9sZXRv\", 0.19179252949253228], [\"base64:type254:Y3JlZGl0X2NhcmQ=\", 0.9305629500938717], [\"base64:type254:ZGViaXRfY2FyZA==\", 0.9452461680724074], [\"base64:type254:bm90X2RlZmluZWQ=\", 0.9452882001849413], [\"base64:type254:dm91Y2hlcg==\", 1.0]], \"data-type\": \"string\", \"auto-update\": false, \"null-values\": 0.0, \"collation-id\": 255, \"last-updated\": \"2026-12-08 11:55:54.846338\", \"sampling-rate\": 0.7136976274407032, \"histogram-type\": \"singleton\", \"number-of-buckets-specified\": 16}"
+  }
+}

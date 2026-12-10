@@ -1,0 +1,65 @@
+{
+  "started_at_utc": "2026-12-08T11:52:23.377981+00:00",
+  "version": "8.4.7",
+  "method": {
+    "repetitions": 10,
+    "seed": 5512029,
+    "variants": [
+      "time_only",
+      "time_only_histogram",
+      "app_layout",
+      "histogram",
+      "covering",
+      "covering_histogram"
+    ],
+    "windows": {
+      "narrow": [
+        "2018-02-01",
+        "2018-03-01"
+      ],
+      "wide": [
+        "2018-01-01",
+        "2018-07-01"
+      ],
+      "full": [
+        "2016-01-01",
+        "2019-01-01"
+      ]
+    },
+    "methods": [
+      null,
+      "credit_card",
+      "voucher"
+    ],
+    "app_index": [
+      "ix_exp_method_order",
+      "(payment_type, order_id)"
+    ],
+    "covering_index": [
+      "ix_exp_method_cover",
+      "(payment_type, order_id, payment_value)"
+    ]
+  },
+  "payment_type_counts": [
+    {
+      "payment_type": "credit_card",
+      "n": 76795
+    },
+    {
+      "payment_type": "boleto",
+      "n": 19784
+    },
+    {
+      "payment_type": "voucher",
+      "n": 5775
+    },
+    {
+      "payment_type": "debit_card",
+      "n": 1529
+    },
+    {
+      "payment_type": "not_defined",
+      "n": 3
+    }
+  ]
+}

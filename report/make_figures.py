@@ -17,13 +17,13 @@ plt.rcParams.update({'font.family': 'Times New Roman', 'font.size': 9.5, 'axes.e
 
 def load(folder, name): return json.loads((EV / folder / name).read_text())
 
-# Figure 2: Q1 index designs (formal matrix).
+# Figure 3: Q1 index designs (formal matrix).
 formal = (EV / 'latest_experiment.txt').read_text().strip().removeprefix('evidence/')
 summary = load(formal, 'summary.json')
 med = {(s['design'], s['window'], s['parameter']): s['median_ms'] for s in summary if s['query'] == 'Q1'}
 conds = [('narrow', 'delivered', 'Feb 2018\ndelivered'), ('narrow', 'canceled', 'Feb 2018\ncanceled'),
          ('wide', 'delivered', 'Jan–Jun 2018\ndelivered'), ('wide', 'canceled', 'Jan–Jun 2018\ncanceled')]
-designs = [('baseline', 'No extra index'), ('purchase', 'INDEX(purchase_ts)'),
+designs = [('baseline', 'Baseline (no extra index)'), ('purchase', 'INDEX(purchase_ts)'),
            ('status_purchase', 'INDEX(status, purchase_ts)'), ('purchase_status', 'INDEX(purchase_ts, status)')]
 fig, ax = plt.subplots(figsize=(6.5, 3.0), dpi=220)
 w = 0.2
@@ -44,10 +44,10 @@ supp = (EV / 'latest_supplementary.txt').read_text().strip().removeprefix('evide
 S = load(supp, 'summary.json')
 get = lambda e, w, v: next(s for s in S if (s['experiment'], s['window'], s['variant']) == (e, w, str(v)))
 
-# Figure 3: Q2 join algorithms vs selectivity (S2).
+# Figure 4: Q2 join algorithms vs selectivity (S2).
 share = {'narrow': 6728 / 99441 * 100, 'wide': 41187 / 99441 * 100, 'full': 100.0}
 strategies = [('inlj_orders_outer', 'Index nested-loop, Orders outer (optimizer’s choice)'),
-              ('hash_join', 'Hash join (build: filtered Orders, probe: Payments scan)'),
+              ('hash_join', 'Hash join, default 256 KiB join buffer (partitions to disk)'),
               ('inlj_payments_outer', 'Index nested-loop, Payments outer')]
 fig, ax = plt.subplots(figsize=(6.5, 3.0), dpi=220)
 for j, (k, label) in enumerate(strategies):
@@ -58,11 +58,21 @@ for j, (k, label) in enumerate(strategies):
     # label above or below each point so neighbouring series never collide
     below = {'inlj_orders_outer': [True, True, False], 'hash_join': [False, False, True], 'inlj_payments_outer': [False, False, False]}[k]
     for i, (x, y, b) in enumerate(zip(xs, ys, below)):
-        if k == 'inlj_orders_outer' and i == 0:   # too close to the x-axis: put it beside the point
+        if k == 'inlj_orders_outer' and i in (0, 1):   # beside the point: near the axis / near the dashed line
             ax.annotate(f'{y:.0f}', (x, y), textcoords='offset points', xytext=(8, -3), ha='left', fontsize=7, color=TEXT)
             continue
         ax.annotate(f'{y:.0f}', (x, y), textcoords='offset points', xytext=(0, -13 if b else 6),
                     ha='center', fontsize=7, color=TEXT)
+# Same forced hash join with a 16 MiB join buffer (join_memory.py): fits in memory, no partitions on disk.
+jm = (EV / 'latest_join_memory.txt').read_text().strip().removeprefix('evidence/')
+JM = load(jm, 'summary.json')
+xs = [share[w] for w in ['narrow', 'wide', 'full']]
+ys = [next(s for s in JM if (s['window'], s['variant']) == (w, 'hash_join|16777216'))['median_ms'] for w in ['narrow', 'wide', 'full']]
+ax.plot(xs, ys, color=SERIES[3], linewidth=2, linestyle='--', marker='o', markersize=5, markeredgecolor='white', markeredgewidth=1,
+        label='Hash join with 16 MiB join buffer (in memory; separate run)')
+for i, (x, y) in enumerate(zip(xs, ys)):
+    off, ha = ((-8, -3), 'right') if i == 0 else ((0, -13), 'center')
+    ax.annotate(f'{y:.0f}', (x, y), textcoords='offset points', xytext=off, ha=ha, fontsize=7, color=TEXT)
 ax.set_xlabel('Orders inside the purchase window (% of all 99,441 orders)')
 ax.set_ylabel('Median time, ms')
 ax.set_xticks([share['narrow'], share['wide'], 100], ['6.8%\n(Feb 2018)', '41.4%\n(Jan–Jun 2018)', '100%\n(2016–2018)'])
@@ -70,7 +80,7 @@ ax.set_ylim(0, 400); ax.set_xlim(-2, 106)
 ax.legend(frameon=False, fontsize=7.5, loc='upper left')
 fig.tight_layout(); fig.savefig(OUT / 'fig3_q2_join_algorithms.png'); plt.close(fig)
 
-# Figure 4: Q3 sort buffer size (S1): spill vs. time, two panels.
+# Figure 5: Q3 sort buffer size (S1): spill vs. time, two panels.
 traces = load(supp, 'sort_traces.json')
 bufs = [32768, 262144, 1048576, 4194304, 16777216, 67108864]
 blabels = ['32K', '256K\n(default)', '1M', '4M', '16M', '64M']
@@ -89,7 +99,7 @@ for j, (wk, wl) in enumerate(wins):
             markeredgecolor='white', markeredgewidth=1)
     a2.annotate(f'{times[0]:.0f}', (0, times[0]), textcoords='offset points', xytext=(0, 6), ha='center', fontsize=7, color=TEXT)
     a2.annotate(f'{times[-1]:.0f}', (len(bufs) - 1, times[-1]), textcoords='offset points', xytext=(0, 6), ha='center', fontsize=7, color=TEXT)
-for a, title, yl in [(a1, '(a) Sorted runs spilled to disk', 'Chunks spilled (grouping sort)'),
+for a, title, yl in [(a1, '(a) Sorted runs spilled to disk', 'Runs spilled (grouping sort)'),
                      (a2, '(b) Whole-query time', 'Median time, ms')]:
     a.set_xticks(range(len(bufs)), blabels, fontsize=7.5); a.set_xlabel('sort_buffer_size'); a.set_ylabel(yl)
     a.set_title(title, fontsize=9, color=TEXT, loc='left'); a.grid(axis='x', visible=False)

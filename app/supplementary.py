@@ -131,6 +131,14 @@ def timed(conn, sql, args, golden_hash, label):
 
 # ---------- main ----------
 def run():
+    # The reported supplementary run used the original Payments index; switch to it, then restore the app layout.
+    from experiments import set_design, MEASURED_LAYOUT, APP_LAYOUT
+    with connect() as conn: set_design(conn, MEASURED_LAYOUT)
+    try: return _run()
+    finally:
+        with connect() as conn: set_design(conn, APP_LAYOUT)
+
+def _run():
     golden = {c['name']: c['result_sha256'] for c in json.loads((EVIDENCE / 'correctness.json').read_text())['cases']}
     target = EVIDENCE / 'supplementary' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     target.mkdir(parents=True)

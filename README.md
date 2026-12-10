@@ -13,7 +13,9 @@ query-processing experiments. The final report is in [`report/`](report/).
 | Workload | Q1 order search · Q2 payment-method summary · Q3 seller–category ranking · Q4 item-vs-payment reconciliation |
 | Correctness | Every query result checked against an independent pure-Python recomputation from the raw CSVs (36 cases) |
 | Index experiments | Q1: 4 index designs × 4 conditions; Q2: 4 designs × 6 conditions; 10 timed runs each (400 runs) |
-| Processing experiments | S1 sort-buffer size → external merge sort (Q3); S2 join algorithms × selectivity (Q2); S3 Q4 window push-down |
+| Processing experiments | S1 sort-buffer size → external merge sort (Q3); S2 join algorithms × selectivity (Q2) and hash-join memory; S3 Q4 window push-down; Q2 histogram / covering-index follow-up; B+ tree shape of every index |
+| Timed runs | 1,570 in total, every result checked against the reference hashes |
+| Application indexes | `Orders(order_status, order_purchase_timestamp)`, `Orders(order_purchase_timestamp)`, covering `Payments(payment_type, order_id, payment_value)` |
 | Interface | Streamlit app (`app/app.py`) that runs live, parameterized SQL against MySQL |
 
 ## Repository map
@@ -31,13 +33,16 @@ query-processing experiments. The final report is in [`report/`](report/).
 | `app/experiments.py` | Formal Q1/Q2 index-design matrix (randomized order, warm-up, 10 reps, plans per run) |
 | `app/supplementary.py` | Sorting, join-algorithm and Q4 rewrite experiments (no DDL; hints / session variables only) |
 | `app/q3_category.py` | Q3 category-index experiment (creates one candidate index on Products and always drops it) |
+| `app/q2_followup.py` | Q2 follow-up: `payment_type` histogram and covering index against the credit-card regression; led to adopting the covering index |
+| `app/join_memory.py` | Forced hash join with `join_buffer_size` from 256 KiB to 64 MiB: when it partitions to disk and what that costs |
+| `app/index_stats.py` | B+ tree height (from each root page) and leaf/total page counts of every index (read-only) |
 | `app/live_compare.py` | Small before/after index comparison used in the live demo |
-| `app/app.py`, `app/demo_pages.py` | Streamlit interface (A acquisition → B database → C queries → D physical design → E processing) |
+| `app/app.py`, `app/demo_pages.py` | Streamlit interface, five pages: acquisition → database → queries → physical design → query processing |
 | `app/tests/`, `app/ui_tests.py`, `app/acceptance.py` | Unit tests, interface tests against the real DB, final acceptance checks |
 | `app/evidence/` | Evidence written by the scripts: load reports, correctness hashes, raw timings, every EXPLAIN / EXPLAIN ANALYZE, optimizer traces |
 
 Formal results: `app/evidence/experiments/20261120T094934Z/` (index matrix) and the folder named in
-`app/evidence/latest_supplementary.txt` (sorting / joins / Q4) and `app/evidence/latest_q3_category.txt` (Q3 category index). Each folder has `environment.json`,
+`app/evidence/latest_supplementary.txt` (sorting / joins / Q4), `app/evidence/latest_q3_category.txt` (Q3 category index), `app/evidence/latest_q2_followup.txt` (Q2 follow-up), `app/evidence/latest_join_memory.txt` (hash join by join memory) and `app/evidence/latest_index_stats.txt` (B+ tree shape). Each folder has `environment.json`,
 `raw_timings.json`/`timings.csv`, `summary.json` (median, IQR, min/max), `plans.json` and `completion.json`.
 
 ## Reproduce
@@ -73,9 +78,12 @@ This server listens only on a private Unix socket. It never touches a system MyS
 ```bash
 .venv/bin/python -m unittest discover -s tests -v
 .venv/bin/python verify.py
-.venv/bin/python experiments.py      # a few minutes; creates/drops only the four allow-listed candidate indexes, then restores the app layout
-.venv/bin/python supplementary.py    # a few minutes; requires the app index layout that experiments.py leaves behind
+.venv/bin/python experiments.py      # a few minutes; creates/drops only the allow-listed candidate indexes, then restores the app layout
+.venv/bin/python supplementary.py    # a few minutes; switches to the original (payment_type, order_id) index for the run, then restores the app layout
 .venv/bin/python q3_category.py      # about a minute; adds and then drops ix_exp_category on Products
+.venv/bin/python q2_followup.py      # a few minutes; swaps Payments indexes / histogram, then restores the app layout (covering index)
+.venv/bin/python join_memory.py      # about a minute; varies join_buffer_size per session, switches to the original Payments index for the run, then restores the app layout
+.venv/bin/python index_stats.py      # seconds; read-only (briefly locks each table with FLUSH TABLES ... FOR EXPORT)
 .venv/bin/python ui_tests.py
 .venv/bin/python acceptance.py
 ```
